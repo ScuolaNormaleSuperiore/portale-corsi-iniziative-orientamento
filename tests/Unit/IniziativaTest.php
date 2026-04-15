@@ -4,12 +4,9 @@ namespace Tests\Unit;
 
 use App\Models\Iniziativa;
 use Tests\TestCase;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 
 class IniziativaTest extends TestCase
 {
-    use RefreshDatabase;
-
     /**
      * Test getVotiLabelsAttribute con anno diverso dall'anno corrente.
      *
