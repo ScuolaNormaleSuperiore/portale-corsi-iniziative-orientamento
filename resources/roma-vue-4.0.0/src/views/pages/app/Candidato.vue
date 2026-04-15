@@ -161,6 +161,7 @@ function getStandardSection(section) {
         'provincia.sigla',
         'comune','indirizzo', 'cap',
         'gen1_titolo_studio_id', 'gen2_titolo_studio_id',
+        'frat1_titolo_studio_id', 'frat2_titolo_studio_id', 'frat3_titolo_studio_id',
         'gen1_professione_id', 'gen2_professione_id'
       ];
       specialFields = {
@@ -168,6 +169,9 @@ function getStandardSection(section) {
         'data_nascita': 'date',
         'gen1_titolo_studio_id': 'select',
         'gen2_titolo_studio_id': 'select',
+        'frat1_titolo_studio_id': 'select',
+        'frat2_titolo_studio_id': 'select',
+        'frat3_titolo_studio_id': 'select',
         'gen1_professione_id': 'select-altro:gen1_professione_altro',
         'gen2_professione_id': 'select-altro:gen2_professione_altro',
       }
@@ -547,5 +551,4 @@ function getFormattedDateValue(date) {
 
 
 </style>
-
 

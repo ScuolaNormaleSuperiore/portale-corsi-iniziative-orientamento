@@ -121,6 +121,15 @@ return [
             "gen2_titolo_studio_id" => [
                 'options' => 'model:TitoloStudio',
             ],
+            "frat1_titolo_studio_id" => [
+                'options' => 'model:TitoloStudio',
+            ],
+            "frat2_titolo_studio_id" => [
+                'options' => 'model:TitoloStudio',
+            ],
+            "frat3_titolo_studio_id" => [
+                'options' => 'model:TitoloStudio',
+            ],
             "gen1_professione_id" => [
                 'options' => 'model:Professione',
             ],

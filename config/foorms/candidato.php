@@ -120,6 +120,15 @@ return [
             "gen2_titolo_studio_id" => [
                 'options' => 'model:TitoloStudio',
             ],
+            "frat1_titolo_studio_id" => [
+                'options' => 'model:TitoloStudio',
+            ],
+            "frat2_titolo_studio_id" => [
+                'options' => 'model:TitoloStudio',
+            ],
+            "frat3_titolo_studio_id" => [
+                'options' => 'model:TitoloStudio',
+            ],
             "gen1_professione_id" => [
                 'options' => 'model:Professione',
             ],
@@ -400,6 +409,9 @@ return [
 
                         "gen1_titolo_studio_id",
                         "gen2_titolo_studio_id",
+                        "frat1_titolo_studio_id",
+                        "frat2_titolo_studio_id",
+                        "frat3_titolo_studio_id",
 
                         "gen1_professione_id",
                         "gen1_professione_altro",
@@ -688,6 +700,15 @@ return [
                 'options' => 'model:TitoloStudio',
             ],
             "gen2_titolo_studio_id" => [
+                'options' => 'model:TitoloStudio',
+            ],
+            "frat1_titolo_studio_id" => [
+                'options' => 'model:TitoloStudio',
+            ],
+            "frat2_titolo_studio_id" => [
+                'options' => 'model:TitoloStudio',
+            ],
+            "frat3_titolo_studio_id" => [
                 'options' => 'model:TitoloStudio',
             ],
             "gen1_professione_id" => [
