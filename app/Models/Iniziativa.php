@@ -12,11 +12,11 @@ use Illuminate\Support\Str;
  */
 class Iniziativa extends Breeze
 {
-	use Relations\IniziativaRelations;
+    use Relations\IniziativaRelations;
 
 
 
-//    use ModelWithUploadsTrait;
+    //    use ModelWithUploadsTrait;
 
     protected $table = 'iniziative';
 
@@ -32,23 +32,33 @@ class Iniziativa extends Breeze
 
     public static $relationsData = [
 
-        'filtri' => [self::BELONGS_TO_MANY, 'related' => FiltroSelezione::class,
+        'filtri' => [
+            self::BELONGS_TO_MANY,
+            'related' => FiltroSelezione::class,
             'table' => 'iniziative_filtri_selezioni',
-            'foreignKey' => 'iniziativa_id', 'otherKey' => 'filtro_id'],
-
-        'corsi' => [self::HAS_MANY, 'related' => Corso::class,
-            'foreignKey' => 'iniziativa_id'
-        ],
-        'candidati' => [self::HAS_MANY, 'related' => Candidato::class,
-            'foreignKey' => 'iniziativa_id'
-        ],
-        'authcandidature' => [self::HAS_MANY, 'related' => Candidato::class,
-            'foreignKey' => 'iniziativa_id'
+            'foreignKey' => 'iniziativa_id',
+            'otherKey' => 'filtro_id'
         ],
 
-//        'belongsto' => array(self::BELONGS_TO, Iniziativa::class, 'foreignKey' => '<FOREIGNKEYNAME>'),
-//        'belongstomany' => array(self::BELONGS_TO_MANY, Iniziativa::class, 'table' => '<TABLEPIVOTNAME>','pivotKeys' => [],'foreignKey' => '<FOREIGNKEYNAME>','otherKey' => '<OTHERKEYNAME>') ,
-//        'hasmany' => array(self::HAS_MANY, Iniziativa::class, 'table' => '<TABLENAME>','foreignKey' => '<FOREIGNKEYNAME>'),
+        'corsi' => [
+            self::HAS_MANY,
+            'related' => Corso::class,
+            'foreignKey' => 'iniziativa_id'
+        ],
+        'candidati' => [
+            self::HAS_MANY,
+            'related' => Candidato::class,
+            'foreignKey' => 'iniziativa_id'
+        ],
+        'authcandidature' => [
+            self::HAS_MANY,
+            'related' => Candidato::class,
+            'foreignKey' => 'iniziativa_id'
+        ],
+
+        //        'belongsto' => array(self::BELONGS_TO, Iniziativa::class, 'foreignKey' => '<FOREIGNKEYNAME>'),
+        //        'belongstomany' => array(self::BELONGS_TO_MANY, Iniziativa::class, 'table' => '<TABLEPIVOTNAME>','pivotKeys' => [],'foreignKey' => '<FOREIGNKEYNAME>','otherKey' => '<OTHERKEYNAME>') ,
+        //        'hasmany' => array(self::HAS_MANY, Iniziativa::class, 'table' => '<TABLENAME>','foreignKey' => '<FOREIGNKEYNAME>'),
     ];
 
     public static $rules = [
@@ -59,16 +69,16 @@ class Iniziativa extends Breeze
         'modalita_candidatura' => 'required',
         'attivo' => 'required',
 
-//        'username' => 'required|between:4,255|unique:users,username',
+        //        'username' => 'required|between:4,255|unique:users,username',
     ];
     public $columnsForSelectList = ['titolo'];
-     //['id','descrizione'];
+    //['id','descrizione'];
 
-    public $defaultOrderColumns = ['anno' => 'ASC', 'data_apertura' => 'ASC', 'titolo' => 'ASC', ];
-     //['cognome' => 'ASC','nome' => 'ASC'];
+    public $defaultOrderColumns = ['anno' => 'ASC', 'data_apertura' => 'ASC', 'titolo' => 'ASC',];
+    //['cognome' => 'ASC','nome' => 'ASC'];
 
     public $columnsSearchAutoComplete = ['titolo'];
-     //['cognome','denominazione','codicefiscale','partitaiva'];
+    //['cognome','denominazione','codicefiscale','partitaiva'];
 
     public $nItemsAutoComplete = 20;
     public $nItemsForSelectList = 100;
@@ -78,7 +88,8 @@ class Iniziativa extends Breeze
 
 
 
-    public static function getModalitaCandidaturaOptions() {
+    public static function getModalitaCandidaturaOptions()
+    {
         return [
             'singola' => "Solo candidatura singola",
             'scuola' => "Solo candidatura tramite scuola",
@@ -86,7 +97,8 @@ class Iniziativa extends Breeze
         ];
     }
 
-    public function getCandidatureData() {
+    public function getCandidatureData()
+    {
 
 
         if (!$this->getKey()) {
@@ -99,36 +111,37 @@ class Iniziativa extends Breeze
 
         $regioni = Regione::all()->pluck('nome')->all();
         $totaleCandidature = DB::table('candidati')
-            ->where('iniziativa_id',$this->getKey())
+            ->where('iniziativa_id', $this->getKey())
             ->count();
 
 
         $candidatureStati = DB::table('candidati')
             ->selectRaw('COUNT(*) as tot, status')
-            ->where('iniziativa_id',$this->getKey())
+            ->where('iniziativa_id', $this->getKey())
             ->groupBy('status')
             ->get()
-            ->pluck('tot','status')
+            ->pluck('tot', 'status')
             ->all();
 
         $candidatureStati = array_merge(
-            array_fill_keys(array_keys(CandidatoStatuses::states()), 0)
-            ,$candidatureStati);
+            array_fill_keys(array_keys(CandidatoStatuses::states()), 0),
+            $candidatureStati
+        );
 
         $candidatureStati['inviata'] += $candidatureStati['approvata'] + $candidatureStati['rifiutata'];
         $candidatureStati['totale'] = $candidatureStati['inviata'] + $candidatureStati['bozza'];
 
         $candidatureStatiRegioniRaw = DB::table('candidati')
             ->selectRaw('COUNT(*) as tot, status, regioni.nome as regione')
-            ->where('iniziativa_id',$this->getKey())
-            ->join('regioni','regione_id', '=' , 'regioni.id')
-            ->groupBy('status','regione')
+            ->where('iniziativa_id', $this->getKey())
+            ->join('regioni', 'regione_id', '=', 'regioni.id')
+            ->groupBy('status', 'regione')
             ->get();
 
         $candidatureStatiRegioni = CandidatoStatuses::states();
         $candidatureStatiRegioni['totale'] = [];
         foreach ($candidatureStatiRegioni as $key => $item) {
-            $candidatureStatiRegioni[$key] = array_fill_keys($regioni,0);
+            $candidatureStatiRegioni[$key] = array_fill_keys($regioni, 0);
         }
         $maxStatiRegioni = array_fill_keys(array_keys($candidatureStatiRegioni), 0);
         foreach ($candidatureStatiRegioniRaw as $record) {
@@ -162,17 +175,17 @@ class Iniziativa extends Breeze
                 continue;
             }
             if ($max <= 6) {
-                foreach (range(1,$max) as $curr) {
+                foreach (range(1, $max) as $curr) {
                     $fasce[$status] = [(string)$curr => $curr];
                 }
                 continue;
             }
-            foreach (range(1,4) as $curr) {
-                $floor = floor(($max-1) / 5 * $curr);
+            foreach (range(1, 4) as $curr) {
+                $floor = floor(($max - 1) / 5 * $curr);
                 if ($curr == 1) {
                     $fasce[$status][] = ["label" => "Da 1 a " . $floor, "min" => 1];
                 }
-                $ceil =  min(floor(($max-1) / 5 * ($curr+1)),$max-1);
+                $ceil =  min(floor(($max - 1) / 5 * ($curr + 1)), $max - 1);
 
                 if ($floor == $ceil) {
                     $fasce[$status][(string)$floor] = $floor;
@@ -181,9 +194,6 @@ class Iniziativa extends Breeze
                 }
             }
             $fasce[$status][] = ["label" =>  "Max: " . (string)$max, "min" => $max];
-
-
-
         }
 
 
@@ -194,14 +204,15 @@ class Iniziativa extends Breeze
             'max_stati_regioni' => $maxStatiRegioni,
             'fasce_stati_regioni' => $fasce,
         ];
-
     }
 
-    public function getDatiStatisticiAttribute() {
+    public function getDatiStatisticiAttribute()
+    {
         return $this->getCandidatureData();
     }
 
-    public function getVotiLabelsAttribute() {
+    public function getVotiLabelsAttribute()
+    {
         // Calcola l'anno scolastico corrente (es. 25 per l'anno 25/26)
         // Prima di settembre siamo ancora nell'anno scolastico iniziato l'anno precedente
         $currentYear = intval(date('Y'));
@@ -210,8 +221,13 @@ class Iniziativa extends Breeze
             $currentYear = $currentYear - 1;
         }
 
-        // Usa l'anno corrente, tranne se l'iniziativa ha un anno diverso
-        if ($this->anno && Str::length($this->anno) == 4 && intval($this->anno) != $currentYear) {
+        // Usa l'anno corrente, tranne se l'iniziativa ha un anno diverso.
+        // anno = anno di INIZIO anno scolastico (es. 2025 per 25/26).
+        // Tollera anche che l'admin abbia inserito l'anno di FINE (es. 2026 per 25/26):
+        // in quel caso anno == $currentYear+1, va trattato come anno corrente.
+        if ($this->anno && Str::length($this->anno) == 4
+            && intval($this->anno) != $currentYear
+            && intval($this->anno) != $currentYear + 1) {
             $year = substr($this->anno, 2, 2);
         } else {
             $year = substr((string)$currentYear, 2, 2);
