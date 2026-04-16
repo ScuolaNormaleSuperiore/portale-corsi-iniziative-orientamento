@@ -2,6 +2,12 @@
 
 @include('candidature.form.select',['field' => 'gen2_titolo_studio_id','label' => 'Titolo di studio del genitore 2'])
 
+@include('candidature.form.select',['field' => 'frat1_titolo_studio_id','label' => 'Titolo di studio del fratello/sorella maggiore 1'])
+
+@include('candidature.form.select',['field' => 'frat2_titolo_studio_id','label' => 'Titolo di studio del fratello/sorella maggiore 2'])
+
+@include('candidature.form.select',['field' => 'frat3_titolo_studio_id','label' => 'Titolo di studio del fratello/sorella maggiore 3'])
+
 @include('candidature.form.select',['field' => 'gen1_professione_id','label' => 'Professione del genitore 1'])
 
 @include('candidature.form.input-icon',[

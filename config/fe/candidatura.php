@@ -108,10 +108,13 @@ return [
                 ],
                 [
                     'code' => 'genitori',
-                    'title' => 'Titoli e professioni dei genitori',
+                    'title' => 'Titolo e professioni dei familari',
                     'fields' => [
                         'gen1_titolo_studio_id' => [],
                         'gen2_titolo_studio_id' => [],
+                        'frat1_titolo_studio_id' => [],
+                        'frat2_titolo_studio_id' => [],
+                        'frat3_titolo_studio_id' => [],
                         'gen1_professione_id' => [],
                         'gen2_professione_id' => [],
                         'gen1_professione_altro' => [],
@@ -164,17 +167,17 @@ return [
                         'voti' => [],
                     ],
                 ],
-//                [
-//                    'code' => 'allegati',
-//                    'title' => 'Allegati (FACOLTATIVO)',
-//                    'subtitle' => ' In questa sezione, puoi caricare le pagelle scolastiche degli ultimi tre anni. Assicurati che i documenti siano chiari e completi, includendo tutti i voti finali per ciascun anno scolastico richiesto.',
-//                    'fields' => [
-//                        'attachments' => [
-//                            'validation' => [],
-//                            'exts' => 'pdf,png,jpg',
-//                        ]
-//                    ],
-//                ],
+                //                [
+                //                    'code' => 'allegati',
+                //                    'title' => 'Allegati (FACOLTATIVO)',
+                //                    'subtitle' => ' In questa sezione, puoi caricare le pagelle scolastiche degli ultimi tre anni. Assicurati che i documenti siano chiari e completi, includendo tutti i voti finali per ciascun anno scolastico richiesto.',
+                //                    'fields' => [
+                //                        'attachments' => [
+                //                            'validation' => [],
+                //                            'exts' => 'pdf,png,jpg',
+                //                        ]
+                //                    ],
+                //                ],
             ]
         ],
         3 => [

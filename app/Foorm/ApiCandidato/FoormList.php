@@ -43,6 +43,9 @@ class FoormList extends BaseFoormList
 
         "gen1_titolo_studio_id",
         "gen2_titolo_studio_id",
+        "frat1_titolo_studio_id",
+        "frat2_titolo_studio_id",
+        "frat3_titolo_studio_id",
 
         "scuola|tipologia_grado_istruzione",
         "classe",
@@ -212,4 +215,3 @@ class FoormList extends BaseFoormList
         return $value;
     }
 }
-
