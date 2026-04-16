@@ -202,14 +202,12 @@ class Iniziativa extends Breeze
     }
 
     public function getVotiLabelsAttribute() {
-        // Calcola l'anno corrente
-        $currentYear = date('Y');
-
-        // Dal 15 settembre al 31 dicembre aggiungo +1 all'anno
+        // Calcola l'anno scolastico corrente (es. 25 per l'anno 25/26)
+        // Prima di settembre siamo ancora nell'anno scolastico iniziato l'anno precedente
+        $currentYear = intval(date('Y'));
         $month = intval(date('m'));
-        $day = intval(date('d'));
-        if ($month > 9 || ($month == 9 && $day >= 15)) {
-            $currentYear = intval($currentYear) + 1;
+        if ($month < 9) {
+            $currentYear = $currentYear - 1;
         }
 
         // Usa l'anno corrente, tranne se l'iniziativa ha un anno diverso
