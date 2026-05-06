@@ -48,8 +48,13 @@ class Materia extends Breeze
      //['cognome','denominazione','codicefiscale','partitaiva'];
 
     public $nItemsAutoComplete = 20;
-    public $nItemsForSelectList = 100;
+    public $nItemsForSelectList = 0;
     public $itemNoneForSelectList = false;
+
+    public function getMaxItemsForSelectList()
+    {
+        return false;
+    }
     public $fieldsSeparator = ' - ';
 
 
