@@ -1,0 +1,159 @@
+@import 'tailwindcss';
+
+@plugin 'tailwindcss-primeui';
+
+@source '../../cupparis-primevue/src/**/*.{vue,js,ts,jsx,tsx}';
+
+@custom-variant dark (&:where([class~="app-dark"], [class~="app-dark"] *));
+
+@theme {
+    --font-sans: Roboto, sans-serif;
+    --font-serif: Merriweather, serif;
+
+}
+
+@theme inline {
+    --color-background: var(--background);
+    --hasmany-border-color: var(--green-100);
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+    *,
+    ::after,
+    ::before,
+    ::backdrop,
+    ::file-selector-button {
+        border-color: var(--color-gray-200, currentcolor);
+    }
+
+    :root {
+        --light-background: #f9f9f9;
+        --dark-background: #0b1a1a;
+    }
+
+    html {
+        --background: var(--light-background);
+    }
+
+    html.app-dark {
+        --background: var(--dark-background);
+    }
+
+    .p-chip {
+        display: inline-flex
+    ;
+        align-items: center;
+        background: var(--p-surface-200);
+        color: var(--p-surface-800);
+        border-radius: 16px;
+        padding-block: 0.5rem;
+        padding-inline: 0.5rem;
+        gap: 0.25rem;
+
+        @variant dark {
+            background: var(--p-surface-700);
+            color: var(--p-surface-50);
+        }
+    }
+
+    .p-chip-remove-icon {
+        cursor: pointer;
+        margin-left: 0.5rem;
+    }
+
+    .p-chip:has(.p-chip-remove-icon) {
+        padding-inline-end: 0.5rem;
+    }
+
+    .p-divider-content {
+        @apply my-2
+    }
+    .p-divider-content span {
+        @apply font-bold text-sm border-1 border-primary-400 p-1 text-white bg-primary rounded-xl;
+    }
+
+    .hasmany-border {
+        @apply border border-l-6 border-primary-200;
+    }
+
+    .hasmany-border-danger {
+        @apply border-red-200!;
+    }
+
+    .p-fieldset-legend {
+        font-weight: var(--p-fieldset-legend-font-weight);
+        color: var(--p-primary-color);
+    }
+
+    .accordionRecordGroup {
+        @apply my-0 border border-surface-400 rounded-xl;
+    }
+    .accordionPanelRecordGroup {
+        @apply py-2 rounded-xl;
+    }
+    .accordionPanelHeaderRecordGroup {
+        @apply text-lg text-primary! pl-5!;
+    }
+    .accordionPanelContentRecordGroup {
+        @apply border-t mt-3 mx-2 pt-2;
+    }
+
+    .cardRecordGroup {
+        @apply mb-3 border border-surface-300;
+    }
+    .cardRecordGroupTitle {
+        @apply text-primary!;
+    }
+
+    .labelRecord {
+        @apply min-h-[10px]!;
+    }
+
+    /*
+            TEXT SEVERITIES
+     */
+    .text-danger {
+        @apply text-red-700!;
+    }
+    .text-warn {
+        @apply text-yellow-700!;
+    }
+    .text-success {
+        @apply text-green-700!;
+    }
+
+    /*
+            GROUPS SEVERITIES
+     */
+    .group-danger .p-fieldset-legend {
+        @apply border-red-500! text-red-700!;
+    }
+    .group-danger .p-fieldset {
+        @apply border-red-500!;
+    }
+
+    .group-danger .accordionPanelHeaderRecordGroup {
+        @apply text-red-700!;
+    }
+
+    .group-warn .p-fieldset-legend {
+        @apply border-yellow-500! text-yellow-700!;
+    }
+    .group-warn .p-fieldset {
+        @apply border-yellow-500!;
+    }
+
+    .group-warn .accordionPanelHeaderRecordGroup {
+        @apply text-yellow-700!;
+    }
+
+}
+

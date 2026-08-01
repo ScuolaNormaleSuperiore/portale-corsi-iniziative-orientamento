@@ -17,9 +17,12 @@ class LoginController extends Controller
     use RegisterTrait;
 
     function login (Request $request) {
+
         if (!Auth::attempt($request->only('email', 'password'))) {
             return response()->json([
                 'message' => 'Invalid login details',
+                'errorMsg' => 'Invalid login details',
+                'error' => 1,
                 'params' => $request->all(),
             ], 401);
         }
@@ -33,7 +36,8 @@ class LoginController extends Controller
             'token_type' => 'Bearer',
             'name' => $user->name,
             'email' => $user->email,
-            'role' => $user->mainrole
+            'role' => $user->mainrole,
+            'fotos' => $user->fotos
         ]);
     }
 }

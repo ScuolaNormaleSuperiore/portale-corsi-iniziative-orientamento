@@ -1,0 +1,507 @@
+import cs from "@cupparis-lib";
+export default () => {
+    return {
+        modelName: 'unico_partecipazione',
+        search: {
+            modelName: 'unico_partecipazione',
+            type: "v-search",
+            fields: [
+                'aderito_id',
+                'aderente_id',
+                'natura_relazione_id',
+                'tipo',
+                'annotazioni',
+                'quota_da',
+                'quota_a',
+            ],
+            fieldsConfig: {
+                'aderito_id': {
+                    type: "w-autocomplete",
+                    defaultValue: -1,
+                    clearButton: true,
+                    foormName: 'unico_partecipazione',
+                    viewType: 'edit',
+                    labelFields: [
+                        'denominazione',
+                        'id',
+                        'codice_fiscale',
+                        'partita_iva',
+                    ],
+                    // extraBind: {
+                    //     'placeholder': "Digita le iniziali di un comune...",
+                    //     'dropdown': true,
+                    // },
+                    placeholder: "Digita alcune lettere di una anagrafica...",
+                    layout: {
+                        // colClass: 'col-span-12 md:col-span-6 lg:col-span-4',
+                    }                    //domainValues : [],
+                    //domainValuesOrder : [],
+                },
+                'tipo': {
+                    type: "w-select",
+                },
+                'natura_relazione_id': {
+                    type: "w-select",
+                    layout: {
+                        lastInRow: true,
+                    }
+                },
+                'aderente_id': {
+                    type: "w-autocomplete",
+                    defaultValue: -1,
+                    clearButton: true,
+                    foormName: 'unico_partecipazione',
+                    viewType: 'edit',
+                    labelFields: [
+                        'denominazione',
+                        'id',
+                        'codice_fiscale',
+                        'partita_iva',
+                    ],
+                    placeholder: "Digita alcune lettere di una anagrafica...",
+                    // layout: {
+                    //     colClass: 'col-span-12 md:col-span-6 lg:col-span-4',
+                    // }
+                },
+                'quota_da': {
+                    type: 'w-input',
+                    inputType: 'number',
+                    layout: {
+                        colClass: 'col-span-12 lg:col-span-3'
+                    }
+                },
+                'quota_a': {
+                    type: 'w-input',
+                    inputType: 'number',
+                    layout: {
+                        colClass: 'col-span-12 lg:col-span-3'
+                    }
+                }
+
+            },
+            actionsConfig: {},
+            searchWithButton: true,
+            basicSearch : false,
+
+        },
+
+        exportSearch: {
+            type: 'v-search',
+            modelName: 'unico_partecipazione',
+            foormName: 'search',
+            listSearchParams: {},
+            searchLabel: 'Verranno esportate le partecipazioni selezionate precedentemente in vari formati. &Egrave; ' +
+                'possibile scegliere quale indirizzo dell\'anagrafica utilizzare. L\'ordinamento è sempre partecipata, partecipante. ' +
+                'Se una partecipante non ha quel tipo di indirizzo verr&agrave; scartata.',
+            actions: [
+                'action-export-csv',
+                // 'action-export-csv-banche',
+                'action-export-pdf-list',
+                'action-export-pdf-etichette',
+            ],
+            searchLabelClass: 'text-justify!',
+            actionsConfig: {
+                'action-export-csv': {
+                    execute(event) {
+                        let tA = this;
+                        return new Promise(function (resolve, reject) {
+                            tA._exportCsv(function (esito) {
+                                console.log('save back Event', event, esito);
+                                if (esito) {
+                                    resolve();
+                                } else {
+                                    reject();
+                                }
+
+                            })
+                        })
+                        //this._save(callback)
+                    },
+                    _exportCsv(callback) {
+                        var that = this
+                        var r = that.viewInstance.createRoute(that.routeName)
+                        r.setValues({
+                            //ROUTE CODE
+                            'actionName': 'csv-export',
+                            'modelName': that.viewInstance.modelName,
+                            'foormType': 'list',
+                            //ROUTE SENZA CODE
+                            'foorm': that.viewInstance.modelName,
+                            'foormtype': 'list',
+                        })
+                        r.setParams(that.viewInstance.listSearchParams);
+                        r.setParam('csvType', that.csvType)
+                        //r.setParam('s_ordinamento', that.viewInstance.getWidget('ordinamento').getValue())
+                        r.setParam('s_tipologia_indirizzo', that.viewInstance.getWidget('tipologia_indirizzo').getValue())
+                        that.viewInstance.waitStart(that.startMessage)
+                        cs.Server.route(r, function (json) {
+                            that.viewInstance.waitEnd()
+                            if (json.error) {
+                                that.viewInstance.errorDialog(json.msg)
+                                callback(false)
+                                return
+                            }
+
+                            //CON CODE
+                            // cs.CrudCore.messageDialog('Esportazione CSV inserita nei lavori in background');
+                            // callback(true);
+
+                            //SENZA CODE
+                            //let prefix = cs.CrudVars.useApi?'/api':'';
+                            //document.location.href = prefix + json.result.link
+                            if (that.blob) {
+                                let filename = json.result[that.nameField] ? json.result[that.nameField] : 'file.pdf';
+                                cs.CrudHelpers.createRuntimeDownload(json.result[that.contentField], json.result[that.mimeField], filename);
+                            } else {
+                                var anchor = document.createElement('a');
+                                anchor.href = json.result.link;
+                                anchor.target = "_blank";
+                                anchor.click();
+                            }
+                            callback(true)
+                            //console.log(json)
+                        })
+
+                        //console.log('r', r)
+                    },
+                    actionType: 'collection',
+                    icon: 'fa fa-file-csv',
+                    text: 'Csv',
+                    css: 'p-button-sm p-button-text p-button-secondary',
+                    csvType: 'default',
+                    routeName: 'csv-exporta',
+                    // routeName: 'foormaction_queue_record',
+                    startMessage: 'Generazione csv in corso...',
+                    blob: true,
+                    contentField: 'content',
+                    mimeField: 'mime',
+                    nameField: 'name',
+                },
+
+                'action-export-pdf-list': {
+                    execute(event) {
+                        let tA = this;
+                        return new Promise(function (resolve, reject) {
+                            tA._exportPdf(function (esito) {
+                                console.log('save back Event', event, esito);
+                                if (esito) {
+                                    resolve();
+                                } else {
+                                    reject();
+                                }
+
+                            })
+                        })
+                    },
+                    _exportPdf(callback) {
+                        var that = this
+                        console.log('export pdf partecipazioni lista', that.routeName, that.modelData, that.viewInstance.listSearchParams)
+                        var r = that.viewInstance.createRoute(that.routeName)
+                        let foormPk = that.modelData[that.viewInstance.primaryKey];
+                        let routeValues = {
+                            'foorm': that.viewInstance.modelName,
+                            'foormtype': that.foormType,
+                        }
+
+                        if (foormPk) {
+                            routeValues['foormpk'] = foormPk
+                        }
+                        r.setValues(routeValues)
+                        r.setParams(that.viewInstance.listSearchParams);
+                        r.setParam('pdfType', that.pdfType)
+                        //r.setParam('s_ordinamento', that.viewInstance.getWidget('ordinamento').getValue())
+                        r.setParam('s_tipologia_indirizzo', that.viewInstance.getWidget('tipologia_indirizzo').getValue())
+                        that.viewInstance.waitStart(that.startMessage)
+                        cs.Server.route(r, function (json) {
+                            that.viewInstance.waitEnd()
+                            if (json.error) {
+                                that.viewInstance.errorDialog(json.msg)
+                                callback(false);
+                                return
+                            }
+                            if (that.blob) {
+                                let filename = json.result[that.nameField] ? json.result[that.nameField] : 'file.pdf';
+                                cs.CrudHelpers.createRuntimeDownload(json.result[that.contentField], json.result[that.mimeField], filename);
+                            } else {
+                                let prefix = cs.CrudVars.useApi ? '/api' : '';
+                                document.location.href = prefix + json.result.link
+                            }
+                            callback(true);
+                            //console.log(json)
+                        })
+                    },
+                    actionType: 'global',
+                    icon: 'fa fa-file-pdf',
+                    text: 'Pdf',
+                    css: 'p-button-sm p-button-text p-button-secondary',
+                    pdfType: 'list',
+                    routeName: 'pdf-exporta',
+                    startMessage: 'Generazione pdf in corso...',
+                    blob: true,
+                    contentField: 'content',
+                    mimeField: 'mime',
+                    nameField: 'name',
+                    foormType: 'list',
+                },
+                'action-export-pdf-etichette': {
+                    execute(event) {
+                        let tA = this;
+                        return new Promise(function (resolve, reject) {
+                            tA._exportPdf(function (esito) {
+                                console.log('save back Event', event, esito);
+                                if (esito) {
+                                    resolve();
+                                } else {
+                                    reject();
+                                }
+
+                            })
+                        })
+                    },
+                    _exportPdf(callback) {
+                        var that = this
+                        console.log('export pdf partecipazioni etichette', that.routeName, that.modelData, that.viewInstance.listSearchParams)
+                        var r = that.viewInstance.createRoute(that.routeName)
+                        let foormPk = that.modelData[that.viewInstance.primaryKey];
+                        let routeValues = {
+                            'foorm': that.viewInstance.modelName,
+                            'foormtype': that.foormType,
+                        }
+
+                        if (foormPk) {
+                            routeValues['foormpk'] = foormPk
+                        }
+                        r.setValues(routeValues)
+                        r.setParams(that.viewInstance.listSearchParams);
+                        r.setParam('pdfType', that.pdfType)
+                        //r.setParam('s_ordinamento', that.viewInstance.getWidget('ordinamento').getValue())
+                        r.setParam('s_tipologia_indirizzo', that.viewInstance.getWidget('tipologia_indirizzo').getValue())
+                        that.viewInstance.waitStart(that.startMessage)
+                        cs.Server.route(r, function (json) {
+                            that.viewInstance.waitEnd()
+                            if (json.error) {
+                                that.viewInstance.errorDialog(json.msg)
+                                callback(false);
+                                return
+                            }
+                            if (that.blob) {
+                                let filename = json.result[that.nameField] ? json.result[that.nameField] : 'file.pdf';
+                                cs.CrudHelpers.createRuntimeDownload(json.result[that.contentField], json.result[that.mimeField], filename);
+                            } else {
+                                let prefix = cs.CrudVars.useApi ? '/api' : '';
+                                document.location.href = prefix + json.result.link
+                            }
+                            callback(true);
+                            //console.log(json)
+                        })
+                    },
+                    actionType: 'global',
+                    icon: 'fa fa-file-pdf',
+                    text: 'Etichette',
+                    css: 'p-button-sm p-button-text p-button-secondary',
+                    pdfType: 'etichette',
+                    routeName: 'pdf-exporta',
+                    startMessage: 'Generazione pdf in corso...',
+                    blob: true,
+                    contentField: 'content',
+                    mimeField: 'mime',
+                    nameField: 'name',
+                    foormType: 'list',
+                },
+
+            },
+
+            fields: [
+                'tipologia_indirizzo',
+                // 'ordinamento',
+            ],
+            fieldsConfig: {
+
+                'tipologia_indirizzo': {
+
+                    type: 'w-select',
+                    // divider: 'before',
+                    // dividerContent: 'Filtri per stampe e csv',
+                    // dividerClass: 'col-span-12',
+                },
+                'ordinamento': {
+                    type: 'w-select',
+                },
+
+            },
+            basicSearch: false,
+
+        },
+
+        list: {
+            modelName: 'unico_partecipazione',
+            type: "v-list",
+            actions: [
+                'action-insert',
+                'action-edit',
+                'action-delete',
+                'action-delete-selected',
+                'action-export',
+            ],
+            actionsConfig: {
+                'action-export': {
+                    actionType: 'collection',
+                    title: 'Export',
+                    buttonClass: 'p-button-outlined p-button-success',
+                    icon: 'fa fa-download',
+                    text: 'Export',
+                    json: null,
+                    autoreloadView: false,
+
+                    execute() {
+                        let that = this;
+                        let conf = cs.CrudVars.modelConfs.ModelUnicoPartecipazione().exportSearch;
+                        // console.log("VIEWINSTANCE PARTECIPAZIONE POPUP1::::", that.manageInstance.getViewList(), that.manageInstance.getViewList().route.getParams(true));//, conf.viewInstance.manageInstance, conf.manageInstance);
+                        conf.listSearchParams = that.manageInstance.getViewList().route.getParams(true);
+                        // console.log("VIEWINSTANCE PARTECIPAZIONE POPUP::::", that.manageInstance().getViewSearch());//, conf.viewInstance.manageInstance, conf.manageInstance);
+                        cs.CrudCore.componentDialog('v-search', conf, 'Export partecipazioni');
+                    },
+
+                    disabled() {
+
+                        return this.modelData.length <= 0;
+                    }
+                },
+
+            },
+            fields: [
+                'id',
+                'aderito',
+                'natura_relazione',
+                'tipo',
+                'aderente',
+                'quotap',
+
+
+            ],
+            fieldsConfig: {
+                id: {
+                    type: 'w-hidden',
+                },
+                aderito: {
+                    type: 'w-custom',
+                    ready() {
+                        this.value = this.modelData.aderito.denominazione;
+                    }
+                },
+                aderente: {
+                    type: 'w-custom',
+                    ready() {
+                        this.value = this.modelData.aderente.denominazione;
+                    }
+                },
+                natura_relazione: {
+                    type: 'w-belongsto',
+                    labelFields: [
+                        'descrizione'
+                    ],
+                },
+                quotap : {
+                    type: 'w-text',
+                    numberFormat: {
+                        options: {
+                            style: 'percent',
+                            minimumFractionDigits: 2,
+                            maximumFractionDigits: 2
+                        }
+                    }
+                }
+
+            },
+            orderFields: {}
+
+        },
+
+        edit: {
+            modelName: 'unico_partecipazione',
+            type: "v-edit",
+            actions: ['action-save-back', 'action-back'],
+            actionsConfig: {},
+            fields: [
+                'id',
+                'aderito_id',
+                'aderente_id',
+                'natura_relazione_id',
+                'quota',
+                // 'gal',
+                'tipo',
+                'annotazioni',
+            ],
+            fieldsConfig: {
+                id: {
+                    type: 'w-hidden',
+                },
+                'aderito_id': {
+                    type: "w-autocomplete",
+                    defaultValue: {
+                        id: -1,
+                        text: 'Seleziona...'
+                    },
+                    clearButton: true,
+                    foormName: 'unico_partecipazione',
+                    viewType: 'edit',
+                    labelFields: [
+                        'denominazione',
+                        'id',
+                        'codice_fiscale',
+                        'partita_iva',
+                    ],
+                    // extraBind: {
+                    //     'placeholder': "Digita le iniziali di un comune...",
+                    //     'dropdown': true,
+                    // },
+                    placeholder: "Digita alcune lettere di una anagrafica...",
+                },
+                'aderente_id': {
+                    type: "w-autocomplete",
+                    defaultValue: {
+                        id: -1,
+                        text: 'Seleziona...'
+                    },
+                    clearButton: true,
+                    foormName: 'unico_partecipazione',
+                    viewType: 'edit',
+                    labelFields: [
+                        'denominazione',
+                        'id',
+                        'codice_fiscale',
+                        'partita_iva',
+                    ],
+                    // extraBind: {
+                    //     'placeholder': "Digita le iniziali di un comune...",
+                    //     'dropdown': true,
+                    // },
+                    placeholder: "Digita alcune lettere di una anagrafica...",
+                    // layout: {
+                    //     colClass: 'col-span-12 md:col-span-6 lg:col-span-4',
+                    // }
+                },
+                'natura_relazione_id': {
+                    type: "w-select",
+                    //domainValues : [],
+                    //domainValuesOrder : [],
+                },
+                'quota': {
+                    type: "w-input",
+                    inputType: "number",
+                },
+                // 'gal': {
+                //     type: "w-select",
+                //     //domainValues : [],
+                //     //domainValuesOrder : [],
+                // },
+                'tipo': {
+                    type: "w-select",
+                    //domainValues : [],
+                    //domainValuesOrder : [],
+                }
+            }
+
+        },
+    }
+}

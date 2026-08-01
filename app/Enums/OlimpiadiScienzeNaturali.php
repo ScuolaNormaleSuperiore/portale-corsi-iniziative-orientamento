@@ -2,6 +2,7 @@
 
 namespace App\Enums;
 
+use Gecche\Cupparis\App\Enums\EnumHelperTrait;
 use Gecche\FSM\Contracts\FSMConfigInterface;
 use Illuminate\Support\Arr;
 

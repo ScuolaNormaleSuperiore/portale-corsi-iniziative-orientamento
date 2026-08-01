@@ -26,13 +26,15 @@ class LoginController extends Controller
         $user = User::where('email', $request['email'])->firstOrFail();
 
         $token = $user->createToken('auth_token')->plainTextToken;
-
+        Auth::loginUsingId($user->id);
         return response()->json([
+            'loggato_web' => 1,
             'access_token' => $token,
             'token_type' => 'Bearer',
             'name' => $user->name,
             'email' => $user->email,
-            'role' => $user->mainrole
+            'role' => $user->mainrole,
+            'fotos' => $user->fotos
         ]);
     }
 

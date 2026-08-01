@@ -15,7 +15,7 @@ class SuperadminController extends Controller
 {
 
     public function getModels() {
-        $models = Config::get('cupparis-app.foorm.entities',[]);
+        $models = Config::get('foorm.foorms',[]);
         $asModels = [];
         foreach ($models as $model) {
             $asModels[] = [

@@ -100,12 +100,20 @@ return [
         'faq',
     ],
 
+    'foorm-actions' => [
+        0 => 'multi-delete',
+        1 => 'set',
+        2 => 'autocomplete',
+        3 => 'uploadfile',
+        4 => 'pdf-export',
+        5 => 'csv-export',
+    ],
+    'foorm-c-actions' => [
+        0 => 'flush-datafile',
+    ],
     'types_fallbacks' => [
         'insert' => 'edit',
     ],
-
-
-
     'bool-false-value' => 0,
     'bool-false-label' => 'No',
     'bool-true-value' => 1,
@@ -115,17 +123,13 @@ return [
     'any-label' => 'Qualsiasi',
     'no-value' => -2,
     'no-label' => 'Nessun valore',
-
     'relations_save_types' => [
         'belongs_to_many' => 'standard', //standard, add, standard_with_save:<PivotModelName>
         'has_many' => 'standard', //standard, add
         'belongs_to' => 'standard', //standard, add, morphed
     ],
-
     'expected_input_values' => [
-
     ],
-
     'actions' => [
       'delete' => [],
       'multi-delete' => [],
@@ -187,12 +191,15 @@ return [
                 'delete' => true,
                 'multi-delete' => true,
                 'set' => true,
+                'csv-export' => true,
+                'pdf-export' => true,
             ],
         ],
         'edit' => [
             'allowed_actions' => [
                 'autocomplete' => true,
                 'uploadfile' => true,
+                'pdf-export' => true,
             ],
         ],
         'insert' => [
@@ -208,7 +215,7 @@ return [
         ],
         'view' => [
             'allowed_actions' => [
-
+                'pdf-export' => true,
             ],
         ],
     ],
