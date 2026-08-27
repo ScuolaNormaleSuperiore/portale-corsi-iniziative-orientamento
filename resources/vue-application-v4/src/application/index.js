@@ -6,6 +6,7 @@ import customComponents from "./components";
 import viewsConfs from './config/index'
 
 import cupparisActionConfs from './config/indexActions'
+import cupparisPrimevue from "@cupparis-lib";
 
 export default {
     install(app, callback) {
@@ -17,6 +18,8 @@ export default {
 
         let actionConfs = this.setDefaultActionConfs(cs.CrudVars.actionConfs);
         cs.CrudVars.actionConfs = actionConfs;
+
+        this.addAppRoutes();
 
         cs.CrudVars.viewConfs.listView.recordActionsPosition = 'start';
         //throw "errore";
@@ -35,5 +38,21 @@ export default {
     setDefaultActionConfs(actionConfs) {
         actionConfs = cupparisActionConfs.install(actionConfs);
         return actionConfs;
+    },
+
+    addAppRoutes() {
+        let csRoutes = cs.routeConfs
+
+        csRoutes['media-export'] = {
+            url: '/api/foormaction/media-download/{foorm}/{foormtype}/{foormpk}', // {foormpk?}',
+            method: 'post',
+            resultType: 'record'
+        }
+
+        csRoutes['xls-exporta'] = {
+            url: '/api/foormaction/xls-export/{foorm}/{foormtype}', // {foormpk?}',
+            method: 'post',
+            resultType: 'record'
+        }
     }
 }

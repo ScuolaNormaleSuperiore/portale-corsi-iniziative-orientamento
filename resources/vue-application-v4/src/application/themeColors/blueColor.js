@@ -18,12 +18,12 @@ const MyPreset = definePreset(themes.getTheme(), {
                     light: {
                         outlined: {
                             primary : {
-                                color: '#006a1a',
-                                borderColor: '#006a1a'
+                                color: '#005A74',
+                                borderColor: '#005A74'
                             },
                             success : {
-                                color: '#006a1a',
-                                borderColor: '#006a1a'
+                                color: '#005A74',
+                                borderColor: '#005A74'
                             },
                             danger : {
                                 color: '{red.600}',
@@ -100,22 +100,22 @@ const MyPreset = definePreset(themes.getTheme(), {
             colorScheme: {
                 light: {
                     primary: {
-                        color: '#006a1a',
+                        color: '#005A74',
                         // inverseColor: '{sky.950}',
-                        hoverColor: '{green.400}',
-                        activeColor: '{green.300}',
-                        contrastColor: '{green.50}',
-                        50: '{green.50}',
-                        100: '{green.100}',
-                        200: '{green.200}',
-                        300: '{green.300}',
-                        400: '{green.400}',
-                        500: '{green.500}',
-                        600: '{green.600}',
-                        700: '{green.700}',
-                        800: '{green.800}',
-                        900: '{green.900}',
-                        950: '{green.950}'
+                        hoverColor: '{sky.400}',
+                        activeColor: '{sky.300}',
+                        contrastColor: '{sky.50}',
+                        50: '{sky.50}',
+                        100: '{sky.100}',
+                        200: '{sky.200}',
+                        300: '{sky.300}',
+                        400: '{sky.400}',
+                        500: '{sky.500}',
+                        600: '{sky.600}',
+                        700: '{sky.700}',
+                        800: '{sky.800}',
+                        900: '{sky.900}',
+                        950: '{sky.950}'
                     },
                     surface: {
                         0: '#ffffff',
@@ -134,22 +134,22 @@ const MyPreset = definePreset(themes.getTheme(), {
                 },
                 dark: {
                     primary: {
-                        color: '#006a1a',
-                        inverseColor: '{green.950}',
-                        hoverColor: '{green.700}',
-                        activeColor: '{green.600}',
-                        contrastColor: '{green.500}',
-                        50: '{green.50}',
-                        100: '{green.100}',
-                        200: '{green.200}',
-                        300: '{green.300}',
-                        400: '{green.400}',
-                        500: '{green.500}',
-                        600: '{green.600}',
-                        700: '{green.700}',
-                        800: '{green.800}',
-                        900: '{green.900}',
-                        950: '{green.950}'
+                        color: '#005A74',
+                        inverseColor: '{sky.950}',
+                        hoverColor: '{sky.700}',
+                        activeColor: '{sky.600}',
+                        contrastColor: '{sky.500}',
+                        50: '{sky.50}',
+                        100: '{sky.100}',
+                        200: '{sky.200}',
+                        300: '{sky.300}',
+                        400: '{sky.400}',
+                        500: '{sky.500}',
+                        600: '{sky.600}',
+                        700: '{sky.700}',
+                        800: '{sky.800}',
+                        900: '{sky.900}',
+                        950: '{sky.950}'
                     },
                     highlight: {
                         background: 'rgba(250, 250, 250, .16)',

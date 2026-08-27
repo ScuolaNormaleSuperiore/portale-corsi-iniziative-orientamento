@@ -107,6 +107,8 @@ return [
         3 => 'uploadfile',
         4 => 'pdf-export',
         5 => 'csv-export',
+        6 => 'xls-export',
+        7 => 'media-download',
     ],
     'foorm-c-actions' => [
         0 => 'flush-datafile',
