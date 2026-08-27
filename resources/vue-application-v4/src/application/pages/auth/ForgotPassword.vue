@@ -21,7 +21,7 @@ const appName = ref(import.meta.env.VITE_APP_NAME);
 // });
 
 const logoUrl = computed(() => {
-  return `/assets/images/logo.svg`;
+  return `/assets/images/logo-sns.png`;
   //return `${contextPath}layout/images/${layoutConfig.darkTheme.value ? 'logo-white' : 'logo-dark'}.svg`;
 });
 
@@ -70,7 +70,7 @@ function sendEmail() {
       <div class="flex flex-col items-center gap-4">
 
         <div class="flex items-center gap-4">
-          <img src="@/application/assets/images/logo.svg" class="max-h-[45px]"/>
+          <img src="@/application/assets/images/logo-sns.png" alt="Scuola Normale Superiore" class="max-h-[45px]"/>
         </div>
         <div class="flex flex-col items-center gap-2 w-full">
           <div class="text-surface-900 dark:text-surface-0 text-2xl font-semibold leading-tight text-center w-full">

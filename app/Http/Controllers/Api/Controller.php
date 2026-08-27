@@ -95,7 +95,7 @@ class Controller extends BaseController
                     ],
                     [
                         "label" =>'Logout',
-                        "icon"=>'fa-solid fa-right-from-bracket',
+                        "icon"=>'fa fa-sign-out-alt',
                         "to"=> '/logout'
                     ],
                 ]

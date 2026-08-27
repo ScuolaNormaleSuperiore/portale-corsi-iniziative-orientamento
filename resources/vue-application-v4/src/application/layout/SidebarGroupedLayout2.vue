@@ -5,7 +5,7 @@
     <div id="app-sidebar-colored" class="w-[280px] bg-primary dark:bg-background  h-screen hidden lg:block shrink-0 absolute lg:static left-0 top-0 z-10 select-none">
       <div class="flex flex-col h-full">
         <div class="p-4 flex items-center gap-4">
-          <img src="@/application/assets/images/logo-dark.svg" class="max-h-[45px]"/>
+          <img src="@/application/assets/images/logo-sns.png" alt="Scuola Normale Superiore" class="max-h-[45px]"/>
           <span class="text-lg font-semibold leading-tight text-primary-contrast ">{{ appName }}</span>
         </div>
         <SidebarGroupedMenu></SidebarGroupedMenu>

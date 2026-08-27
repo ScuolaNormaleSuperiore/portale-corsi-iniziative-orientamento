@@ -60,7 +60,7 @@ return [
         ],
         [
             "label" => 'Candidati',
-            'icon' => 'fa-solid fa-rectangle-list',
+            'icon' => 'fa fa-list-alt',
             "items" => [
                 [
                     "label" => 'Candidati', "icon" => 'fa fa-graduation-cap', "to" => '/manage/ModelCandidato'
@@ -69,10 +69,10 @@ return [
         ],
         [
             "label" => 'Iniziative e corsi',
-            'icon' => 'fa-solid fa-rectangle-list',
+            'icon' => 'fa fa-calendar-alt',
             "items" => [
                 [
-                    "label" => 'Iniziative', "icon" => 'fa fa-rectangle-list', "to" => '/manage/ModelIniziativa'
+                    "label" => 'Iniziative', "icon" => 'fa fa-list-alt', "to" => '/manage/ModelIniziativa'
                 ],
                 [
                     "label" => 'Corsi', "icon" => 'fa fa-book', "to" => '/manage/ModelCorso'
@@ -81,16 +81,16 @@ return [
         ],
         [
             "label" => 'Gestione editoriale',
-            'icon' => 'fa-solid fa-rectangle-list',
+            'icon' => 'fa fa-edit',
             "items" => [
                 [
-                    "label" => 'Pagine orientamento', "icon" => 'fa fa-users-line', "to" => '/manage/ModelPaginaOrientamento'
+                    "label" => 'Pagine orientamento', "icon" => 'fa fa-file-alt', "to" => '/manage/ModelPaginaOrientamento'
                 ],
                 [
-                    "label" => 'Pagine standard', "icon" => 'fa fa-users-line', "to" => '/manage/ModelPagina'
+                    "label" => 'Pagine standard', "icon" => 'fa fa-file-alt', "to" => '/manage/ModelPagina'
                 ],
                 [
-                    "label" => 'Pagine info corsi', "icon" => 'fa fa-users-line', "to" => '/manage/ModelPaginaInfo'
+                    "label" => 'Pagine info corsi', "icon" => 'fa fa-file-alt', "to" => '/manage/ModelPaginaInfo'
                 ],
 //                    [
 //                        "label" => 'News', "icon" => 'fa fa-newspaper', "to" => '/manage/ModelNews'
@@ -99,10 +99,10 @@ return [
                     "label" => 'Eventi', "icon" => 'fa fa-bullhorn', "to" => '/manage/ModelEvento'
                 ],
                 [
-                    "label" => 'Sportello studenti', "icon" => 'fa fa-users-line', "to" => '/manage/ModelStudenteOrientamento'
+                    "label" => 'Sportello studenti', "icon" => 'fa fa-users', "to" => '/manage/ModelStudenteOrientamento'
                 ],
                 [
-                    "label" => 'Video', "icon" => 'fa fa-brands fa-youtube', "to" => '/manage/ModelVideo'
+                    "label" => 'Video', "icon" => 'fab fa-youtube', "to" => '/manage/ModelVideo'
                 ],
                 [
                     "label" => 'Testi statici', "icon" => 'fa fa-font', "to" => '/manage/ModelSezioneLayout'
@@ -123,7 +123,7 @@ return [
         ],
         [
             "label" => 'Scuole',
-            'icon' => 'fa-solid fa-school',
+            'icon' => 'fa fa-school',
             "items" => [
                 [
                     "label" => 'Scuole', "icon" => 'fa fa-school', "to" => '/manage/ModelScuola'

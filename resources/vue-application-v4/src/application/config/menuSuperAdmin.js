@@ -23,31 +23,31 @@ export default {
             'icon': 'fa fa-question',
             items: [
                 // {
-                //     label: 'Manage Constraint', icon: 'fa-solid fa-vial', to: '/test2-manage-constraint/1'
+                //     label: 'Manage Constraint', icon: 'fa fa-vial', to: '/test2-manage-constraint/1'
                 // },
                 {
-                    label: 'Test2 Widgets', icon: 'fa-solid fa-vial', to: '/test2-widgets'
+                    label: 'Test2 Widgets', icon: 'fa fa-vial', to: '/test2-widgets'
                 },
                 {
-                    label: 'Test2 Actions', icon: 'fa-solid fa-vial', to: '/test2-actions'
+                    label: 'Test2 Actions', icon: 'fa fa-vial', to: '/test2-actions'
                 },
                 {
-                    label: 'Test2 Views', icon: 'fa-solid fa-vial', to: '/test2-views'
+                    label: 'Test2 Views', icon: 'fa fa-vial', to: '/test2-views'
                 },
                 // {
-                //     label : 'Test Templates', icon : 'fa-solid fa-vial', to: '/test-templates'
+                //     label : 'Test Templates', icon : 'fa fa-vial', to: '/test-templates'
                 // },
                 {
-                    label: 'Test2 Manage', icon: 'fa-solid fa-vial', to: '/test2-manage'
+                    label: 'Test2 Manage', icon: 'fa fa-vial', to: '/test2-manage'
                 },
                 {
-                    label: 'Test2 Import', icon: 'fa-solid fa-vial', to: '/test2-import'
+                    label: 'Test2 Import', icon: 'fa fa-vial', to: '/test2-import'
                 },
                 {
-                    label: 'Test Dialogs', icon: 'fa-solid fa-vial', to: '/test2-dialogs'
+                    label: 'Test Dialogs', icon: 'fa fa-vial', to: '/test2-dialogs'
                 },
                 {
-                    label: 'Esperimenti', icon: 'fa-solid fa-vial', to: '/test2-esperimenti'
+                    label: 'Esperimenti', icon: 'fa fa-vial', to: '/test2-esperimenti'
                 },
             ]
         },
