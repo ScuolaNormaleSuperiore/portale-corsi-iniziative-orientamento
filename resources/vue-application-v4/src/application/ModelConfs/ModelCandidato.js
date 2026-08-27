@@ -509,19 +509,19 @@ export default () => {
                 'stages': {
                     type: 'w-checkbox',
                     layout: {
-                        colClass: 'w-12',
+                        colClass: 'col-span-12',
                     },
                 },
                 'gare_internazionali': {
                     type: 'w-checkbox',
                     layout: {
-                        colClass: 'w-12',
+                        colClass: 'col-span-12',
                     },
                 },
                 'gare_umanistiche': {
                     type: 'w-checkbox',
                     layout: {
-                        colClass: 'w-12',
+                        colClass: 'col-span-12',
                     },
                 },
 
@@ -585,7 +585,7 @@ export default () => {
                 'corsi': {
                     type: 'w-checkbox',
                     layout: {
-                        colClass: 'w-12',
+                        colClass: 'col-span-12',
                     },
                     label: '',
                     ready() {
@@ -610,7 +610,7 @@ export default () => {
                 'sesso': {
                     type: "w-select",
                     layout: {
-                        colClass: 'col-6 md:col-3',
+                        colClass: 'col-span-6 md:col-span-3',
                     },
                 },
                 'luogo_nascita': {
@@ -620,7 +620,7 @@ export default () => {
                     type: "w-input",
                     inputType: "date",
                     layout: {
-                        colClass: 'col-6 md:col-3',
+                        colClass: 'col-span-6 md:col-span-3',
                     },
                 },
                 'indirizzo': {
@@ -676,13 +676,13 @@ export default () => {
                 'classe': {
                     type: "w-select",
                     layout: {
-                        colClass: 'col-6 md:col-3',
+                        colClass: 'col-span-6 md:col-span-3',
                     }
                 },
                 'sezione': {
                     type: "w-input",
                     layout: {
-                        colClass: 'col-6 md:col-3',
+                        colClass: 'col-span-6 md:col-span-3',
                     }
                 },
                 'gen1_titolo_studio_id': {
@@ -821,7 +821,7 @@ export default () => {
                 'voti': {
                     type: 'w-hasmany',
                     layout: {
-                        'colClass': 'col-12',
+                        'colClass': 'col-span-12',
                     },
                     label: '',
                     divider: 'before',
@@ -852,8 +852,12 @@ export default () => {
                             'voto_primo_quadrimestre',
                         ],
                         fieldsConfig: {
-                            id: 'w-hidden',
-                            materia_id: 'w-select',
+                            id: {
+                                type: 'w-hidden',
+                            },
+                            materia_id: {
+                                type: 'w-select',
+                            },
                             voto_anno_1: {
                                 type: 'w-input',
                                 inputType: 'number',
@@ -893,9 +897,15 @@ export default () => {
                                 },
                                 label: 'File',
                             },
-                            status: 'w-hidden',
-                            id: 'w-hidden',
-                            nome: 'w-hidden',
+                            status: {
+                                type: 'w-hidden',
+                            },
+                            id: {
+                                type: 'w-hidden',
+                            },
+                            nome: {
+                                type: 'w-hidden',
+                            },
                         }
                     }
 

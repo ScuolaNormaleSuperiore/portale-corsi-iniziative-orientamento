@@ -206,6 +206,12 @@ return [
                 'fields' => [
                     'id' => [],
                 ]
+            ],
+            'fotos' => [
+                'fields' => [
+                    'id' => [],
+                    'resource' => [],
+                ]
             ]
         ],
         'params' => [
