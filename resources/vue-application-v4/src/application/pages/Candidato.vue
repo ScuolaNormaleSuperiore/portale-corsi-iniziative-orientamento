@@ -138,10 +138,10 @@ function getStandardField(field, fieldType, fieldTypeParam, onlyRes, candValue) 
   if (onlyRes) {
     return value;
   }
-  var html = "<div class=\"col-4 font-bold text-right\">\n" +
+  var html = "<div class=\"col-span-4 font-bold text-right p-2\">\n" +
       translation.charAt(0).toUpperCase() + translation.slice(1) +
       "</div>\n" +
-      "<div class=\"col-8 border-left-1\">\n" +
+      "<div class=\"col-span-8 border-s-1 border-gray-300 p-2\">\n" +
       value +
       "</div>";
 
@@ -280,19 +280,19 @@ function getFormattedDateValue(date) {
   <div class="container flex flex-column min-h-screen bg-white" v-if="!loading">
     <section class="py-5 px-4">
 
-      <h2 class="text-center text-primary">
+      <h2 class="text-center text-primary text-2xl font-medium py-">
         Candidatura di {{ candidato.nome }} {{ candidato.cognome }}
       </h2>
 
-      <h4 class="text-center">
+      <h4 class="text-center text-xl py-3">
         per l'iniziativa {{ candidato.iniziativa.titolo }}
       </h4>
 
       <hr/>
 
-      <div class="flex justify-content-between align-items-center">
+      <div class="flex justify-between items-center py-3">
 
-        <div>
+        <div class="">
 
 
           <p class="text-left text-xl">
@@ -326,38 +326,38 @@ function getFormattedDateValue(date) {
       <hr/>
 
 
-      <div class="grid text-center mt-5 md:text-left">
+      <div class="grid grid-cols-12 text-center mt-5 md:text-left gap-3">
 
-        <div class="col-12 xl:col-6">
+        <div class="col-span-12 xl:col-span-6">
 
-          <Card class="border-1 border-gray-500">
+          <Card class="border-1 border-gray-300">
             <template #title>
                             <span class="text-primary">
                                 Dati personali e familiari
                             </span>
             </template>
             <template #content>
-              <div class="grid text-center mt-5 md:text-left text-xl"
+              <div class="grid grid-cols-12 text-center mt-5 md:text-left text-xl"
                    v-html="getStandardSection('anagrafica')"
               >
               </div>
             </template>
           </Card>
         </div>
-        <div class="col-12 xl:col-6">
+        <div class="col-span-12 xl:col-span-6">
 
-          <Card class="border-1 border-gray-500">
+          <Card class="border-1 border-gray-300">
             <template #title>
                             <span class="text-primary">
                                 Scuola di provenienza
                             </span>
             </template>
             <template #content>
-              <div class="grid text-center mt-5 md:text-left text-xl">
-                <div class="col-3 font-bold text-right">
+              <div class="grid grid-cols-12 text-center mt-5 md:text-left text-xl">
+                <div class="col-span-3 font-bold text-right p-2">
                   Scuola
                 </div>
-                <div class="col-9 border-left-1">
+                <div class="col-span-9 border-l-1 border-gray-300 p-2">
                   <div v-if="candidato.scuola && candidato.scuola.denominazione">
                     {{ candidato.scuola.denominazione }} ({{ candidato.scuola.codice }})
                     <br/>
@@ -370,22 +370,22 @@ function getFormattedDateValue(date) {
                     {{ candidato.scuola_estera }}
                   </div>
                 </div>
-                <div class="col-3 font-bold text-right">
+                <div class="col-span-3 font-bold text-right p-2">
                   Classe
                 </div>
-                <div class="col-9 border-left-1">
+                <div class="col-span-9 border-l-1 border-gray-300 p-2">
                   {{ candidato.classe }}
                 </div>
-                <div class="col-3 font-bold text-right">
+                <div class="col-span-3 font-bold text-right p-2">
                   Sezione
                 </div>
-                <div class="col-9 border-left-1">
+                <div class="col-span-9 border-l-1 border-gray-300 p-2">
                   {{ candidato.sezione }}
                 </div>
-                <div class="col-3 font-bold text-right">
+                <div class="col-span-3 font-bold text-right p-2">
                   Media
                 </div>
-                <div class="col-9 border-left-1">
+                <div class="col-span-9 border-l-1 border-gray-300 p-2">
                   {{ candidato.media }}
                 </div>
               </div>
@@ -394,9 +394,9 @@ function getFormattedDateValue(date) {
         </div>
 
 
-<!--        <div class="col-12 xl:col-6">-->
+<!--        <div class="col-span-12 xl:col-span-6">-->
 
-<!--          <Card class="border-1 border-gray-500">-->
+<!--          <Card class="border-1 border-gray-300">-->
 <!--            <template #title>-->
 <!--                            <span class="text-primary">-->
 <!--                                Preferenze e corsi-->
@@ -411,32 +411,32 @@ function getFormattedDateValue(date) {
 <!--          </Card>-->
 
 <!--        </div>-->
-        <div class="col-12 xl:col-6">
+        <div class="col-span-12 xl:col-span-6">
 
-          <Card class="border-1 border-gray-500">
+          <Card class="border-1 border-gray-300">
             <template #title>
                             <span class="text-primary">
                                 Profilo, competenze ed esperienze
                             </span>
             </template>
             <template #content>
-              <div class="grid text-center mt-5 md:text-left text-xl"
+              <div class="grid grid-cols-12 text-center mt-5 md:text-left text-xl"
                    v-html="getStandardSection('profilo')"
               >
               </div>
             </template>
           </Card>
         </div>
-        <div class="col-12 xl:col-6">
+        <div class="col-span-12 xl:col-span-6">
 
-          <Card class="border-1 border-gray-500">
+          <Card class="border-1 border-gray-300">
             <template #title>
                             <span class="text-primary">
                                 Partecipazioni a concorsi
                             </span>
             </template>
             <template #content>
-              <div class="grid text-center mt-5 md:text-left text-xl"
+              <div class="grid grid-cols-12 text-center mt-5 md:text-left text-xl"
                    v-html="getStandardSection('concorsi')"
               >
               </div>
@@ -444,18 +444,18 @@ function getFormattedDateValue(date) {
           </Card>
         </div>
 
-        <div class="col-12 xl:col-12">
+        <div class="col-span-12 xl:col-span-12">
 
-          <Card class="border-1 border-gray-500">
+          <Card class="border-1 border-gray-300">
             <template #title>
                             <span class="text-primary">
                                 Voti
                             </span>
             </template>
             <template #content>
-              <div class="grid text-center mt-5 md:text-left text-xl">
+              <div class="grid grid-cols-12 text-center mt-5 md:text-left text-xl">
 
-                <div class="col-12">
+                <div class="col-span-12">
                   <div id="table_info">
 
                     <DataTable :value="votiTotals"
@@ -484,7 +484,7 @@ function getFormattedDateValue(date) {
 
       <!--            <div class="grid text-center md:text-left">-->
 
-      <!--                <div class="col-12 xl:col-6-->
+      <!--                <div class="col-span-12 xl:col-span-6-->
       <!--        text-center align-content-center"-->
 
       <!--                >-->
@@ -492,7 +492,7 @@ function getFormattedDateValue(date) {
 
 
       <!--                </div>-->
-      <!--                <div class="col-12 xl:col-6-->
+      <!--                <div class="col-span-12 xl:col-span-6-->
       <!--        text-center align-content-center"-->
 
       <!--                >-->
