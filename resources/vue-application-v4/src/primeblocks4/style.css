@@ -73,11 +73,14 @@
         padding-inline-end: 0.5rem;
     }
 
+    .p-divider {
+        @apply col-span-12
+    }
     .p-divider-content {
         @apply my-2
     }
     .p-divider-content span {
-        @apply font-bold text-sm border-1 border-primary-400 p-1 text-white bg-primary rounded-xl;
+        @apply font-bold text-sm border-1 border-primary-600 p-1 bg-white text-primary rounded-xl;
     }
 
     .hasmany-border {

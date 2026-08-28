@@ -482,6 +482,7 @@ return [
             "csv-export" => true,
             "xls-export" => true,
         ],
+        'basic_query_fields' => ['cognome', 'nome', 'codice_fiscale'],
         'dependencies' => [
             'search' => 'search',
         ],

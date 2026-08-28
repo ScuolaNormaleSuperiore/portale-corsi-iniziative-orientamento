@@ -8,16 +8,18 @@ export default () => {
     return {
         modelName: 'candidato',
         search: {
-            searchType: 'advanced',
+            // searchType: 'advanced',
             searchLabel: false,
+            basicSearchPlaceholder: 'Cognome, nome, codice fiscale...',
 
+            searchWithButton: true,
             type: 'v-search',
             modelName: 'candidato',
             fields: [
                 'iniziativa_id',
-                'codice_fiscale',
-                'nome',
-                'cognome',
+                // 'codice_fiscale',
+                // 'nome',
+                // 'cognome',
                 'status',
                 'tipo',
                 'provincia_id',
@@ -107,7 +109,7 @@ export default () => {
                     },
                     execute() {
                         var that = this;
-                        document.location.href ="#/candidato/" + that.modelData.id;
+                        document.location.href = "#/candidato/" + that.modelData.id;
                         return;
                         let ta = this;
                         if (ta.manageInstance) {
@@ -353,8 +355,17 @@ export default () => {
             type: 'v-edit',
             modelName: 'candidato',
             afterDraw() {
-                this.getWidget('iniziativa_id').change();
-                this.getWidget('nazione_id').change();
+                var that = this;
+
+                setTimeout(function () {
+                    console.log("TIMEOUTTTTT", that.getWidget('iniziativa_id').getValue());
+                    if (that.getWidget('iniziativa_id')) {
+                        that.getWidget('iniziativa_id').change();
+                    }
+                    if (that.getWidget('nazione_id')) {
+                        that.getWidget('nazione_id').change();
+                    }
+                }, 100)
             },
             actions: ['action-save', 'action-save-back', 'action-back'],
             fields: [
@@ -434,488 +445,749 @@ export default () => {
 
 
             ],
-            fieldsConfig: {
-                'comune_id': {
-                    type: "w-autocomplete",
-                    foormName: 'candidato',
-                    viewType: 'edit',
-                    labelFields: [
-                        'id',
-                        'nome',
-                        'sigla_provincia',
-                        'codice_catastale',
-                    ],
-                    clearButton: true,
-                    extraBind: {
-                        'placeholder': "Digita le iniziali di un comune...",
-                        'dropdown': true,
-                        'option-label': function (obj) {
-                            if (!obj.nome) {
-                                return null;
-                            }
-                            return obj.nome + ' (' + obj.sigla_provincia + ')';
-                        },
-                        'option-value': 'id',
-                    },
-                    label: 'Comune',
-                },
-                'codice_fiscale': {
-                    type: 'w-input',
-                    layout: {
-                        lastInRow: true,
-                    }
-                },
-                'nazione_id': {
-                    type: 'w-select',
-                    layout: {
-                        // lastInRow: true,
-                    },
-                    change() {
-                        var that = this;
-                        if (this.getValue() === 1) {
-                            that.viewInstance.hideWidget('comune_estero');
-                            that.viewInstance.showWidget('comune_id');
-                        } else {
-                            that.viewInstance.showWidget('comune_estero');
-                            that.viewInstance.hideWidget('comune_id');
+            // groups: [
+            //     {
+            //         name: 'iniziativa',
+            //         wrapper: 'fieldset',
+            //         fields: [
+            //             'iniziativa_id',
+            //             'corsi',
+            //         ]
+            //     },
+            //     // {
+            //     //     name: 'dati-principali',
+            //     //     title: 'app.groups.dati_principali',
+            //     //     wrapper: 'accordion',
+            //     //     fields: [
+            //     //         'cognome',
+            //     //         'nome',
+            //     //         'sesso',
+            //     //         'denominazione',
+            //     //         'alias',
+            //     //         'data_nascita',
+            //     //         'comune_nascita_id',
+            //     //         'nazione_id',
+            //     //         'codice_fiscale',
+            //     //         'calcola-cf',
+            //     //         'partita_iva',
+            //     //         'natura_giuridica_id',
+            //     //         'gal',
+            //     //         'rapplegale_id',
+            //     //         'professione_id',
+            //     //         'stato_civile_id',
+            //     //     ],
+            //     //     //cssClass: 'col-span-12 xl:col-span-6'
+            //     // },
+            // ],
+            fieldsConfig:
+                {
+                    'comune_id':
+                        {
+                            type: "w-autocomplete",
+                            foormName:
+                                'candidato',
+                            viewType:
+                                'edit',
+                            labelFields:
+                                [
+                                    'id',
+                                    'nome',
+                                    'sigla_provincia',
+                                    'codice_catastale',
+                                ],
+                            clearButton:
+                                true,
+                            extraBind:
+                                {
+                                    'placeholder':
+                                        "Digita le iniziali di un comune...",
+                                    'dropdown':
+                                        true,
+                                    'option-label':
+
+                                        function (obj) {
+                                            if (!obj.nome) {
+                                                return null;
+                                            }
+                                            return obj.nome + ' (' + obj.sigla_provincia + ')';
+                                        }
+
+                                    ,
+                                    'option-value':
+                                        'id',
+                                }
+                            ,
+                            label: 'Comune',
                         }
-                        return;
-                    }
-                },
-                'olimpiadi_matematica': {
-                    type: 'w-select',
-                },
-                'olimpiadi_matematica_squadre': {
-                    type: 'w-select',
-                },
-                'olimpiadi_matematica_squadre_femminili': {
-                    type: 'w-select',
-                },
-                'olimpiadi_fisica': {
-                    type: 'w-select',
-                },
-                'olimpiadi_fisica_squadre_miste': {
-                    type: 'w-select',
-                },
-                'olimpiadi_scienze_naturali': {
-                    type: 'w-select',
-                },
-                'giochi_chimica': {
-                    type: 'w-select',
-                },
-                'olimpiadi_informatica': {
-                    type: 'w-select',
-                },
-                'stages': {
-                    type: 'w-checkbox',
-                    layout: {
-                        colClass: 'col-span-12',
-                    },
-                },
-                'gare_internazionali': {
-                    type: 'w-checkbox',
-                    layout: {
-                        colClass: 'col-span-12',
-                    },
-                },
-                'gare_umanistiche': {
-                    type: 'w-checkbox',
-                    layout: {
-                        colClass: 'col-span-12',
-                    },
-                },
-
-
-                'iniziativa_id': {
-                    type: 'w-select',
-                    divider: 'before',
-                    dividerClass: 'text-primary-700 my-5',
-                    dividerContentClass: 'font-bold border-1 p-2',
-                    dividerContent: 'Scegli l\'iniziativa',
-                    // dividerDescription : 'In caso di stato estero, la provincia è automaticamente EE',
-                    // rules: 'required',
-                    hidden: true,
-                    label: '',
-                    change() {
-                        var that = this;
-                        if (this.getValue() === -1) {
-                            that.viewInstance.hideWidget('corsi');
-                            that.viewInstance.metadata.corsi.domainValues = {};
-                            that.viewInstance.metadata.corsi.domainValuesOrder = [];
-
-                            return;
+                    ,
+                    'codice_fiscale':
+                        {
+                            type: 'w-input',
+                            layout:
+                                {
+                                    lastInRow: true,
+                                }
                         }
-                        cs.Server.get('/api/iniziativa-corsi/' + that.getValue(), {
-                            //id: id,
-                        }, function (json) {
-                            //let tt = this;
-                            if (json.error) {
-                                cs.CrudCore.alertError(json.msg);
+                    ,
+                    'nazione_id':
+                        {
+                            type: 'w-select',
+                            layout:
+                                {
+                                    // lastInRow: true,
+                                }
+                            ,
+                            change() {
+                                var that = this;
+                                if (this.getValue() === 1) {
+                                    that.viewInstance.hideWidget('comune_estero');
+                                    that.viewInstance.showWidget('comune_id');
+                                } else {
+                                    that.viewInstance.showWidget('comune_estero');
+                                    that.viewInstance.hideWidget('comune_id');
+                                }
                                 return;
                             }
+                        }
+                    ,
+                    'olimpiadi_matematica':
+                        {
+                            type: 'w-select',
+                        }
+                    ,
+                    'olimpiadi_matematica_squadre':
+                        {
+                            type: 'w-select',
+                        }
+                    ,
+                    'olimpiadi_matematica_squadre_femminili':
+                        {
+                            type: 'w-select',
+                        }
+                    ,
+                    'olimpiadi_fisica':
+                        {
+                            type: 'w-select',
+                        }
+                    ,
+                    'olimpiadi_fisica_squadre_miste':
+                        {
+                            type: 'w-select',
+                        }
+                    ,
+                    'olimpiadi_scienze_naturali':
+                        {
+                            type: 'w-select',
+                        }
+                    ,
+                    'giochi_chimica':
+                        {
+                            type: 'w-select',
+                        }
+                    ,
+                    'olimpiadi_informatica':
+                        {
+                            type: 'w-select',
+                        }
+                    ,
+                    'stages':
+                        {
+                            type: 'w-checkbox',
+                            layout:
+                                {
+                                    colClass: 'col-span-12',
+                                }
+                            ,
+                        }
+                    ,
+                    'gare_internazionali':
+                        {
+                            type: 'w-checkbox',
+                            layout:
+                                {
+                                    colClass: 'col-span-12',
+                                }
+                            ,
+                        }
+                    ,
+                    'gare_umanistiche':
+                        {
+                            type: 'w-checkbox',
+                            layout:
+                                {
+                                    colClass: 'col-span-12',
+                                }
+                            ,
+                        }
+                    ,
 
 
-                            var dv = json.result.options;
-                            var dvo = json.result.options_order
-                            console.log("CHANGE CROSI", dv, dvo);
-                            console.log("CORSIII ", that.viewInstance.getWidget('corsi').getValue());
-                            that.viewInstance.metadata.corsi.domainValues = dv;
-                            that.viewInstance.metadata.corsi.domainValuesOrder = dvo;
+                    'iniziativa_id':
+                        {
+                            type: 'w-select',
+                            divider: 'before',
+                            dividerClass: 'text-primary-700 my-5',
+                            dividerContentClass: 'font-bold border-1 p-2',
+                            dividerContent: 'Scegli l\'iniziativa e i corsi',
+                            //dividerDescription : 'In caso di stato estero, la provincia è automaticamente EE',
+                            rules: 'required',
+                            hidden:
+                                true,
+                            label:
+                                'Iniziativa',
+                            change() {
+                                var that = this;
+                                if (this.getValue() === -1) {
+                                    that.viewInstance.hideWidget('corsi');
+                                    that.viewInstance.metadata.corsi.domainValues = {};
+                                    that.viewInstance.metadata.corsi.domainValuesOrder = [];
 
-                            let corsi = that.viewInstance.getWidget('corsi');
-                            corsi.domainValues = dv;
-                            corsi.domainValuesOrder = dvo;
-                            corsi.options = [];
-                            for (var i in dvo) {
-                                corsi.options.push({
-                                    code: "" + dvo[i],
-                                    name: dv[dvo[i]],
-                                })
-                            }
-                            that.viewInstance.showWidget('corsi');
-                            // that.viewInstance.config.fieldsConfig.corsi.type = 'w-select';
-                            // that.viewInstance.getWidget('corsi').setValue(that.viewInstance.getWidget('corsi').getValue())
+                                    return;
+                                }
+                                cs.Server.get('/api/iniziativa-corsi/' + that.getValue(), {
+                                    //id: id,
+                                }, function (json) {
+                                    //let tt = this;
+                                    if (json.error) {
+                                        cs.CrudCore.alertError(json.msg);
+                                        return;
+                                    }
+
+
+                                    var dv = json.result.options;
+                                    var dvo = json.result.options_order
+                                    console.log("CHANGE CROSI", dv, dvo);
+                                    console.log("CORSIII ", that.viewInstance.getWidget('corsi').getValue());
+                                    that.viewInstance.metadata.corsi.domainValues = dv;
+                                    that.viewInstance.metadata.corsi.domainValuesOrder = dvo;
+
+                                    let corsi = that.viewInstance.getWidget('corsi');
+                                    corsi.domainValues = dv;
+                                    corsi.domainValuesOrder = dvo;
+                                    corsi.options = [];
+                                    for (var i in dvo) {
+                                        corsi.options.push({
+                                            code: "" + dvo[i],
+                                            name: dv[dvo[i]],
+                                        })
+                                    }
+                                    that.viewInstance.showWidget('corsi');
+                                    // that.viewInstance.config.fieldsConfig.corsi.type = 'w-select';
+                                    // that.viewInstance.getWidget('corsi').setValue(that.viewInstance.getWidget('corsi').getValue())
 // /                        that.viewInstance.getWidget('corsi').value = that.viewInstance.getWidget('corsi').getValue();
-                            // that.viewInstance.getWidget('corsi').setValue(that.viewInstance.modelData.corsi);
+                                    // that.viewInstance.getWidget('corsi').setValue(that.viewInstance.modelData.corsi);
 
-                        })
-                        return;
-                    }
-                },
-                'corsi': {
-                    type: 'w-checkbox',
-                    layout: {
-                        colClass: 'col-span-12',
-                    },
-                    label: '',
-                    ready() {
-                        for (var i in this.value) {
-                            this.value[i] = '' + this.value[i];
-                        }
-                    }
-                },
-                'nome': {
-                    divider: 'before',
-                    dividerClass: 'text-primary-700 my-5',
-                    dividerContentClass: 'font-bold border-1 p-2',
-                    dividerContent: 'Dati anagrafici e di contatto',
-                    type: "w-input",
-                },
-                'cognome': {
-                    type: "w-input",
-                },
-                'emails': {
-                    type: "w-input",
-                },
-                'sesso': {
-                    type: "w-select",
-                    layout: {
-                        colClass: 'col-span-6 md:col-span-3',
-                    },
-                },
-                'luogo_nascita': {
-                    type: "w-input",
-                },
-                'data_nascita': {
-                    type: "w-input",
-                    inputType: "date",
-                    layout: {
-                        colClass: 'col-span-6 md:col-span-3',
-                    },
-                },
-                'indirizzo': {
-                    type: "w-input",
-                },
-                'comune': {
-                    type: "w-input",
-                },
-                'cap': {
-                    type: "w-input",
-                },
-                'provincia_id': {
-                    type: "w-select",
-                    //domainValues : [],
-                    //domainValuesOrder : [],
-                },
-                'telefono': {
-                    type: "w-input",
-                },
-                'scuola_id': {
-                    type: "w-autocomplete",
-                    foormName: 'candidato',
-                    viewType: 'edit',
-                    labelFields: [
-                        'id',
-                        'denominazione',
-                        'denominazione_istituto_riferimento',
-                        'codice',
-                        'comune',
-                        'provincia|sigla',
-                    ],
-                    clearButton: true,
-                    extraBind: {
-                        'placeholder': "Digita le iniziali di una scuola...",
-                        'dropdown': true,
-                        'option-label': function (obj) {
-                            if (!obj.denominazione) {
-                                return null;
+                                })
+                                return;
                             }
-                            return obj.denominazione + ' - Cod: ' + obj.codice + ' - ' + obj["comunesns|nome"] + ' (' + obj["provincia|sigla"] + ') ';
-                        },
-                        'option-value': 'id',
-                    },
-                    label: 'Scuola',
-                    divider: 'before',
-                    dividerClass: 'text-primary-700 my-5',
-                    dividerContentClass: 'font-bold border-1 p-2',
-                    dividerContent: 'Scuola di provenienza',
-                },
-                'scuola_estera': {
-                    type: 'w-input',
-                },
-                'classe': {
-                    type: "w-select",
-                    layout: {
-                        colClass: 'col-span-6 md:col-span-3',
-                    }
-                },
-                'sezione': {
-                    type: "w-input",
-                    layout: {
-                        colClass: 'col-span-6 md:col-span-3',
-                    }
-                },
-                'gen1_titolo_studio_id': {
-                    type: "w-select",
-                    divider: 'before',
-                    dividerClass: 'text-primary-700 my-5',
-                    dividerContentClass: 'font-bold border-1 p-2',
-                    dividerContent: 'Dati aggiuntivi della famiglia',
-                    //type : "w-input",
-                    //domainValues : [],
-                    //domainValuesOrder : [],
-                },
-                'gen2_titolo_studio_id': {
-                    type: "w-select",
-                    //domainValues : [],
-                    //domainValuesOrder : [],
-                },
-                'frat1_titolo_studio_id': {
-                    type: "w-select",
-                    //domainValues : [],
-                    //domainValuesOrder : [],
-                },
-                'frat2_titolo_studio_id': {
-                    type: "w-select",
-                    //domainValues : [],
-                    //domainValuesOrder : [],
-                },
-                'frat3_titolo_studio_id': {
-                    type: "w-select",
-                    //domainValues : [],
-                    //domainValuesOrder : [],
-                },
-                'gen1_professione_id': {
-                    type: "w-select",
-                    //domainValues : [],
-                    //domainValuesOrder : [],
-                },
-                'gen2_professione_id': {
-                    type: "w-select",
-                    //domainValues : [],
-                    //domainValuesOrder : [],
-                },
-                'gen1_professione_altro': {
-                    type: "w-input",
-                },
-                'gen2_professione_altro': {
-                    type: "w-input",
-                },
-                'note': {
-                    type: "w-textarea",
-                },
-                'profilo': {
-                    type: "w-textarea",
-                    divider: 'before',
-                    dividerClass: 'text-primary-700 my-5',
-                    dividerContentClass: 'font-bold border-1 p-2',
-                    dividerContent: 'Profilo, esperienze, motivazioni',
-                    layout: {
-                        lastInRow: true,
-                    }
-                },
-                'partecipazione_concorsi': {
-                    type: "w-textarea",
-                },
-                'inglese_livello_linguistico_id': {
-                    type: "w-select",
-                    //domainValues : [],
-                    //domainValuesOrder : [],
-                    divider: 'before',
-                    dividerClass: 'text-primary-700 my-5',
-                    dividerContentClass: 'font-bold border-1 p-2',
-                    dividerContent: 'Competenze linguistiche',
-                },
-                'francese_livello_linguistico_id': {
-                    type: "w-select",
-                    //domainValues : [],
-                    //domainValuesOrder : [],
-                },
-                'tedesco_livello_linguistico_id': {
-                    type: "w-select",
-                    //domainValues : [],
-                    //domainValuesOrder : [],
-                },
-                'spagnolo_livello_linguistico_id': {
-                    type: "w-select",
-                    //domainValues : [],
-                    //domainValuesOrder : [],
-                },
-                'cinese_livello_linguistico_id': {
-                    type: "w-select",
-                    //domainValues : [],
-                    //domainValuesOrder : [],
-                },
-                'altre_competenze_linguistiche': {
-                    type: "w-input",
-                },
-                'esperienze_estere': {
-                    type: "w-textarea",
-                },
-                'settore_professionale': {
-                    type: "w-textarea",
-                },
-                'motivazioni': {
-                    type: "w-textarea",
-                },
-                'modalita_conoscenza_sns_id': {
-                    type: "w-select",
-                    //domainValues : [],
-                    //domainValuesOrder : [],
-                    divider: 'before',
-                    dividerClass: 'text-primary-700 my-5',
-                    dividerContentClass: 'font-bold border-1 p-2',
-                    dividerContent: 'Altre info',
-
-                },
-                'informativa': {
-                    type: "w-select",
-                    'label': 'Informativa privacy',
-                    //domainValues : [],
-                    //domainValuesOrder : [],
-                },
-                'media': {
-                    type: "w-hidden",
-                },
-                'tipo': {
-                    type: "w-hidden",
-                    //domainValues : [],
-                    //domainValuesOrder : [],
-                },
-                'user_id': {
-                    type: "w-hidden",
-                    //domainValues : [],
-                    //domainValuesOrder : [],
-                },
-
-                'voti': {
-                    type: 'w-hasmany',
-                    layout: {
-                        'colClass': 'col-span-12',
-                    },
-                    label: '',
-                    divider: 'before',
-                    dividerClass: 'text-blue-700 my-5',
-                    dividerContentClass: 'font-bold border-1 p-2',
-                    dividerContent: 'Voti',
-
-
-                    // template: {
-                    //     name: "tpl-record",
-                    //     layoutType: "full",
-                    //     labelType: "none"
-                    // },
-                    hasmanyType: 'list',
-                    hasmanyConf: {
-                        getFieldName(name) {
-                            return 'voti-' + name + '[]';
-
-                        },
-                        actions: ['action-insert', 'action-delete', 'action-delete-selected'],
-                        modelName: 'candidato_voti',
-                        fields: [
-                            'id',
-                            // 'nome_it',
-                            'materia_id',
-                            'voto_anno_1',
-                            'voto_anno_2',
-                            'voto_primo_quadrimestre',
-                        ],
-                        fieldsConfig: {
-                            id: {
-                                type: 'w-hidden',
-                            },
-                            materia_id: {
-                                type: 'w-select',
-                            },
-                            voto_anno_1: {
-                                type: 'w-input',
-                                inputType: 'number',
-                            },
-                            voto_anno_2: {
-                                type: 'w-input',
-                                inputType: 'number',
-                            },
-                            voto_primo_quadrimestre: {
-                                type: 'w-input',
-                                inputType: 'number',
-                            },
                         }
-                    }
-                },
-                attachments: {
-                    type: 'w-hasmany',
-                    langContext: 'attachments.fields',
-
-                    hasmanyConf: {
-                        fields: [
-                            'id', 'nome', 'resource', 'status'
-                        ],
-                        fieldsConfig: {
-                            resource: {
-                                type: 'w-upload-ajax',
-                                extensions: ['pdf', 'doc', 'docx'],
-                                //extensions : ['csv','xls'],
-                                maxFileSize: '2M',
-                                ajaxFields: {
-                                    field: 'attachments|resource',
-                                    resource_type: 'attachment'
-                                },
-                                modelName: 'candidato',
-                                previewConf: {
-                                    iconSize: 'fa-3x'
-                                },
-                                label: 'File',
-                            },
-                            status: {
-                                type: 'w-hidden',
-                            },
-                            id: {
-                                type: 'w-hidden',
-                            },
-                            nome: {
-                                type: 'w-hidden',
-                            },
+                    ,
+                    'corsi':
+                        {
+                            type: 'w-checkbox',
+                            layout:
+                                {
+                                    colClass: 'col-span-12',
+                                }
+                            ,
+                            label: '',
+                            ready() {
+                                for (var i in this.value) {
+                                    this.value[i] = '' + this.value[i];
+                                }
+                            }
                         }
+                    ,
+                    'nome':
+                        {
+                            divider: 'before',
+                            dividerClass:
+                                'text-primary-700 my-5',
+                            dividerContentClass:
+                                'font-bold border-1 p-2',
+                            dividerContent:
+                                'Dati anagrafici e di contatto',
+                            type:
+                                "w-input",
+                        }
+                    ,
+                    'cognome':
+                        {
+                            type: "w-input",
+                        }
+                    ,
+                    'emails':
+                        {
+                            type: "w-input",
+                        }
+                    ,
+                    'sesso':
+                        {
+                            type: "w-select",
+                            layout:
+                                {
+                                    colClass: 'col-span-6 md:col-span-3',
+                                }
+                            ,
+                        }
+                    ,
+                    'luogo_nascita':
+                        {
+                            type: "w-input",
+                        }
+                    ,
+                    'data_nascita':
+                        {
+                            type: "w-input",
+                            inputType:
+                                "date",
+                            layout:
+                                {
+                                    colClass: 'col-span-6 md:col-span-3',
+                                }
+                            ,
+                        }
+                    ,
+                    'indirizzo':
+                        {
+                            type: "w-input",
+                        }
+                    ,
+                    'comune':
+                        {
+                            type: "w-input",
+                        }
+                    ,
+                    'cap':
+                        {
+                            type: "w-input",
+                        }
+                    ,
+                    'provincia_id':
+                        {
+                            type: "w-select",
+                            //domainValues : [],
+                            //domainValuesOrder : [],
+                        }
+                    ,
+                    'telefono':
+                        {
+                            type: "w-input",
+                        }
+                    ,
+                    'scuola_id':
+                        {
+                            type: "w-autocomplete",
+                            foormName:
+                                'candidato',
+                            viewType:
+                                'edit',
+                            labelFields:
+                                [
+                                    'id',
+                                    'denominazione',
+                                    'denominazione_istituto_riferimento',
+                                    'codice',
+                                    'comune',
+                                    'provincia|sigla',
+                                ],
+                            clearButton:
+                                true,
+                            extraBind:
+                                {
+                                    'placeholder':
+                                        "Digita le iniziali di una scuola...",
+                                    'dropdown':
+                                        true,
+                                    'option-label':
+
+                                        function (obj) {
+                                            if (!obj.denominazione) {
+                                                return null;
+                                            }
+                                            return obj.denominazione + ' - Cod: ' + obj.codice + ' - ' + obj["comunesns|nome"] + ' (' + obj["provincia|sigla"] + ') ';
+                                        }
+
+                                    ,
+                                    'option-value':
+                                        'id',
+                                }
+                            ,
+                            label: 'Scuola',
+                            divider:
+                                'before',
+                            dividerClass:
+                                'text-primary-700 my-5',
+                            dividerContentClass:
+                                'font-bold border-1 p-2',
+                            dividerContent:
+                                'Scuola di provenienza',
+                        }
+                    ,
+                    'scuola_estera':
+                        {
+                            type: 'w-input',
+                        }
+                    ,
+                    'classe':
+                        {
+                            type: "w-select",
+                            layout:
+                                {
+                                    colClass: 'col-span-6 md:col-span-3',
+                                }
+                        }
+                    ,
+                    'sezione':
+                        {
+                            type: "w-input",
+                            layout:
+                                {
+                                    colClass: 'col-span-6 md:col-span-3',
+                                }
+                        }
+                    ,
+                    'gen1_titolo_studio_id':
+                        {
+                            type: "w-select",
+                            divider:
+                                'before',
+                            dividerClass:
+                                'text-primary-700 my-5',
+                            dividerContentClass:
+                                'font-bold border-1 p-2',
+                            dividerContent:
+                                'Dati aggiuntivi della famiglia',
+                            //type : "w-input",
+                            //domainValues : [],
+                            //domainValuesOrder : [],
+                        }
+                    ,
+                    'gen2_titolo_studio_id':
+                        {
+                            type: "w-select",
+                            //domainValues : [],
+                            //domainValuesOrder : [],
+                        }
+                    ,
+                    'frat1_titolo_studio_id':
+                        {
+                            type: "w-select",
+                            //domainValues : [],
+                            //domainValuesOrder : [],
+                        }
+                    ,
+                    'frat2_titolo_studio_id':
+                        {
+                            type: "w-select",
+                            //domainValues : [],
+                            //domainValuesOrder : [],
+                        }
+                    ,
+                    'frat3_titolo_studio_id':
+                        {
+                            type: "w-select",
+                            //domainValues : [],
+                            //domainValuesOrder : [],
+                        }
+                    ,
+                    'gen1_professione_id':
+                        {
+                            type: "w-select",
+                            //domainValues : [],
+                            //domainValuesOrder : [],
+                        }
+                    ,
+                    'gen2_professione_id':
+                        {
+                            type: "w-select",
+                            //domainValues : [],
+                            //domainValuesOrder : [],
+                        }
+                    ,
+                    'gen1_professione_altro':
+                        {
+                            type: "w-input",
+                        }
+                    ,
+                    'gen2_professione_altro':
+                        {
+                            type: "w-input",
+                        }
+                    ,
+                    'note':
+                        {
+                            type: "w-textarea",
+                        }
+                    ,
+                    'profilo':
+                        {
+                            type: "w-textarea",
+                            divider:
+                                'before',
+                            dividerClass:
+                                'text-primary-700 my-5',
+                            dividerContentClass:
+                                'font-bold border-1 p-2',
+                            dividerContent:
+                                'Profilo, esperienze, motivazioni',
+                            layout:
+                                {
+                                    lastInRow: true,
+                                }
+                        }
+                    ,
+                    'partecipazione_concorsi':
+                        {
+                            type: "w-textarea",
+                        }
+                    ,
+                    'inglese_livello_linguistico_id':
+                        {
+                            type: "w-select",
+                            //domainValues : [],
+                            //domainValuesOrder : [],
+                            divider:
+                                'before',
+                            dividerClass:
+                                'text-primary-700 my-5',
+                            dividerContentClass:
+                                'font-bold border-1 p-2',
+                            dividerContent:
+                                'Competenze linguistiche',
+                        }
+                    ,
+                    'francese_livello_linguistico_id':
+                        {
+                            type: "w-select",
+                            //domainValues : [],
+                            //domainValuesOrder : [],
+                        }
+                    ,
+                    'tedesco_livello_linguistico_id':
+                        {
+                            type: "w-select",
+                            //domainValues : [],
+                            //domainValuesOrder : [],
+                        }
+                    ,
+                    'spagnolo_livello_linguistico_id':
+                        {
+                            type: "w-select",
+                            //domainValues : [],
+                            //domainValuesOrder : [],
+                        }
+                    ,
+                    'cinese_livello_linguistico_id':
+                        {
+                            type: "w-select",
+                            //domainValues : [],
+                            //domainValuesOrder : [],
+                        }
+                    ,
+                    'altre_competenze_linguistiche':
+                        {
+                            type: "w-input",
+                        }
+                    ,
+                    'esperienze_estere':
+                        {
+                            type: "w-textarea",
+                        }
+                    ,
+                    'settore_professionale':
+                        {
+                            type: "w-textarea",
+                        }
+                    ,
+                    'motivazioni':
+                        {
+                            type: "w-textarea",
+                        }
+                    ,
+                    'modalita_conoscenza_sns_id':
+                        {
+                            type: "w-select",
+                            //domainValues : [],
+                            //domainValuesOrder : [],
+                            divider:
+                                'before',
+                            dividerClass:
+                                'text-primary-700 my-5',
+                            dividerContentClass:
+                                'font-bold border-1 p-2',
+                            dividerContent:
+                                'Altre info',
+
+                        }
+                    ,
+                    'informativa':
+                        {
+                            type: "w-select",
+                            'label':
+                                'Informativa privacy',
+                            //domainValues : [],
+                            //domainValuesOrder : [],
+                        }
+                    ,
+                    'media':
+                        {
+                            type: "w-hidden",
+                        }
+                    ,
+                    'tipo':
+                        {
+                            type: "w-hidden",
+                            //domainValues : [],
+                            //domainValuesOrder : [],
+                        }
+                    ,
+                    'user_id':
+                        {
+                            type: "w-hidden",
+                            //domainValues : [],
+                            //domainValuesOrder : [],
+                        }
+                    ,
+
+                    'voti':
+                        {
+                            type: 'w-hasmany',
+                            layout:
+                                {
+                                    'colClass':
+                                        'col-span-12',
+                                }
+                            ,
+                            label: '',
+                            divider:
+                                'before',
+                            dividerClass:
+                                'text-blue-700 my-5',
+                            dividerContentClass:
+                                'font-bold border-1 p-2',
+                            dividerContent:
+                                'Voti',
+
+
+                            // template: {
+                            //     name: "tpl-record",
+                            //     layoutType: "full",
+                            //     labelType: "none"
+                            // },
+                            hasmanyType:
+                                'list',
+                            hasmanyConf:
+                                {
+                                    getFieldName(name) {
+                                        return 'voti-' + name + '[]';
+
+                                    }
+                                    ,
+                                    actions: ['action-insert', 'action-delete', 'action-delete-selected'],
+                                    modelName:
+                                        'candidato_voti',
+                                    fields:
+                                        [
+                                            'id',
+                                            // 'nome_it',
+                                            'materia_id',
+                                            'voto_anno_1',
+                                            'voto_anno_2',
+                                            'voto_primo_quadrimestre',
+                                        ],
+                                    fieldsConfig:
+                                        {
+                                            id: {
+                                                type: 'w-hidden',
+                                            }
+                                            ,
+                                            materia_id: {
+                                                type: 'w-select',
+                                            }
+                                            ,
+                                            voto_anno_1: {
+                                                type: 'w-input',
+                                                inputType:
+                                                    'number',
+                                            }
+                                            ,
+                                            voto_anno_2: {
+                                                type: 'w-input',
+                                                inputType:
+                                                    'number',
+                                            }
+                                            ,
+                                            voto_primo_quadrimestre: {
+                                                type: 'w-input',
+                                                inputType:
+                                                    'number',
+                                            }
+                                            ,
+                                        }
+                                }
+                        }
+                    ,
+                    attachments: {
+                        type: 'w-hasmany',
+                        langContext:
+                            'attachments.fields',
+
+                        hasmanyConf:
+                            {
+                                fields: [
+                                    'id', 'nome', 'resource', 'status'
+                                ],
+                                fieldsConfig:
+                                    {
+                                        resource: {
+                                            type: 'w-upload-ajax',
+                                            extensions:
+                                                ['pdf', 'doc', 'docx'],
+                                            //extensions : ['csv','xls'],
+                                            maxFileSize:
+                                                '2M',
+                                            ajaxFields:
+                                                {
+                                                    field: 'attachments|resource',
+                                                    resource_type:
+                                                        'attachment'
+                                                }
+                                            ,
+                                            modelName: 'candidato',
+                                            previewConf:
+                                                {
+                                                    iconSize: 'fa-3x'
+                                                }
+                                            ,
+                                            label: 'File',
+                                        }
+                                        ,
+                                        status: {
+                                            type: 'w-hidden',
+                                        }
+                                        ,
+                                        id: {
+                                            type: 'w-hidden',
+                                        }
+                                        ,
+                                        nome: {
+                                            type: 'w-hidden',
+                                        }
+                                        ,
+                                    }
+                            }
+
                     }
+                    ,
 
-                },
+                }
 
-            }
-
-        },
-        view: {
-            type: 'v-view'
         }
+        ,
+        view:
+            {
+                type: 'v-view'
+            }
     }
 }
