@@ -4,13 +4,12 @@
 <!--    dark:bg-linear-to-br from-surface-900 to-surface-500-->
     <div id="app-sidebar-colored" class="w-[280px] bg-primary dark:bg-background  h-screen hidden lg:block shrink-0 absolute lg:static left-0 top-0 z-10 select-none">
       <div class="flex flex-col h-full">
-        <div class="p-4 flex items-center gap-4">
-          <img src="@/application/assets/images/logo-sns.png" alt="Scuola Normale Superiore" class="max-h-[45px]"/>
-          <span class="text-lg font-semibold leading-tight text-primary-contrast ">{{ appName }}</span>
+        <div class="p-4 flex items-center justify-center gap-4">
+          <img src="@/application/assets/images/logo-sns.png" alt="Scuola Normale Superiore" class="max-h-[50px]"/>
         </div>
         <SidebarGroupedMenu></SidebarGroupedMenu>
         <div v-if="templateConfig.layoutsConf.SidebarGroupedLayout2.profileMenu==='sidebar'"
-             class="py-2 mt-auto border-t border-primary-400 dark:border-primary-300">
+             class="py-2 mt-auto border-t border-primary-400 dark:border-primary-300 bg-primary text-primary">
           <ul class="list-none p-2 m-0 hidden animate-duration-150 overflow-hidden">
             <li>
               <router-link to="/profilo"
@@ -53,7 +52,12 @@
       </div>
     </div>
     <div class="min-h-screen flex flex-col relative flex-auto">
-      <div class="flex justify-between items-center py-4 px-8 bg-surface-0 dark:bg-surface-900 border-b border-surface-200 dark:border-surface-700 relative lg:static">
+      <div class="flex justify-between items-center py-4 px-8 bg-primary
+      dark:bg-surface-900 border-b border-surface-200 dark:border-surface-700 relative lg:static">
+        <span class="text-lg font-semibold leading-tight text-primary-contrast ">
+          SNS Orientamento - Backoffice
+        </span>
+
         <div class="flex items-center">
           <a
               v-styleclass="{
@@ -66,7 +70,7 @@
                             resizeSelector: '.resize-container-2',
                             hideOnResize: true
                         }"
-              class="cursor-pointer block lg:hidden text-surface-700 dark:text-surface-100 mr-4"
+              class="cursor-pointer block lg:hidden text-surface-100 dark:text-surface-100 mr-4"
           >
             <i class="fa fa-bars text-xl!" />
           </a>
@@ -103,7 +107,7 @@
                                 leaveActiveClass: 'animate-fadeoutright',
                                 hideOnOutsideClick: true
                             }"
-              class="cursor-pointer block-inline text-surface-700 dark:text-surface-100 mr-4"
+              class="cursor-pointer block-inline text-surface-100 dark:text-surface-100 mr-4"
           >
             <i class="fa fa-user text-xl!"/>
           </a>
