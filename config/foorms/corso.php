@@ -126,7 +126,7 @@ return [
     ],
     'list' => [
 
-        'basic_query_fields' => ['titolo'],
+        'basic_query_fields' => ['titolo','note'],
         'actions' => [
             'set' => [
                 'allowed_fields' => [

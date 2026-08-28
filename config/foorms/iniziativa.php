@@ -111,7 +111,7 @@ return [
     ],
     'list' => [
 
-        'basic_query_fields' => ['titolo'],
+        'basic_query_fields' => ['titolo', 'descrizione'],
         'actions' => [
             'set' => [
                 'allowed_fields' => [

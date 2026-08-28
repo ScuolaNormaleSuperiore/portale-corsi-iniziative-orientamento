@@ -6,15 +6,16 @@ export default () => {
     search: {
         type: 'v-search',
         modelName : 'corso',
+		basicSearchPlaceholder: "Titolo, note ...",
         fields: [
-			'titolo',
+			// 'titolo',
 			'iniziativa_id',
 
         ],
         fieldsConfig: {
-			'titolo' : {
-                type : "w-input",
-			},
+			// 'titolo' : {
+            //     type : "w-input",
+			// },
 			'iniziativa_id' : {
                 type : "w-select",
                 //domainValues : [],
@@ -104,10 +105,10 @@ export default () => {
                 type : "w-text",
 			},
 			'data_inizio' : {
-                type : "w-text",
+                type : "w-date-text",
 			},
 			'data_fine' : {
-                type : "w-text",
+                type : "w-date-text",
 			},
 			'luogo' : {
                 type : "w-text",

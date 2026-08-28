@@ -26,6 +26,14 @@ export default [
                 }
             },
             {
+                path: '/tabelle',
+                name: 'tabelle',
+                component: () => import('./pages/SupportTablesPage.vue'),
+                meta : {
+                    requiredAuth : true,
+                }
+            },
+            {
                 path: '/componenti-custom',
                 name: 'componenti-custom',
                 component: () => import('./pages/ComponentiCustom.vue'),

@@ -137,9 +137,28 @@ return [
                     "visible" => ['Superutente'],
                 ],
             ],
+        ],
+        [
+            "label" => 'Admin',
+            'icon' => 'fa-solid fa-toolbox',
+            "items" => [
+//                    [
+//                        "label" =>'Dashboard', "icon"=>'fa fa-tachometer-alt', "to"=>'/'
+//                    ],
+                [
+                    "label" => 'Utenti', "icon" => 'fa fa-users', "to" => '/manage/ModelUser',
+                    "visible" => ['Superutente'],
+                ],
+                [
+                    "label" => 'Richieste scuole', "icon" => 'fa fa-circle-question', "to" => '/manage/ModelScuolaRichiesta',
+                    "visible" => ['Superutente'],
+                ],
+
+                [
+                    "label" => 'Tabelle di supporto', "icon" => 'fa fa-wrench', "to" => '/tabelle',
+                    "visible" => ['Superutente'],
+                ],
+            ]
         ]
-
-
     ]
-
 ];

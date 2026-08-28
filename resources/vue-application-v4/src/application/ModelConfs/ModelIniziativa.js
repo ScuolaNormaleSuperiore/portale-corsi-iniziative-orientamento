@@ -6,8 +6,9 @@ export default () => {
     search: {
         type: 'v-search',
         modelName : 'iniziativa',
+        basicSearchPlaceholder: "Titolo, descrizione ...",
         fields: [
-			'titolo',
+			// 'titolo',
 
         ],
         fieldsConfig: {
@@ -87,10 +88,10 @@ export default () => {
                 type : "w-text",
 			},
 			'data_apertura' : {
-                type : "w-text",
+                type : "w-date-text",
 			},
 			'data_chiusura' : {
-                type : "w-text",
+                type : "w-date-text",
 			},
 			'modalita_candidatura' : {
                 type : "w-text",
