@@ -220,6 +220,7 @@
     "model.comune": "Comune|comuni",
     "model.faq_categoria": "Categoria FAQ|categorie FAQ",
     "model.faq": "Faq|faqs",
+    "model.categoria": "Categoria|categorie",
     "pagination.previous": "\u0026laquo; Previous",
     "pagination.next": "Next \u0026raquo;",
     "validation.accepted": "Il campo :attribute deve essere accettato.",
@@ -863,10 +864,10 @@
     "video.fields.homepage.label": "In home page",
     "video.fields.slug_it.label": "Slug",
     "video.fields.materia_id.label": "Materia",
-    "video.fields.categoria.label": "model.categoria",
+    "video.fields.categoria.label": "categoria|categorie",
     "video.fields.categoria.nome_it.label": "Nome",
     "video.fields.picture.label": "Foto",
-    "video.relations.categoria.label": "model.categoria",
+    "video.relations.categoria.label": "categoria|categorie",
     "scuola_richiesta.label": "richiesta registrazione scuola|richieste registrazioni scuole",
     "scuola_richiesta.fields.email.label": "Email",
     "scuola_richiesta.fields.scuola_id.label": "Scuola",
@@ -968,9 +969,9 @@
     "faq.label": "faq|faqs",
     "faq.fields.domanda.label": "Domanda",
     "faq.fields.risposta.label": "Risposta",
-    "faq.fields.categoria_id.label": "Categoria id",
+    "faq.fields.categoria_id.label": "Categoria",
     "faq.fields.id.label": "Id",
-    "faq.fields.categoria.label": "model.categoria",
+    "faq.fields.categoria.label": "categoria|categorie",
     "faq.fields.categoria.nome.label": "Nome",
-    "faq.relations.categoria.label": "model.categoria"
+    "faq.relations.categoria.label": "categoria|categorie"
 }

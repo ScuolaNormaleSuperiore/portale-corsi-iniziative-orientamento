@@ -6,7 +6,7 @@ export default () => {
         type: 'v-search',
         modelName : 'avviso',
         fields: [
-			'descrizione',
+			// 'descrizione',
 
         ],
         fieldsConfig: {

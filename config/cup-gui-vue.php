@@ -111,7 +111,7 @@ return [
                     "label" => 'Avvisi', "icon" => 'fal fa-exclamation-circle', "to" => '/manage/ModelAvviso'
                 ],
                 [
-                    "label" => 'Copertina', "icon" => 'fal fa-star', "to" => '/manage/ModelCopertina/edit/1'
+                    "label" => 'Copertina', "icon" => 'fal fa-star', "to" => '/manage/edit/ModelCopertina/1'
                 ],
                 [
                     "label" => 'Categorie FAQ', "icon" => 'fal fa-question-circle', "to" => '/manage/ModelFaqCategoria'

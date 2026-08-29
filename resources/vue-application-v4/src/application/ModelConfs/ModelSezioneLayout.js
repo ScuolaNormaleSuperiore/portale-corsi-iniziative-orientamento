@@ -6,7 +6,7 @@ export default () => {
         type: 'v-search',
         modelName : 'sezione_layout',
         fields: [
-			'nome',
+			// 'nome',
 
         ],
         fieldsConfig: {

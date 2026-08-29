@@ -102,7 +102,7 @@ return array (
   'scuola' => 'Scuola',
   'testo_it' => 'testo it',
   'video_id' => 'Youtube ID',
-  'categoria_id' => 'categoria id',
+  'categoria_id' => 'categoria',
   'token' => 'token',
   'created_at' => 'created at',
   'approvata' => 'approvata',

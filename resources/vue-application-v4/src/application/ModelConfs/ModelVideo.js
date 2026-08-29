@@ -8,7 +8,7 @@ export default () => {
         type: 'v-search',
         modelName: 'video',
         fields: [
-            'titolo_it',
+            // 'titolo_it',
 
         ],
         fieldsConfig: {

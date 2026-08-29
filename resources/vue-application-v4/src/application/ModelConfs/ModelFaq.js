@@ -6,7 +6,7 @@ export default () => {
         type: 'v-search',
         modelName : 'faq',
         fields: [
-			'domanda',
+			// 'domanda',
 			'categoria_id',
 
         ],

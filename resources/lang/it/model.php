@@ -41,4 +41,5 @@ return array (
   'comune' => 'comune|comuni',
   'faq_categoria' => 'categoria FAQ|categorie FAQ',
   'faq' => 'faq|faqs',
+    'categoria' => 'categoria|categorie',
 );
