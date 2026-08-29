@@ -9,10 +9,6 @@ export default () => {
 			// 'anno',
 			'regione_id',
 			'provincia_id',
-			'codice',
-			'denominazione',
-			'comune',
-			'email_riferimento',
 
         ],
         fieldsConfig: {
@@ -46,6 +42,8 @@ export default () => {
         },
 		searchType : 'advanced',
 		searchLabel: false,
+        searchWithButton: true,
+        basicSearchPlaceholder: 'Digita alcune lettere del codice, della denominazione, del comune o della email di riferimento della scuola...'
         // groups: {
         //     'g0': {
         //         fields: [
