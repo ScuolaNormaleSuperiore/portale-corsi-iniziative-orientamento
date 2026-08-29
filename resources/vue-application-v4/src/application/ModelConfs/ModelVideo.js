@@ -66,7 +66,7 @@ export default () => {
                     //+ "background-color: red;";
 
                     //[style]="'background-image:url('+getImage(element.id)+')'"
-                    that.value = "<div class='w-5rem h-4rem m-auto bg-contain bg-no-repeat' " +
+                    that.value = "<div class='w-[5rem] h-[4rem] m-auto bg-contain bg-no-repeat' " +
                         // ":style=\"{ 'background-image': url('" + url + "') }\" " +
                         //":style=\"{ 'background-image': url('" + url + "') }\" " +
                         "style='" + style + "' >&nbsp;" +
@@ -103,11 +103,13 @@ export default () => {
                     }
 
                     let r = that.createRoute('set');
-                    r.modelName = 'video'
+                    r.setValues({
+                        modelName: 'video'
+                    })
                     r.setParams({
                         field: 'ordine',
                         value: st,
-                        id: that.conf.pk,
+                        id: that.modelData.id,
                     })
                     cs.Server.route(r, function (json) {
                         console.debug('json', json)

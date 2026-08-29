@@ -7,7 +7,7 @@ export default () => {
         type: 'v-search',
         modelName : 'pagina_orientamento',
         fields: [
-			'titolo_it',
+			// 'titolo_it',
 
         ],
         fieldsConfig: {
@@ -71,7 +71,9 @@ export default () => {
                     }
 
                     let r = that.createRoute('set');
-                    r.modelName = 'pagina_orientamento'
+                    r.setValues({
+                        modelName: 'pagina_orientamento'
+                    })
                     r.setParams({
                         field: 'ordine',
                         value: st,
@@ -160,9 +162,9 @@ export default () => {
 
             attachments : {
                 type :'w-hasmany',
-                langContext : 'attachments.fields',
 
                 hasmanyConf : {
+                    langContext : 'pagina.fields.attachments',
                     fields : [
                         'id','nome','resource','status'
                     ],

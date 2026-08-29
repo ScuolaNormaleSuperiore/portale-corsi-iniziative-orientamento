@@ -7,7 +7,7 @@ export default () => {
         type: 'v-search',
         modelName : 'pagina',
         fields: [
-			'titolo_it',
+			// 'titolo_it',
 
         ],
         fieldsConfig: {
@@ -109,9 +109,9 @@ export default () => {
 
             attachments : {
                 type :'w-hasmany',
-                langContext : 'attachments.fields',
 
                 hasmanyConf : {
+                    langContext : 'pagina.fields.attachments',
                     fields : [
                         'id','nome','resource','status'
                     ],

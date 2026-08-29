@@ -8,7 +8,7 @@ export default () => {
         type: 'v-search',
         modelName : 'evento',
         fields: [
-			'titolo_it',
+			// 'titolo_it',
 
         ],
         fieldsConfig: {
@@ -65,7 +65,7 @@ export default () => {
                     //+ "background-color: red;";
 
                     //[style]="'background-image:url('+getImage(element.id)+')'"
-                    that.value = "<div class='w-5rem h-4rem m-auto bg-contain bg-no-repeat' " +
+                    that.value = "<div class='w-[5rem] h-[4rem] m-auto bg-contain bg-no-repeat' " +
                         // ":style=\"{ 'background-image': url('" + url + "') }\" " +
                         //":style=\"{ 'background-image': url('" + url + "') }\" " +
                         "style='" + style + "' >&nbsp;" +
@@ -74,7 +74,7 @@ export default () => {
                 },
             },
 			'data' : {
-                type : "w-text",
+                type : "w-date-text",
 			},
 			'orario' : {
                 type : "w-text",
@@ -97,7 +97,9 @@ export default () => {
 					}
 
 					let r = that.createRoute('set');
-					r.modelName = 'evento'
+                    r.setValues({
+                        modelName: 'evento'
+                    })
 					r.setParams({
 						field: 'evidenza',
 						value: st,

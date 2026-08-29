@@ -7,8 +7,8 @@ export default () => {
         type: 'v-search',
         modelName: 'studente_orientamento',
         fields: [
-            'nome',
-            'cognome',
+            // 'nome',
+            // 'cognome',
             'materia_id',
 
         ],
@@ -36,6 +36,7 @@ export default () => {
         },
         searchType: 'advanced',
         searchLabel: false,
+        searchWithButton: true,
         // groups: {
         //     'g0': {
         //         fields: [
@@ -79,7 +80,7 @@ export default () => {
                     //+ "background-color: red;";
 
                     //[style]="'background-image:url('+getImage(element.id)+')'"
-                    that.value = "<div class='w-5rem h-4rem m-auto bg-contain bg-no-repeat' " +
+                    that.value = "<div class='w-[5rem] h-[4rem] m-auto bg-contain bg-no-repeat' " +
                         // ":style=\"{ 'background-image': url('" + url + "') }\" " +
                         //":style=\"{ 'background-image': url('" + url + "') }\" " +
                         "style='" + style + "' >&nbsp;" +
