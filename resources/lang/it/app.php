@@ -212,6 +212,8 @@ return array(
     'salvataggio-ok' => 'Salvataggio avvenuto con successo!',
     'vista' => 'Vista',
 
+    'search_placeholder' => 'Digita alcune lettere e premi invio per iniziare la ricerca',
+
     'seleziona' => 'Seleziona...',
 
     'import-desc' => "

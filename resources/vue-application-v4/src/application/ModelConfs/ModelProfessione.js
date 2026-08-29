@@ -6,7 +6,7 @@ export default () => {
         type: 'v-search',
         modelName : 'professione',
         fields: [
-			'nome',
+			// 'nome',
 
         ],
         fieldsConfig: {

@@ -100,6 +100,7 @@ return [
     ],
     'list' => [
 
+        'basic_query_fields' => ['cognome', 'nome'],
         'actions' => [
             'set' => [
                 'allowed_fields' => [

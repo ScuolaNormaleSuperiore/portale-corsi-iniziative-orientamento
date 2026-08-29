@@ -6,7 +6,7 @@ export default () => {
         type: 'v-search',
         modelName : 'comune',
         fields: [
-			'nome',
+			// 'nome',
 			'provincia_id',
 			'regione_id',
 			// 'cap',
@@ -54,6 +54,7 @@ export default () => {
         },
 		searchType: 'advanced',
 		searchLabel: false,
+		searchWithButton: true,
         // groups: {
         //     'g0': {
         //         fields: [

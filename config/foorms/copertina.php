@@ -100,6 +100,7 @@ return [
     ],
     'list' => [
 
+        'basic_query_fields' => ['titolo_it'],
         'dependencies' => [
             'search' => 'search',
         ],

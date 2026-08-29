@@ -5,7 +5,7 @@ export default () => {
         type: 'v-search',
         modelName: 'materia',
         fields: [
-            'nome',
+            // 'nome',
 
         ],
         fieldsConfig: {

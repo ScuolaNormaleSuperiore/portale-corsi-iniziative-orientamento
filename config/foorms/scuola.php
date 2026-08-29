@@ -199,6 +199,7 @@ return [
     ],
     'list' => [
 
+        'basic_query_fields' => ['denominazione'],
         'dependencies' => [
             'search' => 'search',
         ],

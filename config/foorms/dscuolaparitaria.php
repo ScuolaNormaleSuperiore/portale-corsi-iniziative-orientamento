@@ -53,6 +53,7 @@ return [
     'list' => [
         'model' => 'scuola',
         'models_namespace' => "App\\DatafileModels\\",
+        'basic_query_fields' => ['DENOMINAZIONESCUOLA'],
 
         'pagination' => [
             'per_page' => 20,

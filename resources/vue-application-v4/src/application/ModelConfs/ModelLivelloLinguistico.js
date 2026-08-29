@@ -6,7 +6,7 @@ export default () => {
         type: 'v-search',
         modelName : 'livello_linguistico',
         fields: [
-			'nome',
+			// 'nome',
 
         ],
         fieldsConfig: {

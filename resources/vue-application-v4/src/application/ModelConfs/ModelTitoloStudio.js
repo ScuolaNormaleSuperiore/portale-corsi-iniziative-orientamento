@@ -6,7 +6,7 @@ export default () => {
         type: 'v-search',
         modelName : 'titolo_studio',
         fields: [
-			'nome',
+			// 'nome',
 
         ],
         fieldsConfig: {

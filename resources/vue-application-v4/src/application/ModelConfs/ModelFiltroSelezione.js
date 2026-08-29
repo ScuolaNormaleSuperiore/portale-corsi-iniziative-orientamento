@@ -6,7 +6,7 @@ export default () => {
         type: 'v-search',
         modelName : 'filtro_selezione',
         fields: [
-			'nome',
+			// 'nome',
 
         ],
         fieldsConfig: {

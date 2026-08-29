@@ -355,6 +355,7 @@ return [
     ],
     'list' => [
         'model' => 'candidato',
+        'basic_query_fields' => ['cognome', 'nome', 'codice_fiscale'],
         'actions' => [
         ],
         'allowed_actions' => [

@@ -6,8 +6,8 @@ export default () => {
         type: 'v-search',
         modelName : 'provincia',
         fields: [
-			'nome',
-			'sigla',
+			// 'nome',
+			// 'sigla',
 			'regione_id',
 
         ],
@@ -27,6 +27,7 @@ export default () => {
         },
         searchType: 'basic',
         searchLabel: false,
+        searchWithButton: true,
         // groups: {
         //     'g0': {
         //         fields: [

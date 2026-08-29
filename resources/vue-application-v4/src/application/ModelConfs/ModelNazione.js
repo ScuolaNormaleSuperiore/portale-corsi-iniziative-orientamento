@@ -6,8 +6,8 @@ export default () => {
         type: 'v-search',
         modelName : 'nazione',
         fields: [
-			'codice_iso_2',
-			'nome',
+			// 'codice_iso_2',
+			// 'nome',
         ],
         fieldsConfig: {
 			'codice_istat' : {

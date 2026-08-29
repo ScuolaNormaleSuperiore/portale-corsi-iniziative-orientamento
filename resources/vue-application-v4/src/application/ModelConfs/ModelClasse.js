@@ -6,7 +6,7 @@ export default () => {
         type: 'v-search',
         modelName : 'classe',
         fields: [
-			'nome_it',
+			// 'nome_it',
 
         ],
         fieldsConfig: {

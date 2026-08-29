@@ -175,6 +175,7 @@
     "app.salva-torna-indietro": "Salva e chiudi",
     "app.salvataggio-ok": "Salvataggio avvenuto con successo!",
     "app.vista": "Vista",
+    "app.search_placeholder": "Digita alcune lettere e premi invio per iniziare la ricerca",
     "app.seleziona": "Seleziona...",
     "app.import-desc": "\n        \u003Cp\u003EL\u0027importazione avverr\u00e0 in due fasi:\u003C/p\u003E\n        \u003Cul\u003E\n            \u003Cli\u003Ela lettura del file e check degli errori\u003C/li\u003E\n            \u003Cli\u003Esalvataggio del file importato\u003C/li\u003E\n        \u003C/ul\u003E\n    ",
     "app.import-desc-scuola-pubblica": "\n        \u003Cp\u003EL\u0027importazione avverr\u00e0 in due fasi:\u003C/p\u003E\n        \u003Cul\u003E\n            \u003Cli\u003Ela lettura del file delle scuole pubbliche e check degli errori\u003C/li\u003E\n            \u003Cli\u003Esalvataggio del file importato\u003C/li\u003E\n        \u003C/ul\u003E\n    ",

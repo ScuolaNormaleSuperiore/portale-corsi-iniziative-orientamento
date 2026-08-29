@@ -99,6 +99,7 @@ return [
     ],
     'list' => [
 
+        'basic_query_fields' => ['nome','codice_iso_2'],
         'dependencies' => [
             'search' => 'search',
         ],

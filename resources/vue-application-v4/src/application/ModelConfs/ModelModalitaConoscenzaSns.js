@@ -6,7 +6,7 @@ export default () => {
         type: 'v-search',
         modelName : 'modalita_conoscenza_sns',
         fields: [
-			'nome',
+			// 'nome',
 
         ],
         fieldsConfig: {

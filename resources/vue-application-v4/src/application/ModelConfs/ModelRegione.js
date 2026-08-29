@@ -6,7 +6,7 @@ export default () => {
         type: 'v-search',
         modelName : 'regione',
         fields: [
-			'nome',
+			// 'nome',
 
         ],
         fieldsConfig: {

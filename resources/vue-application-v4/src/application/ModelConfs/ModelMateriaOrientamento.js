@@ -6,7 +6,7 @@ export default () => {
         type: 'v-search',
         modelName : 'materia_orientamento',
         fields: [
-			'nome_it',
+			// 'nome_it',
 			'classe_id',
 
         ],
@@ -23,6 +23,7 @@ export default () => {
         },
         searchType: 'basic',
         searchLabel: false,
+        searchWithButton: true,
         // groups: {
         //     'g0': {
         //         fields: [

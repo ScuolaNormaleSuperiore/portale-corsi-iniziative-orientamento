@@ -53,6 +53,7 @@ return [
     'list' => [
         'model' => 'cup_geo_comuni_istat',
         'models_namespace' => "App\\DatafileModels\\",
+        'basic_query_fields' => ['nome_it'],
 
         'pagination' => [
             'per_page' => 20,
