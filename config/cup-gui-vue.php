@@ -53,109 +53,109 @@ return [
     "menu" => [
         [
             "label" => 'Migration',
-            "icon" => 'fa fa-lightbulb',
+            "icon" => 'fal fa-lightbulb',
             "to" => '/manage/ModelCupparisEntity',
             //"visible" => ['Admin','Operatore'],  // mi aspetto il ruolo per il quale e' visibile
             "visible" => ['Superutente'],
         ],
         [
             "label" => 'Candidati',
-            'icon' => 'fa fa-list-alt',
+            'icon' => 'fal fa-list-alt',
             "items" => [
                 [
-                    "label" => 'Candidati', "icon" => 'fa fa-graduation-cap', "to" => '/manage/ModelCandidato'
+                    "label" => 'Candidati', "icon" => 'fal fa-graduation-cap', "to" => '/manage/ModelCandidato'
                 ],
             ],
         ],
         [
             "label" => 'Iniziative e corsi',
-            'icon' => 'fa fa-calendar-alt',
+            'icon' => 'fal fa-calendar-alt',
             "items" => [
                 [
-                    "label" => 'Iniziative', "icon" => 'fa fa-list-alt', "to" => '/manage/ModelIniziativa'
+                    "label" => 'Iniziative', "icon" => 'fal fa-list-alt', "to" => '/manage/ModelIniziativa'
                 ],
                 [
-                    "label" => 'Corsi', "icon" => 'fa fa-book', "to" => '/manage/ModelCorso'
+                    "label" => 'Corsi', "icon" => 'fal fa-book', "to" => '/manage/ModelCorso'
                 ],
             ],
         ],
         [
             "label" => 'Gestione editoriale',
-            'icon' => 'fa fa-edit',
+            'icon' => 'fal fa-edit',
             "items" => [
                 [
-                    "label" => 'Pagine orientamento', "icon" => 'fa fa-file-alt', "to" => '/manage/ModelPaginaOrientamento'
+                    "label" => 'Pagine orientamento', "icon" => 'fal fa-file-alt', "to" => '/manage/ModelPaginaOrientamento'
                 ],
                 [
-                    "label" => 'Pagine standard', "icon" => 'fa fa-file-alt', "to" => '/manage/ModelPagina'
+                    "label" => 'Pagine standard', "icon" => 'fal fa-file-alt', "to" => '/manage/ModelPagina'
                 ],
                 [
-                    "label" => 'Pagine info corsi', "icon" => 'fa fa-file-alt', "to" => '/manage/ModelPaginaInfo'
+                    "label" => 'Pagine info corsi', "icon" => 'fal fa-file-alt', "to" => '/manage/ModelPaginaInfo'
                 ],
 //                    [
-//                        "label" => 'News', "icon" => 'fa fa-newspaper', "to" => '/manage/ModelNews'
+//                        "label" => 'News', "icon" => 'fal fa-newspaper', "to" => '/manage/ModelNews'
 //                    ],
                 [
-                    "label" => 'Eventi', "icon" => 'fa fa-bullhorn', "to" => '/manage/ModelEvento'
+                    "label" => 'Eventi', "icon" => 'fal fa-bullhorn', "to" => '/manage/ModelEvento'
                 ],
                 [
-                    "label" => 'Sportello studenti', "icon" => 'fa fa-users', "to" => '/manage/ModelStudenteOrientamento'
+                    "label" => 'Sportello studenti', "icon" => 'fal fa-users', "to" => '/manage/ModelStudenteOrientamento'
                 ],
                 [
                     "label" => 'Video', "icon" => 'fab fa-youtube', "to" => '/manage/ModelVideo'
                 ],
                 [
-                    "label" => 'Testi statici', "icon" => 'fa fa-font', "to" => '/manage/ModelSezioneLayout'
+                    "label" => 'Testi statici', "icon" => 'fal fa-font', "to" => '/manage/ModelSezioneLayout'
                 ],
                 [
-                    "label" => 'Avvisi', "icon" => 'fa fa-exclamation-circle', "to" => '/manage/ModelAvviso'
+                    "label" => 'Avvisi', "icon" => 'fal fa-exclamation-circle', "to" => '/manage/ModelAvviso'
                 ],
                 [
-                    "label" => 'Copertina', "icon" => 'fa fa-star', "to" => '/manage/ModelCopertina/edit/1'
+                    "label" => 'Copertina', "icon" => 'fal fa-star', "to" => '/manage/ModelCopertina/edit/1'
                 ],
                 [
-                    "label" => 'Categorie FAQ', "icon" => 'fa fa-question-circle', "to" => '/manage/ModelFaqCategoria'
+                    "label" => 'Categorie FAQ', "icon" => 'fal fa-question-circle', "to" => '/manage/ModelFaqCategoria'
                 ],
                 [
-                    "label" => 'FAQs', "icon" => 'fa fa-question', "to" => '/manage/ModelFaq'
+                    "label" => 'FAQs', "icon" => 'fal fa-question', "to" => '/manage/ModelFaq'
                 ],
             ],
         ],
         [
             "label" => 'Scuole',
-            'icon' => 'fa fa-school',
+            'icon' => 'fal fa-school',
             "items" => [
                 [
-                    "label" => 'Scuole', "icon" => 'fa fa-school', "to" => '/manage/ModelScuola'
+                    "label" => 'Scuole', "icon" => 'fal fa-school', "to" => '/manage/ModelScuola'
                 ],
                 [
-                    "label" => 'Importa scuole pubbliche', "icon" => "fa fa-upload", "to" => '/import/ModelDScuola',
+                    "label" => 'Importa scuole pubbliche', "icon" => "fal fa-upload", "to" => '/import/ModelDScuola',
                     "visible" => ['Superutente'],
                 ],
                 [
-                    "label" => 'Importa scuole paritarie', "icon" => "fa fa-upload", "to" => '/import/ModelDScuolaParitaria',
+                    "label" => 'Importa scuole paritarie', "icon" => "fal fa-upload", "to" => '/import/ModelDScuolaParitaria',
                     "visible" => ['Superutente'],
                 ],
             ],
         ],
         [
             "label" => 'Admin',
-            'icon' => 'fa-solid fa-toolbox',
+            'icon' => 'fal fa-toolbox',
             "items" => [
 //                    [
-//                        "label" =>'Dashboard', "icon"=>'fa fa-tachometer-alt', "to"=>'/'
+//                        "label" =>'Dashboard', "icon"=>'fal fa-tachometer-alt', "to"=>'/'
 //                    ],
                 [
-                    "label" => 'Utenti', "icon" => 'fa fa-users', "to" => '/manage/ModelUser',
+                    "label" => 'Utenti', "icon" => 'fal fa-users', "to" => '/manage/ModelUser',
                     "visible" => ['Superutente'],
                 ],
                 [
-                    "label" => 'Richieste scuole', "icon" => 'fa fa-circle-question', "to" => '/manage/ModelScuolaRichiesta',
+                    "label" => 'Richieste scuole', "icon" => 'fal fa-question-circle', "to" => '/manage/ModelScuolaRichiesta',
                     "visible" => ['Superutente'],
                 ],
 
                 [
-                    "label" => 'Tabelle di supporto', "icon" => 'fa fa-wrench', "to" => '/tabelle',
+                    "label" => 'Tabelle di supporto', "icon" => 'fal fa-wrench', "to" => '/tabelle',
                     "visible" => ['Superutente'],
                 ],
             ]

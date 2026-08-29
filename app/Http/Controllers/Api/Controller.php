@@ -86,7 +86,7 @@ class Controller extends BaseController
         if (\config('cupparis-vue-client.profile_items_in_menu')) {
             $menu[] = [
                 "label"  =>'Profilo',
-                'icon' => 'fa fa-user',
+                'icon' => 'fal fa-user',
                 "items"  =>[
                     [
                         "label" => $nome,
@@ -95,7 +95,7 @@ class Controller extends BaseController
                     ],
                     [
                         "label" =>'Logout',
-                        "icon"=>'fa fa-sign-out-alt',
+                        "icon"=>'fal fa-sign-out-alt',
                         "to"=> '/logout'
                     ],
                 ]
