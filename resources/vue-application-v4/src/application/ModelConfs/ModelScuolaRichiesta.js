@@ -7,10 +7,11 @@ export default () => {
         type: 'v-search',
         modelName: 'scuola_richiesta',
         fields: [
-            'email',
-            'scuola_id',
+            //'email',
+            //'scuola_id',
 
         ],
+        basicSearchPlaceholder: 'Digita alcune lettere della email, la denominazione o il codice della scuola',
         fieldsConfig: {
             'email': {
                 type: "w-input",
@@ -91,6 +92,7 @@ export default () => {
             },
         },
         fields: [
+            'approvata',
             'scuola',
             'email',
             // 'nome',
@@ -101,6 +103,13 @@ export default () => {
 
         ],
         fieldsConfig: {
+            'approvata': {
+                type: "w-custom",
+                ready() {
+                    let color = parseInt(this.value) === 0 ? 'red' : 'green';
+                    this.value = "<i class='fa fa-circle' style='color:" + color + "'></i>";
+                },
+            },
             'email': {
                 type: "w-text",
                 label: 'Nuova e-mail'
@@ -114,12 +123,12 @@ export default () => {
             'telefono': {
                 type: "w-text",
             },
-            'approvata': {
-                type: "w-swap",
-                // modelName : '{{$modelName}}',
-                //switchClass: 'form-switch-danger banned',
-                //dataSwitched : true,
-            },
+            // 'approvata': {
+            //     type: "w-swap",
+            //     // modelName : '{{$modelName}}',
+            //     //switchClass: 'form-switch-danger banned',
+            //     //dataSwitched : true,
+            // },
             'scuola': {
                 type: "w-custom",
                 ready() {

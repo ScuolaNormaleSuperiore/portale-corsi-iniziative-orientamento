@@ -106,7 +106,7 @@ return [
     ],
     'list' => [
 
-        'basic_query_fields' => ['email','scuola|denominazione'],
+        'basic_query_fields' => ['email','scuola|denominazione','scuola|codice'],
         'actions' => [
             'set' => [
                 'allowed_fields' => [
