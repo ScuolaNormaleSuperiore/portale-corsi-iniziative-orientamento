@@ -216,6 +216,8 @@ return array(
 
     'seleziona' => 'Seleziona...',
 
+    'logout' => 'Logout',
+
     'import-desc' => "
         <p>L'importazione avverrà in due fasi:</p>
         <ul class='list-disc list-inside'>
