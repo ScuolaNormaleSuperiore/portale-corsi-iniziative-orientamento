@@ -51,6 +51,9 @@ return [
         'models_namespace' => "App\\DatafileModels\\",
     ],
     'list' => [
+
+        'datafile_provider' => 'dscuola',
+
         'model' => 'scuola',
         'models_namespace' => "App\\DatafileModels\\",
         'basic_query_fields' => ['DENOMINAZIONESCUOLA'],

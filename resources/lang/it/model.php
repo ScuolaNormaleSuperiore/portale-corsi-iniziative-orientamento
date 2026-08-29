@@ -42,4 +42,6 @@ return array (
   'faq_categoria' => 'categoria FAQ|categorie FAQ',
   'faq' => 'faq|faqs',
     'categoria' => 'categoria|categorie',
+    'dscuola' => 'scuola pubblica|scuole pubbliche',
+    'dscuolaparitaria' => 'scuola paritaria|scuole paritarie',
 );
