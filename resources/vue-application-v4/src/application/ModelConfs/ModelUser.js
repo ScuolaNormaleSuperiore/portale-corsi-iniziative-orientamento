@@ -24,17 +24,35 @@ export default () => {
                 "action-insert",
                 "action-edit",
                 "action-delete",
-                "action-delete-selected",
+                // "action-delete-selected",
             ],
             "fields": [
-                "id",
-                "name",
-                "email",
-                "email_verified_at",
-                "banned",
-                "mainrole"
+                'id','email','nome','cognome','scuola',
+                'email_verified_at',
+                // 'fotos',
+                'banned',
+                'mainrole'
             ],
             "fieldsConfig": {
+                scuola : {
+                    type: 'w-custom',
+                    ready() {
+                        var html = "<div>";
+
+                        if (this.modelData.mainrole === 'Scuola') {
+                            if (this.modelData.scuola && this.modelData.scuola.codice) {
+                                html += this.modelData.scuola.codice + '<br/>'
+                                    + this.modelData.scuola.denominazione;
+                            } else {
+                                html += "Nessuna scuola associata";
+                            }
+                        }
+
+                        html +="</div>"
+
+                        this.value = html;
+                    }
+                },
                 email_verified_at: {
                     type: 'w-swap',
                     modelName: 'user',
@@ -44,7 +62,7 @@ export default () => {
                     modelName: 'user',
                     switchClass: 'form-switch-danger banned',
                     dataSwitched: true,
-                    label: 'Bloccato',
+                    label: 'Attivo',
                 },
             },
             "orderFields": {},
@@ -55,9 +73,12 @@ export default () => {
             actions: ['action-save', 'action-save-back', 'action-back'],
             fields: [//'info',
                 'email',
-                'name',
-                'password', 'password_confirmation',
+                // 'name',
                 'mainrole',
+                'password', 'password_confirmation',
+                'nome',
+                'cognome',
+                'scuola_id',
                 // 'empty',
                 // 'fotos','attachments'
             ],
@@ -106,6 +127,37 @@ export default () => {
                     inputType: 'password',
                 },
                 //roles : 'w-select',
+
+                'scuola_id': {
+                    type: "w-autocomplete",
+                    foormName: 'user',
+                    viewType: 'edit',
+                    labelFields: [
+                        'id',
+                        'denominazione',
+                        'denominazione_istituto_riferimento',
+                        'codice',
+                        'comunesns|nome',
+                        'provincia|sigla',
+                    ],
+                    clearButton: true,
+                    extraBind: {
+                        'placeholder': "Digita le iniziali di una scuola...",
+                        'dropdown': true,
+                        'option-label': function (obj) {
+                            if (!obj.denominazione) {
+                                return null;
+                            }
+                            return obj.denominazione + ' - Cod: ' + obj.codice + ' - ' + obj["comunesns|nome"] + ' (' + obj["provincia|sigla"] + ') ';
+                        },
+                        'option-value': 'id',
+                    },
+                    label: 'Scuola',
+                    divider: 'before',
+                    dividerClass: 'text-primary-700 my-5',
+                    dividerContentClass: 'font-bold border-1 p-2',
+                    dividerContent: 'Scuola associata',
+                },
             },
             actionsConfig: {}
         },
