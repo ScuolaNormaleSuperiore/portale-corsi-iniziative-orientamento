@@ -1130,11 +1130,10 @@ export default () => {
                     ,
                     attachments: {
                         type: 'w-hasmany',
-                        langContext:
-                            'attachments.fields',
 
                         hasmanyConf:
                             {
+                                langContext : 'candidato.fields.attachments',
                                 fields: [
                                     'id', 'nome', 'resource', 'status'
                                 ],

@@ -221,9 +221,9 @@ export default () => {
 
 			attachments : {
 				type :'w-hasmany',
-				langContext : 'attachments.fields',
 
 				hasmanyConf : {
+					langContext : 'corso.fields.attachments',
 					fields : [
 						'id','nome','resource','status'
 					],

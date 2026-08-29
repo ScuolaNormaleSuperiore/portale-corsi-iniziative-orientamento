@@ -207,9 +207,9 @@ export default () => {
 
             attachments : {
                 type :'w-hasmany',
-                langContext : 'attachments.fields',
 
                 hasmanyConf : {
+                    langContext : 'evento.fields.attachments',
                     fields : [
                         'id','nome','resource','status'
                     ],
