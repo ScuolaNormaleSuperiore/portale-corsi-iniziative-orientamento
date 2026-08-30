@@ -110,9 +110,9 @@ export default () => {
                         console.log('mainrole value', this.getValue())
                         var value = this.getValue();
                         if (value === 5) {
-                            this.view.showWidget('scuola_id');
+                            this.viewInstance.showWidget('scuola_id');
                         } else {
-                            this.view.hideWidget('scuola_id');
+                            this.viewInstance.hideWidget('scuola_id');
                         }
                     }
 
@@ -160,6 +160,56 @@ export default () => {
                 },
             },
             actionsConfig: {}
+        },
+        selfedit : {
+            mainrolestring : null,
+            modelName : 'user',
+            type : 'v-edit',
+            actions : ['action-save'],
+            fields : [
+                //'info',
+                'name',
+                'email',
+                'info',
+                'password',
+                'password_confirmation',
+            ],
+            fieldsConfig: {
+                name : {
+                    type : 'w-hidden',
+                },
+                email : {
+                    type : 'w-hidden',
+                },
+                info : {
+                    type : 'w-custom',
+                    ready() {
+                        this.value = '<h4 class="text-primary text-2xl mb-2">Salve ' + this.modelData.nome + ' ' + this.modelData.cognome+'</h4>';
+                        this.value += '<div class="my-3">La tua email di accesso al servizio è ' + this.modelData.email;
+                        this.value += ' e stai accedendo come '+this.viewInstance.conf.mainrolestring+'</div>';
+                        this.value += '<hr/><div class="my-3">Usa il form sottostante per modificarti in autonomia al tua password. ricorda che la password deve essere almeno di 8 caratteri.</div>'
+                    },
+                    layout : {
+                        labelPosition : 'none',
+                        colClass : 'col-span-12'
+                    }
+                },
+
+                password : {
+                    type:'w-input',
+                    inputType:'password',
+                },
+                password_confirmation : {
+                    type:'w-input',
+                    inputType:'password',
+                },
+                //roles : 'w-select',
+
+
+            },
+            actionsConfig : {
+
+            }
         },
 
     }

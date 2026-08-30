@@ -77,6 +77,9 @@
         </div>
         <div class="py-2 mt-auto border-primary-400 dark:border-primary-300">
           <ul class="list-none p-2 px-4 m-0 hidden animate-duration-150 bg-white overflow-hidden absolute right-0 top-[65px] z-50 border-b border-l border-primary-700">
+            <li v-show="userInfo">
+              {{ userInfo.email }}
+            </li>
             <li>
               <router-link to="/profilo"
                            class="flex items-center cursor-pointer p-3 gap-2 rounded-lg text-primary-800 hover:text-primary-contrast hover:bg-primary-emphasis transition-colors duration-150">
