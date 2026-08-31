@@ -373,6 +373,7 @@ return [
 
             ],
             "status" => [
+                'operator' => 'in',
                 "options" => 'enum:'.\App\Enums\CandidatoStatuses::class,
             ]
         ],
@@ -870,7 +871,7 @@ return [
                     'voto_anno_2' => [],
                     'voto_primo_quadrimestre' => [],
                     'materia_id' => [
-                        'options' => 'model:Materia',
+                        'options' => 'model:Materia:getForSelectListAttive',
                     ]
                 ]
             ],

@@ -98,6 +98,7 @@ return [
 //        'attachment',
         'faq_categoria',
         'faq',
+        'cupparis_entity',
     ],
 
     'foorm-actions' => [

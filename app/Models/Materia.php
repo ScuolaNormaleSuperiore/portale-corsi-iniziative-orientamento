@@ -54,4 +54,13 @@ class Materia extends Breeze
         return false;
     }
     public $fieldsSeparator = ' - ';
+
+    public function getForSelectListAttive($builder = null, $columns = null, $params = [], $listValuesFunc = null, $postFormatFunc = 'sortASC')
+    {
+        $builder = $builder ?: $this->newQuery();
+        $builder = $builder->where('attivo', true);
+        return $this->getForSelectList($builder, $columns, $params, $listValuesFunc, $postFormatFunc);
+    }
+
+
 }

@@ -30,7 +30,7 @@ export default () => {
             ],
             fieldsConfig: {
                 'status': {
-                    type: "w-select",
+                    type: "w-multi-select",
                 },
                 'iniziativa_id': {
                     type: "w-select",

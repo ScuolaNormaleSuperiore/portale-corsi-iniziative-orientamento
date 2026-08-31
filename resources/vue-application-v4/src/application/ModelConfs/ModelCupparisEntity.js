@@ -64,6 +64,7 @@ export default () => {
                         r.setValues({
                             modelName: that.viewInstance.modelName,
                             actionName: 'import',
+                            foormType: 'list',
                         });
 
                         r.setParams({});

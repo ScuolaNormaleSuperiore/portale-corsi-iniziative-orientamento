@@ -42,6 +42,7 @@ export default () => {
         fields: [
             'nome',
             'moltiplicatore',
+            'attivo',
 
         ],
         fieldsConfig: {
@@ -50,6 +51,10 @@ export default () => {
             },
             'moltiplicatore': {
                 type: 'w-text',
+            },
+            'attivo': {
+                type: 'w-swap',
+                modelName : 'materia',
             },
 
         },
