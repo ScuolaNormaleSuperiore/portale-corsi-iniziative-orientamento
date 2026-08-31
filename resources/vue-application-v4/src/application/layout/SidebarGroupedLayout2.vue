@@ -5,7 +5,9 @@
     <div id="app-sidebar-colored" class="w-[280px] bg-primary dark:bg-background  h-screen hidden lg:block shrink-0 absolute lg:static left-0 top-0 z-10 select-none">
       <div class="flex flex-col h-full">
         <div class="p-4 flex items-center justify-center gap-4">
+          <router-link to="/">
           <img src="@/application/assets/images/logo-sns.png" alt="Scuola Normale Superiore" class="max-h-[50px]"/>
+          </router-link>
         </div>
         <SidebarGroupedMenu></SidebarGroupedMenu>
         <div v-if="templateConfig.layoutsConf.SidebarGroupedLayout2.profileMenu==='sidebar'"
