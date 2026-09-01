@@ -108,6 +108,12 @@ export default {
                     that.setConf(cs.CrudVars.modelConfs.ModelCategoriaVideo());
                 }
             },
+          {
+            label: 'Categorie iniziative', icon: 'fa fa-list-alt',
+            command() {
+              that.setConf(cs.CrudVars.modelConfs.ModelCategoriaIniziativa());
+            }
+          },
 
         ];
 

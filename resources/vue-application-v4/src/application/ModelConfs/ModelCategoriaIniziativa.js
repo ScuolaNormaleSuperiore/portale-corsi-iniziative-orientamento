@@ -30,11 +30,15 @@ export default () => {
             actionsConfig: {},
             fields: [
                 'id',
+                'nome',
 
             ],
             fieldsConfig: {
                 id: {
                     type: 'w-hidden',
+                },
+                nome: {
+                    type: 'w-text',
                 },
 
             },
