@@ -116,6 +116,7 @@ return [
             'set' => [
                 'allowed_fields' => [
                     'attivo',
+                    'has_candidature',
                 ],
             ],
         ],
@@ -161,6 +162,9 @@ return [
             "attivo" => [
 
             ],
+            "has_candidature" => [
+
+            ],
             "id" => [
 
             ],
@@ -173,7 +177,12 @@ return [
                 'fields' => [
                     'id' => [],
                 ]
-            ]
+            ],
+            'categorie' => [
+                'fields' => [
+                    'nome' => [],
+                ],
+            ],
         ],
         'params' => [
 
@@ -203,6 +212,13 @@ return [
             "attivo" => [
                 'options' => 'boolean',
                 'nulloption' => false,
+                'default' => 1,
+
+            ],
+            "has_candidature" => [
+                'options' => 'boolean',
+                'nulloption' => false,
+                'default' => 1,
 
             ],
             "posti" => [
@@ -251,6 +267,13 @@ return [
                 'beforeUpdateCallbackMethods' => ['setFieldsFromResource'],
                 'afterNewCallbackMethods' => ['filesOps'],
                 'afterUpdateCallbackMethods' => ['filesOps'],
+            ],
+            'categorie' => [
+                'as_options' => [
+//                    'field' => '',
+                    //'options' => 'method:createOptionsCorsi',
+                    'nulloption' => false,
+                ],
             ],
         ],
         'params' => [

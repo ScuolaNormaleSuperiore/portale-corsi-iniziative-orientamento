@@ -72,9 +72,11 @@ export default () => {
         fields: [
 			'anno',
 			'titolo',
+            'categorie',
 			'descrizione',
 			'data_apertura',
 			'data_chiusura',
+            'has_candidature',
 			'modalita_candidatura',
             'max_candidature_scuola',
 			'attivo',
@@ -93,6 +95,12 @@ export default () => {
 			'data_chiusura' : {
                 type : "w-date-text",
 			},
+            'has_candidature' : {
+                type : "w-swap",
+                // ready() {
+                //     this.value = parseInt(this.value) === 0 ? 'No' : "Sì";
+                // }
+            },
 			'modalita_candidatura' : {
                 type : "w-text",
 			},
@@ -108,6 +116,12 @@ export default () => {
                 //switchClass: 'form-switch-danger banned',
                 //dataSwitched : true,
 			},
+            'categorie' : {
+                type : "w-belongsto-many",
+                labelFields : [
+                    'nome'
+                ],
+            }
 
         },
         orderFields : {
@@ -128,15 +142,17 @@ export default () => {
         fields: [
 			'anno',
 			'titolo',
-			'modalita_candidatura',
 			'data_apertura',
 			'data_chiusura',
-
+			'modalita_candidatura',
             'max_candidature_scuola',
+
             'posti',
             'posti_onere',
             'note',
+            'has_candidature',
 			'attivo',
+            'categorie',
 			'descrizione',
 
 
@@ -196,6 +212,17 @@ export default () => {
                 //domainValues : [],
                 //domainValuesOrder : [],
 			},
+            'has_candidature' : {
+                type : "w-radio",
+                //domainValues : [],
+                //domainValuesOrder : [],
+            },
+            'categorie' : {
+              type: 'w-multi-select',
+                layout: {
+                    colClass: 'col-span-12',
+                }
+            },
             attachments : {
                 type :'w-hasmany',
 

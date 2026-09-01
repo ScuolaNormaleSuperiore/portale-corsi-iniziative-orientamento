@@ -132,4 +132,5 @@ return [
   'max_candidature_scuola' => 'Max candidature x scuola',
   'domanda' => 'domanda',
   'risposta' => 'risposta',
+    'has_candidature' => 'Candidature dal sito'
 ];

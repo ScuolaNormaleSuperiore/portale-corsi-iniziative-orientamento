@@ -36,8 +36,8 @@ class Iniziativa extends Breeze
             self::BELONGS_TO_MANY,
             'related' => FiltroSelezione::class,
             'table' => 'iniziative_filtri_selezioni',
-            'foreignKey' => 'iniziativa_id',
-            'otherKey' => 'filtro_id'
+            'foreignPivotKey' => 'iniziativa_id',
+            'relatedPivotKey' => 'filtro_id',
         ],
 
         'corsi' => [
@@ -54,6 +54,14 @@ class Iniziativa extends Breeze
             self::HAS_MANY,
             'related' => Candidato::class,
             'foreignKey' => 'iniziativa_id'
+        ],
+
+        'categorie' => [
+            self::BELONGS_TO_MANY,
+            'related' => CategoriaIniziativa::class,
+            'table' => 'iniziative_categorie_iniziative',
+            'foreignPivotKey' => 'iniziativa_id',
+            'relatedPivotKey' => 'categoria_id'
         ],
 
         //        'belongsto' => array(self::BELONGS_TO, Iniziativa::class, 'foreignKey' => '<FOREIGNKEYNAME>'),
