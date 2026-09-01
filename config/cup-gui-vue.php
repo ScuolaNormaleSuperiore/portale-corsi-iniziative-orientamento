@@ -52,32 +52,19 @@ return [
     // menu applicazione se la proprietà visibile non e' settato la voce viene vista da tutti
     "menu" => [
         [
-            "label" => 'Migration',
-            "icon" => 'fal fa-lightbulb',
-            "to" => '/manage/ModelCupparisEntity',
-            //"visible" => ['Admin','Operatore'],  // mi aspetto il ruolo per il quale e' visibile
-            "visible" => ['Superutente'],
-        ],
-        [
             "label" => 'Candidati',
-            'icon' => 'fal fa-list-alt',
-            "items" => [
-                [
-                    "label" => 'Candidati', "icon" => 'fal fa-graduation-cap', "to" => '/manage/ModelCandidato'
-                ],
-            ],
+            'icon' => 'fal fa-graduation-cap',
+            "to" => '/manage/ModelCandidato',
         ],
         [
-            "label" => 'Iniziative e corsi',
-            'icon' => 'fal fa-calendar-alt',
-            "items" => [
-                [
-                    "label" => 'Iniziative', "icon" => 'fal fa-list-alt', "to" => '/manage/ModelIniziativa'
-                ],
-                [
-                    "label" => 'Corsi', "icon" => 'fal fa-book', "to" => '/manage/ModelCorso'
-                ],
-            ],
+            "label" => 'Iniziative',
+            'icon' => 'fal fa-list-alt',
+            "to" => '/manage/ModelIniziativa',
+        ],
+        [
+            "label" => 'Corsi',
+            'icon' => 'fal fa-book',
+            "to" => '/manage/ModelCorso',
         ],
         [
             "label" => 'Gestione editoriale',
@@ -130,11 +117,11 @@ return [
                 ],
                 [
                     "label" => 'Importa scuole pubbliche', "icon" => "fal fa-upload", "to" => '/import/ModelDScuola',
-                    "visible" => ['Superutente'],
+//                    "visible" => ['Superutente'],
                 ],
                 [
                     "label" => 'Importa scuole paritarie', "icon" => "fal fa-upload", "to" => '/import/ModelDScuolaParitaria',
-                    "visible" => ['Superutente'],
+//                    "visible" => ['Superutente'],
                 ],
             ],
         ],
@@ -147,16 +134,16 @@ return [
 //                    ],
                 [
                     "label" => 'Utenti', "icon" => 'fal fa-users', "to" => '/manage/ModelUser',
-                    "visible" => ['Superutente'],
+                    //"visible" => ['Superutente'],
                 ],
                 [
                     "label" => 'Richieste scuole', "icon" => 'fal fa-question-circle', "to" => '/manage/ModelScuolaRichiesta',
-                    "visible" => ['Superutente'],
+                    //"visible" => ['Superutente'],
                 ],
 
                 [
                     "label" => 'Tabelle di supporto', "icon" => 'fal fa-wrench', "to" => '/tabelle',
-                    "visible" => ['Superutente'],
+                    //"visible" => ['Superutente'],
                 ],
             ]
         ]

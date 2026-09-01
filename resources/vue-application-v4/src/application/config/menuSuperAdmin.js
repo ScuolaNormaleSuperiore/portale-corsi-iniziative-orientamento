@@ -19,6 +19,11 @@ export default {
             'to': '/admin/deploy'
         },
         {
+            'label': 'Migration',
+            'icon': 'fal fa-light-bulb',
+            'to': '/manage/ModelCupparisEntity'
+        },
+        {
             'label': 'Help',
             'icon': 'fa fa-question',
             items: [
