@@ -1,6 +1,6 @@
 <?php
 
-return array (
+return [
   'name' => 'username',
   'id' => 'id',
   'codice' => 'codice',
@@ -132,4 +132,4 @@ return array (
   'max_candidature_scuola' => 'Max candidature x scuola',
   'domanda' => 'domanda',
   'risposta' => 'risposta',
-);
+];

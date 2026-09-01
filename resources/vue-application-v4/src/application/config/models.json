@@ -38,5 +38,6 @@
     "ModelStudenteOrientamento": "ModelStudenteOrientamento.js",
     "ModelTitoloStudio": "ModelTitoloStudio.js",
     "ModelUser": "ModelUser.js",
-    "ModelVideo": "ModelVideo.js"
+    "ModelVideo": "ModelVideo.js",
+    "ModelCategoriaIniziativa": "ModelCategoriaIniziativa.js"
 }

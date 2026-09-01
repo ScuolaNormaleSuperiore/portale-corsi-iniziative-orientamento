@@ -6,6 +6,7 @@
 import cs from 'cupparis-primevue';
 
 //IMPORT START
+import ModelCategoriaIniziativa from './ModelCategoriaIniziativa.js';
 import ModelAppuntamento from './ModelAppuntamento.js';
 import ModelAvviso from './ModelAvviso.js';
 import ModelCandidato from './ModelCandidato.js';
@@ -50,6 +51,7 @@ import ModelVideo from './ModelVideo.js';
 
 
 //INSTALL START
+		cs.CrudVars.modelConfs.ModelCategoriaIniziativa = ModelCategoriaIniziativa;
 		cs.CrudVars.modelConfs.ModelAppuntamento = ModelAppuntamento;
 		cs.CrudVars.modelConfs.ModelAvviso = ModelAvviso;
 		cs.CrudVars.modelConfs.ModelCandidato = ModelCandidato;

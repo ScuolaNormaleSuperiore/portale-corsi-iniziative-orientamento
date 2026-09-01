@@ -1,6 +1,6 @@
 <?php
 
-return array (
+return [
   'user' => 'utente|utenti',
   'materia' => 'materia|materie',
   'settore' => 'settore|settori',
@@ -41,7 +41,8 @@ return array (
   'comune' => 'comune|comuni',
   'faq_categoria' => 'categoria FAQ|categorie FAQ',
   'faq' => 'faq|faqs',
-    'categoria' => 'categoria|categorie',
-    'dscuola' => 'scuola pubblica|scuole pubbliche',
-    'dscuolaparitaria' => 'scuola paritaria|scuole paritarie',
-);
+  'categoria' => 'categoria|categorie',
+  'dscuola' => 'scuola pubblica|scuole pubbliche',
+  'dscuolaparitaria' => 'scuola paritaria|scuole paritarie',
+  'categoria_iniziativa' => 'categoria iniziativa|categorie iniziative',
+];
