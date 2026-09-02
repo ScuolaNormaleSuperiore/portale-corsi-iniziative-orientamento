@@ -21,14 +21,17 @@ export default () => {
 
         },
 
+
         list: {
             modelName: 'orario',
             type: "v-list",
             actions: [
-                'action-insert',
+//                'action-insert',
                 'action-edit',
-                'action-delete',
-                'action-delete-selected',
+                // 'action-save-row',
+                // 'action-view-mode',
+//                'action-delete',
+//                'action-delete-selected',
             ],
             actionsConfig: {},
             fields: [
@@ -40,11 +43,43 @@ export default () => {
                 'orario2_fine',
 
             ],
-            fieldsConfig: {
+            fieldsConfig:{
                 id: {
                     type: 'w-hidden',
                 },
-
+                'orario1_inizio': {
+                    type: "w-text",
+                },
+                'orario2_inizio': {
+                    type: "w-text",
+                },
+                'orario1_fine': {
+                    type: "w-text",
+                },
+                'orario2_fine': {
+                    type: "w-text",
+                }
+            },
+            fieldsEditConfig: {
+                id: {
+                    type: 'w-hidden',
+                },
+                'orario1_inizio': {
+                    type: "w-input",
+                    inputType: "time",
+                },
+                'orario2_inizio': {
+                    type: "w-input",
+                    inputType: "time",
+                },
+                'orario1_fine': {
+                    type: "w-input",
+                    inputType: "time",
+                },
+                'orario2_fine': {
+                    type: "w-input",
+                    inputType: "time",
+                }
             },
             orderFields: {}
 

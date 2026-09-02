@@ -17,8 +17,8 @@ return new class extends Migration {
             $table->id();
             $table->string('tipo');
             $table->string('giorno');
-            $table->string('orario1_inizio');
-            $table->string('orario1_fine');
+            $table->string('orario1_inizio')->nullable();
+            $table->string('orario1_fine')->nullable();
             $table->string('orario2_inizio')->nullable();
             $table->string('orario2_fine')->nullable();
             $table->unique(['tipo', 'giorno']);

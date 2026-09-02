@@ -134,6 +134,8 @@ return [
   'risposta' => 'risposta',
   'has_candidature' => 'Candidature dal sito',
   'giorno' => 'giorno',
-  'orario1' => 'orario1',
-  'orario2' => 'orario2',
+  'orario1_inizio' => 'orario 1 (inizio)',
+  'orario2_inizio' => 'orario 2 (inizio)',
+    'orario1_fine' => 'orario 1 (fine)',
+    'orario2_fine' => 'orario 2 (fine)',
 ];
