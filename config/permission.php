@@ -77,6 +77,7 @@ return [
       31 => 'faq_categoria',
       32 => 'faq',
       33 => 'categoria_iniziativa',
+      34 => 'orario',
     ],
     'models_permissions_prefixes' => [
       'web' => [
@@ -104,6 +105,7 @@ return [
   'policies' => [
     'models' => [
       '\\App\\Models\\CategoriaIniziativa' => '\\App\\Policies\\CategoriaIniziativaPolicy',
+      '\\App\\Models\\Orario' => '\\App\\Policies\\OrarioPolicy',
     ],
   ],
 ];

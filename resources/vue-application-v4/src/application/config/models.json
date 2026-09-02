@@ -39,5 +39,6 @@
     "ModelTitoloStudio": "ModelTitoloStudio.js",
     "ModelUser": "ModelUser.js",
     "ModelVideo": "ModelVideo.js",
-    "ModelCategoriaIniziativa": "ModelCategoriaIniziativa.js"
+    "ModelCategoriaIniziativa": "ModelCategoriaIniziativa.js",
+    "ModelOrario": "ModelOrario.js"
 }

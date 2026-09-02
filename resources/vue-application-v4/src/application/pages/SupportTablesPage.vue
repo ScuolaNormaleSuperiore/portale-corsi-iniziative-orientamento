@@ -114,6 +114,12 @@ export default {
               that.setConf(cs.CrudVars.modelConfs.ModelCategoriaIniziativa());
             }
           },
+          {
+            label: 'Orari', icon: 'fa fa-clock',
+            command() {
+              that.setConf(cs.CrudVars.modelConfs.ModelOrario());
+            }
+          },
 
         ];
 

@@ -44,6 +44,8 @@ return [
   'categoria' => 'categoria|categorie',
   'dscuola' => 'scuola pubblica|scuole pubbliche',
   'dscuolaparitaria' => 'scuola paritaria|scuole paritarie',
-    'categoria_iniziativa' => 'categoria iniziativa|categorie iniziative',
+  'categoria_iniziativa' => 'categoria iniziativa|categorie iniziative',
   'categorie' => 'categoria|categorie',
+  'orari' => 'orario|orari',
+  'orario' => 'orario|orari',
 ];
