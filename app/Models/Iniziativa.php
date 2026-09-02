@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Enums\CandidatoStatuses;
 use Gecche\Cupparis\App\Breeze\Breeze;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
@@ -250,5 +251,55 @@ class Iniziativa extends Breeze
             'voto_anno_1' => "Voto finale " . $year1 . '/' . $year,
             'voto_primo_quadrimestre' => "Voto 1° Quad. " . $year . '/' . ($year + 1),
         ];
+    }
+
+    /**
+     * @param \Illuminate\Database\Eloquent\Collection<int, \App\Models\Candidato> $candidati
+     */
+    public function checkPostiDaCandidature($candidati, $exception = false) {
+
+        $tipi = $candidati->countBy(function ($item) {
+            return $item->tipo;
+        })->all();
+
+        if (!$this->checkPostiStudente(Arr::get($tipi,'studente',0),$exception)) {
+            return false;
+        }
+
+        if (!$this->checkPostiScuola(array_sum($tipi),$exception)) {
+            return false;
+        }
+
+        return true;
+    }
+
+    public function checkPostiStudente($nCandidati, $exception = false) {
+        $maxPosti = $this->posti_onere;
+        if (is_null($maxPosti)) {
+            return true;
+        }
+        $postiOccupatiStudenti = Candidato::where('iniziativa_id',$this->getKey())
+            ->where('status',CandidatoStatuses::APPROVATA->value)
+            ->where('tipo','studente')
+            ->count();
+
+
+        $result = ($postiOccupatiStudenti + $nCandidati <= $maxPosti);
+        if (!$result && $exception) {
+            throw new \Exception("Numero di posti per studenti ( ". $maxPosti ." ) superato");
+        }
+        return $result;
+    }
+
+    public function checkPostiScuola($nCandidati, $exception = false) {
+        $maxPosti = $this->posti;
+        $postiOccupati = Candidato::where('iniziativa_id',$this->getKey())
+            ->where('status',CandidatoStatuses::APPROVATA->value)
+            ->count();
+        $result = ($postiOccupati + $nCandidati <= $maxPosti);
+        if (!$result && $exception) {
+            throw new \Exception("Numero di posti ( ". $maxPosti ." ) superato");
+        }
+        return $result;
     }
 }

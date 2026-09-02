@@ -482,6 +482,7 @@ return [
             "set" => true,
             "csv-export" => true,
             "xls-export" => true,
+            "approva-bulk" => true,
         ],
         'basic_query_fields' => ['cognome', 'nome', 'codice_fiscale'],
         'dependencies' => [
@@ -521,6 +522,9 @@ return [
             "scuola_estera" => [
 
             ],
+            "iniziativa_id" => [
+
+            ]
         ],
         'appends' => [
             'color',

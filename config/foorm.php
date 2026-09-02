@@ -57,6 +57,7 @@ return [
         5 => 'csv-export',
         6 => 'xls-export',
         7 => 'media-download',
+        8 => 'approva-bulk',
     ],
     'foorm-c-actions' => [
         0 => 'flush-datafile',

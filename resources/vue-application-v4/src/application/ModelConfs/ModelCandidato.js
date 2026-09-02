@@ -86,12 +86,89 @@ export default () => {
                 'action-insert',
                 'action-edit',
                 'action-delete',
-                // 'action-delete-selected',
                 'action-export-xls',
                 'action-export-media',
                 'action-view2',
+                'action-approva-bulk',
             ],
             actionsConfig: {
+
+                'action-approva-bulk': {
+                    actionType: 'collection',
+                    title: 'app.approva-bulk',
+                    severity: 'success',
+                    //buttonClass: 'p-button-outlined p-button-success',
+                    icon: 'fa fa-thumbs-up',
+                    text: 'Approva',
+                    needSelection: true,
+                    setRouteValues: function (route) {
+                        var that = this;
+                        route.setValues({
+                            modelName: that.viewInstance.modelName,
+                        });
+                        return route;
+                    },
+                    execute(event) {
+                        let tA = this;
+                        return new Promise(function (resolve, reject) {
+                            tA._approvaBulk(function (esito) {
+                                console.log('save back Event', event, esito);
+                                if (esito) {
+                                    resolve();
+                                } else {
+                                    reject();
+                                }
+
+                            })
+                        })
+                        //this._save(callback)
+                    },
+                    _approvaBulk: function (callback) {
+                        var that = this;
+                        var checkedData = that.viewInstance.selectedRowsData();
+                        var num = checkedData.length;
+                        if (num === 0) {
+                            callback(true);
+                            return;
+                        }
+                        let iniziative = checkedData.map(a => a.iniziativa_id);
+                        iniziative = iniziative.filter(function (el, index, array) {
+                            return array.indexOf(el) === index;
+                        });
+//                        console.log('approva bulk', num, iniziative);
+                        if (iniziative.length > 1) {
+                            that.viewInstance.messageDialog("L'approvazione multipla deve essere effettuata per una singola iniziativa");
+                            callback(true);
+                            return;
+                        }
+                        var checked = that.viewInstance.selectedRows();
+                        let msg = that.viewInstance.translate('app.conferma-approva-bulk', null, false, [num]);
+                        that.viewInstance.confirmDialog(msg, {}, {
+                            ok: function () {
+                                var r = that.viewInstance.createRoute('foormaction_list');
+                                r.setValues({
+                                    'actionName': 'approva-bulk',
+                                    'modelName': that.viewInstance.modelName,
+                                    'foormType': 'list'
+                                })
+                                r.setParam('ids', checked);
+                                that.viewInstance.waitStart();
+                                Server.route(r, function (json) {
+                                    that.viewInstance.waitEnd();
+                                    if (json.error) {
+                                        that.viewInstance.errorDialog(json.msg);
+                                        callback(false);
+                                        return;
+                                    }
+                                    that.viewInstance.reload();
+                                    callback(true);
+                                })
+                            }
+                        });
+                        //console.log('selected',that.viewInstance.selectedRows())
+                    }
+                },
+
 
                 'action-view2': {
                     actionType: 'record',
@@ -198,7 +275,6 @@ export default () => {
                 'action-export-media': {
                     visible() {
 
-                        console.log("CICCIO", this.index, this);
                         return this.modelData.attachments.length > 0;
                     },
                     execute(event) {
@@ -1133,7 +1209,7 @@ export default () => {
 
                         hasmanyConf:
                             {
-                                langContext : 'candidato.fields.attachments',
+                                langContext: 'candidato.fields.attachments',
                                 fields: [
                                     'id', 'nome', 'resource', 'status'
                                 ],
