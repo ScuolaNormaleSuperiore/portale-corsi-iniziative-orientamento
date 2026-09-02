@@ -284,14 +284,6 @@ class Candidato extends Breeze
     }
 
     public function checkPosto() {
-        $maxPosti = $this->tipo == 'studente' ? $this->iniziativa->posti_onere : $this->iniziativa->posti;
-        if (is_null($maxPosti)) {
-            return true;
-        }
-        $postiOccupati = static::where('iniziativa_id',$this->iniziativa_id)
-            ->where('status',CandidatoStatuses::APPROVATA->value)
-            ->count();
-
-        return ($postiOccupati < $maxPosti);
+        return $this->iniziativa->checkPosto(collect($this));
     }
 }
