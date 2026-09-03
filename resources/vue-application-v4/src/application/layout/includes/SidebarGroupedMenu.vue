@@ -49,7 +49,7 @@
                                         <li v-for="item in child.items">
 
                                             <router-link :name="item.to" :to="item.to" class="flex items-center cursor-pointer p-1 gap-1 rounded-lg text-primary-contrast hover:bg-primary-emphasis transition-colors duration-150">
-                                                <i :class="item.icon" class="text-base! leading-none! text-primary-contrast" />
+                                                <i :class="item.icon" class="text-base leading-none! text-primary-contrast" />
                                                 <span class="font-light text-sm leading-tight">{{item.label}}</span>
                                             </router-link>
                                         </li>
@@ -68,7 +68,7 @@
                         <router-link :name="mainItem.to" :to="mainItem.to"
                                      class="flex items-center cursor-pointer p-3 gap-2 rounded-lg text-primary-contrast hover:bg-primary-emphasis transition-colors duration-150"
                         >
-                            <i :class="mainItem.icon" class="text-base! leading-none! text-primary-contrast w-5" />
+                            <i :class="mainItem.icon" class="text-base leading-none! text-primary-contrast w-5" />
                             <span class="font-medium text-base leading-tight">{{mainItem.label}}</span>
 
                         </router-link>
