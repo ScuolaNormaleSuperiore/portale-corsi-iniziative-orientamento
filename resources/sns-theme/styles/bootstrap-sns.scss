@@ -1,0 +1,20 @@
+// SNS branding overrides — applied before Bootstrap Italia 2.18.3 is imported.
+$primary: #005a74;
+$primary-h: 193.4482758621;
+$primary-s: 100;
+$primary-b: 45.4901960784;
+$primary-l: 22.7450980392;
+$dark: #004b61;
+$header-slim-bg-color: #004b61;
+$header-slim-button-color: #005a73;
+$header-slim-button-hover-color: #004b61;
+$footer-top-background: #004b61;
+$footer-bottom-background: #003c4d;
+$hero-dark-bg: rgba(#003c4d, .85);
+$body-color: #2f475e;
+$font-family-sans-serif: 'Titillium Web', sans-serif;
+$font-family-serif: 'Lora', serif;
+$font-family-monospace: 'Roboto Mono', monospace;
+
+@import '../../bootstrap-italia/src/scss/bootstrap-italia';
+@import 'sns-component-colors';

@@ -1,5 +1,5 @@
 <section>
-    <div class="container-fluid d-flex flex-wrap justify-content-center align-items-center bg-white gap-1">
+    <div class="container d-flex flex-wrap justify-content-center align-items-center bg-white gap-1">
         <div class="my-4 px-4">
             <img src="{{Theme::url('/assets/logo_fin_ngeneu.png')}}"
                  alt="Logo 'Finanziato da NextGen EU'"
@@ -44,7 +44,7 @@
 </section>
 <footer class="it-footer" id="footer">
     <div class="it-footer-main">
-        <div class="container-fluid">
+        <div class="container">
             <section>
                 <div class="row clearfix">
                     <div class="col-sm-12 pt-4">
@@ -158,7 +158,7 @@
         </div>
     </div>
     <div class="it-footer-small-prints clearfix">
-        <div class="container-fluid">
+        <div class="container">
             <!-- <h3 class="visually-hidden">Sezione Link Utili</h3> -->
             <ul class="it-footer-small-prints-list list-inline mb-0 d-flex flex-column flex-md-row">
                 <li class="list-inline-item"><a href="/pagina/media-policy" title="Media Policy">Media policy</a></li>

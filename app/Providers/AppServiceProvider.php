@@ -155,7 +155,12 @@ class AppServiceProvider extends ServiceProvider
                     $view->with('basicAuth',base64_encode(env('VITE_HTTP_BASIC_AUTH')));
         });
 
-        View::composer(['sns.includes.header','sns.includes.footer'], function ($view) use ($socialLinks) {
+        View::composer([
+            'sns.includes.header',
+            'sns.includes.footer',
+            'sns2026.header',
+            'sns2026.partials.social-links',
+        ], function ($view) use ($socialLinks) {
             $view->with('socials', $socialLinks);
         });
         View::composer(['auth.login'], function ($view) {

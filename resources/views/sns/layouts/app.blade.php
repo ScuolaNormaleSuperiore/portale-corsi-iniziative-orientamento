@@ -10,8 +10,7 @@
 
         </div>
 
-        @include('sns.includes.header')
-
+        @include('sns2026.header')
         <main id="main-container">
             @yield('content-body')
         </main>

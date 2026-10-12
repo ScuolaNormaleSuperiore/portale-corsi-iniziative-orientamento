@@ -163,8 +163,8 @@
 --cc-font-family: "Titillium Web";
 
 /** Change button primary color to black **/
---cc-btn-primary-bg: #005a73;
---cc-btn-primary-border-color: #005a73;
+--cc-btn-primary-bg: #005a74;
+--cc-btn-primary-border-color: #005a74;
 --cc-btn-primary-hover-bg: rgba(0, 90, 115, 0.85);
 --cc-btn-primary-hover-border-color: rgba(0, 90, 115, 0.85);
 
