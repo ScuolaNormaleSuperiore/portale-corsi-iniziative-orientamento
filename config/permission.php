@@ -79,6 +79,7 @@ return [
       33 => 'categoria_iniziativa',
       34 => 'orario',
       35 => 'pagina_la_normale',
+      36 => 'impostazioni',
     ],
     'models_permissions_prefixes' => [
       'web' => [

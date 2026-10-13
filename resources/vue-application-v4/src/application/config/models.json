@@ -16,6 +16,7 @@
     "ModelFaq": "ModelFaq.js",
     "ModelFaqCategoria": "ModelFaqCategoria.js",
     "ModelFiltroSelezione": "ModelFiltroSelezione.js",
+    "ModelImpostazioni": "ModelImpostazioni.js",
     "ModelIniziativa": "ModelIniziativa.js",
     "ModelLivelloLinguistico": "ModelLivelloLinguistico.js",
     "ModelMateria": "ModelMateria.js",

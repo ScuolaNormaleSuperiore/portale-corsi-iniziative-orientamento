@@ -49,6 +49,7 @@ return [
     39 => 'categoria_iniziativa',
     40 => 'orario',
     41 => 'pagina_la_normale',
+    42 => 'impostazioni',
   ],
   'foorm-actions' => [
     0 => 'multi-delete',

@@ -104,6 +104,9 @@ return [
                     "label" => 'Pagina La Normale', "icon" => 'fal fa-university', "to" => '/manage/edit/ModelPaginaLaNormale/1'
                 ],
                 [
+                    "label" => 'Impostazioni portale', "icon" => 'fal fa-cog', "to" => '/manage/edit/ModelImpostazioni/1'
+                ],
+                [
                     "label" => 'Categorie FAQ', "icon" => 'fal fa-question-circle', "to" => '/manage/ModelFaqCategoria'
                 ],
                 [

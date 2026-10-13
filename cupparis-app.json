@@ -155,7 +155,8 @@
       "\\App\\Models\\Comune": "\\App\\Policies\\ComunePolicy",
       "\\App\\Models\\FaqCategoria": "\\App\\Policies\\FaqCategoriaPolicy",
       "\\App\\Models\\Faq": "\\App\\Policies\\FaqPolicy",
-      "\\App\\Models\\PaginaLaNormale": "\\App\\Policies\\PaginaLaNormalePolicy"
+      "\\App\\Models\\PaginaLaNormale": "\\App\\Policies\\PaginaLaNormalePolicy",
+      "\\App\\Models\\Impostazioni": "\\App\\Policies\\ImpostazioniPolicy"
     }
   },
   "datafile": {

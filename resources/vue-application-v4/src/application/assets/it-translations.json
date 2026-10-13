@@ -187,6 +187,7 @@
     "model.regione": "Regione|regioni",
     "model.provincia": "Provincia|province",
     "model.scuola": "Scuola|scuole",
+    "model.impostazioni": "Impostazione portale|impostazioni portale",
     "model.iniziativa": "Iniziativa|iniziative",
     "model.corso": "Corso|corsi",
     "model.filtro_selezione": "Filtro selezione|filtri selezioni",
@@ -1072,5 +1073,9 @@
     "pagina_la_normale.relations.statistiche.label": "model.statistiche",
     "pagina_la_normale.relations.aree.label": "model.aree",
     "pagina_la_normale.relations.sezioni.label": "Sezioni|Sezioni",
-    "pagina_la_normale.relations.fotos.label": "Foto|Foto"
+    "pagina_la_normale.relations.fotos.label": "Foto|Foto",
+    "impostazioni.label": "impostazione portale|impostazioni portale",
+    "impostazioni.fields.id.label": "Id",
+    "impostazioni.fields.news_attive.label": "News attive",
+    "impostazioni.fields.eventi_attivi.label": "Eventi attivi"
 }

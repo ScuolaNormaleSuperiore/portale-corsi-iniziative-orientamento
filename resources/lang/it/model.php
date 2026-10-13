@@ -7,6 +7,7 @@ return [
   'regione' => 'regione|regioni',
   'provincia' => 'provincia|province',
   'scuola' => 'scuola|scuole',
+  'impostazioni' => 'impostazione portale|impostazioni portale',
   'iniziativa' => 'iniziativa|iniziative',
   'corso' => 'corso|corsi',
   'filtro_selezione' => 'filtro selezione|filtri selezioni',

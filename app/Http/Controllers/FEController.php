@@ -7,6 +7,7 @@ use App\Models\Classe;
 use App\Models\Copertina;
 use App\Models\Corso;
 use App\Models\Evento;
+use App\Models\Impostazioni;
 use App\Models\Iniziativa;
 use App\Models\MateriaOrientamento;
 use App\Models\News;
@@ -100,11 +101,15 @@ class FEController extends Controller
             //->limit(6)
             ->get();
 
-        $news = News::where('attivo', 1)
-            ->whereNotNull('evidenza')
-            ->orderBy('evidenza', 'ASC')
-            ->limit(4)
-            ->get();
+        $impostazioni = Impostazioni::current();
+
+        $news = $impostazioni->news_attive
+            ? News::where('attivo', 1)
+                ->whereNotNull('evidenza')
+                ->orderBy('evidenza', 'ASC')
+                ->limit(4)
+                ->get()
+            : collect();
 
         $corsi = Corso::where('attivo', 1)
             ->where('homepage', 1)
@@ -117,13 +122,17 @@ class FEController extends Controller
 
         $newsBasse = $news->where('evidenza', '>', 1)->all();
 
-        $eventi         = Evento::where('attivo', 1)
-            ->whereIn('evidenza', [1, 2, 3])
-            ->orderBy('evidenza', 'ASC')
-            ->get();
-        $eventoSpeciale = Evento::where('attivo', 1)
-            ->where('evidenza', 9)
-            ->first();
+        $eventi = $impostazioni->eventi_attivi
+            ? Evento::where('attivo', 1)
+                ->whereIn('evidenza', [1, 2, 3])
+                ->orderBy('evidenza', 'ASC')
+                ->get()
+            : collect();
+        $eventoSpeciale = $impostazioni->eventi_attivi
+            ? Evento::where('attivo', 1)
+                ->where('evidenza', 9)
+                ->first()
+            : null;
 
         $video = Video::where('attivo', 1)
             ->where('homepage', 1)
