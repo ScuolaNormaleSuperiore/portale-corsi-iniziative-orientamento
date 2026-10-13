@@ -40,7 +40,8 @@
       "nazione",
       "comune",
       "faq_categoria",
-      "faq"
+      "faq",
+      "pagina_la_normale"
     ]
   },
   "modelconfs": {
@@ -97,7 +98,8 @@
       "nazione",
       "comune",
       "faq_categoria",
-      "faq"
+      "faq",
+      "pagina_la_normale"
     ],
     "models_permissions_prefixes": {
       "web": [
@@ -152,7 +154,8 @@
       "\\App\\Models\\Nazione": "\\App\\Policies\\NazionePolicy",
       "\\App\\Models\\Comune": "\\App\\Policies\\ComunePolicy",
       "\\App\\Models\\FaqCategoria": "\\App\\Policies\\FaqCategoriaPolicy",
-      "\\App\\Models\\Faq": "\\App\\Policies\\FaqPolicy"
+      "\\App\\Models\\Faq": "\\App\\Policies\\FaqPolicy",
+      "\\App\\Models\\PaginaLaNormale": "\\App\\Policies\\PaginaLaNormalePolicy"
     }
   },
   "datafile": {

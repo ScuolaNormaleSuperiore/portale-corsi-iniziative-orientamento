@@ -78,6 +78,7 @@ return [
       32 => 'faq',
       33 => 'categoria_iniziativa',
       34 => 'orario',
+      35 => 'pagina_la_normale',
     ],
     'models_permissions_prefixes' => [
       'web' => [

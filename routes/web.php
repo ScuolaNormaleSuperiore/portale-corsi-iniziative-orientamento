@@ -34,6 +34,8 @@ Route::get('/archivio-news', [FEController::class,'archivioNews'])->name('archiv
 Route::get('/dettaglio-news/{notizia}', [FEController::class,'dettaglioNews'])->name('dettaglio-news')->middleware([]);
 Route::get('/archivio-eventi', [FEController::class,'archivioEventi'])->name('archivio-eventi')->middleware([]);
 Route::get('/dettaglio-evento/{evento}', [FEController::class,'dettaglioEvento'])->name('dettaglio-evento')->middleware([]);
+Route::get('/archivio-video', [FEController::class,'archivioVideo'])->name('archivio-video')->middleware([]);
+Route::get('/la-normale', [FEController::class,'paginaLaNormale'])->name('pagina-la-normale')->middleware([]);
 
 Route::get('/cortesia-scuola-richiesta', [FEController::class,'scuolaRichiestaCortesia'])->name('cortesia-scuola-richiesta')->middleware([]);
 
@@ -54,7 +56,6 @@ Route::group([
 
 Route::get('saml2-error',[\App\Http\Controllers\Auth\AuthenticatedSessionController::class, 'saml2Error'])->name('saml2-error');
 
-Route::get('/archivio-video', [FEController::class,'archivioVideo'])->name('archivio-video')->middleware([]);
 
 Route::get('/bladepuro', function () {
     return view('bladepuro');

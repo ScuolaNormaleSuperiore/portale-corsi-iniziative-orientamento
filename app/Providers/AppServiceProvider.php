@@ -159,7 +159,9 @@ class AppServiceProvider extends ServiceProvider
             'sns.includes.header',
             'sns.includes.footer',
             'sns2026.header',
+            'sns2026.footer',
             'sns2026.partials.social-links',
+            'sns2026.partials.footer-social',
         ], function ($view) use ($socialLinks) {
             $view->with('socials', $socialLinks);
         });

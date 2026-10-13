@@ -15,7 +15,7 @@
             @yield('content-body')
         </main>
 
-        @include('sns.includes.footer')
+        @include('sns2026.footer')
         @include('sns.includes.notifications')
         @include('sns.includes.scripts')
         @yield('extra-scripts')

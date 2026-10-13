@@ -1,12 +1,21 @@
-/* SNS brand tokens and page composition. Fonts are loaded via sns/includes/fonts.blade.php. */
+/* SNS brand tokens and page composition. Fonts are loaded via sns/includes/fonts.blade.php.
+   Palette aligned with layout_2026_10_07 site-reference.css (orientamento.sns.it). */
 :root {
-  --sns-primary: #005a74;
+  --sns-primary: #005a73;
   --sns-dark: #004b61;
   --sns-accent: #ea9400;
-  --sns-surface: #f2f6f7;
-  --sns-warm: #eff8fa;
+  --sns-text: #1a1a1a;
+  --sns-surface: #f4fafb;
+  --sns-warm: #b8d9e2;
   --sns-line: #c5c7c9;
   --sns-muted: #5c6f82;
+  --bs-body-color: #1a1a1a;
+  --bs-body-font-size: 16px;
+  --bs-body-line-height: 1.5;
+  --bs-primary: #005a73;
+  --bs-primary-rgb: 0, 90, 115;
+  --bs-link-color: #005a73;
+  --bs-link-color-rgb: 0, 90, 115;
 }
 
 :root {
@@ -14,6 +23,12 @@
   --it-color-background-primary-deep: var(--sns-dark);
   --it-color-background-primary-lighter: var(--sns-surface);
   --it-color-background-primary-hover: var(--sns-dark);
+}
+
+body {
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--sns-text);
 }
 
 html {
@@ -101,8 +116,13 @@ body a:any-link:hover .icon {
   color: var(--sns-muted);
 }
 
-.section-tinted {
-  background: var(--sns-surface);
+.section {
+  padding: 72px 0;
+}
+
+.section-tinted,
+.page-banner {
+  background-color: var(--sns-surface);
 }
 
 .section-warm {
@@ -122,8 +142,21 @@ body a:any-link:hover .icon {
   max-width: 52rem;
 }
 
+.section-head h2,
+.prose h2,
+.prose h3 {
+  color: var(--sns-text);
+}
+
 .section-head h2 {
   margin-bottom: 0.75rem;
+}
+
+.section-head p,
+.prose p,
+.prose li {
+  font-size: 16px;
+  line-height: 24px;
 }
 
 .section-head p {
@@ -182,9 +215,9 @@ body a:any-link:hover .icon {
 }
 
 .newsletter {
-  background: var(--sns-primary);
-  color: white;
-  padding: 3rem 0;
+  background-color: var(--sns-warm);
+  color: var(--sns-text);
+  padding: 48px 0;
 }
 
 .newsletter > .container {
@@ -195,11 +228,135 @@ body a:any-link:hover .icon {
 }
 
 .newsletter h2 {
-  font-size: 2rem;
+  font-size: 40px;
+  line-height: 48px;
+  color: var(--sns-text);
+  margin-bottom: 0.5rem;
 }
 
 .newsletter p {
   margin: 0;
+}
+
+.newsletter .btn-light {
+  --bs-btn-bg: #005a73;
+  --bs-btn-color: #fff;
+  --bs-btn-border-color: #005a73;
+  --bs-btn-hover-bg: #004b61;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-border-color: #004b61;
+}
+
+.sns-partner-band {
+  background: #fff;
+}
+
+.sns-partner-band > .container {
+  padding-top: 16px;
+  padding-bottom: 16px;
+  flex-wrap: nowrap !important;
+}
+
+.sns-partner-band img {
+  object-fit: contain;
+  max-width: 100%;
+  width: 100% !important;
+  height: clamp(32px, 6vw, 80px) !important;
+}
+
+.sns-partner-band > .container > div {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: clamp(2px, 1vw, 12px) !important;
+}
+
+.sns-footer .it-footer-main {
+  background: var(--sns-primary);
+  color: #fff;
+}
+
+.sns-footer .it-footer-small-prints {
+  background: #094859;
+}
+
+.sns-footer h2.h4 {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 12px;
+}
+
+.sns-footer .footer-list a.list-item {
+  font-size: 16px;
+  line-height: 24px;
+  padding: 8px 0;
+}
+
+.sns-footer .footer-list li {
+  color: #fff;
+}
+
+.sns-footer p {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.sns-footer .social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sns-footer .social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.sns-footer .social .icon {
+  width: 24px;
+  height: 24px;
+}
+
+.sns-footer-newsletter {
+  width: 100%;
+}
+
+.sns-footer-newsletter.input-group,
+.newsletter-form.sns-footer-newsletter {
+  flex-wrap: nowrap;
+}
+
+.sns-footer-newsletter .form-control,
+.newsletter-form.sns-footer-newsletter .form-control {
+  min-width: 0;
+}
+
+.sns-footer-newsletter .btn,
+.newsletter-form.sns-footer-newsletter .btn {
+  background: #094859;
+  color: #fff;
+  border-color: #094859;
+  height: 100%;
+  white-space: nowrap;
+}
+
+.sns-footer-newsletter .btn:hover,
+.newsletter-form.sns-footer-newsletter .btn:hover {
+  background: #003544;
+  border-color: #003544;
+  color: #fff;
+}
+
+.sns-footer .it-footer-small-prints-list {
+  flex-wrap: wrap;
+  gap: 0 24px;
 }
 
 /* Header layout 2026 (desktop + mobile drawer). */
@@ -389,7 +546,7 @@ body a:any-link:hover .icon {
     border: 0;
     border-radius: 4px;
     background: transparent;
-    color: #005a74;
+    color: var(--sns-primary);
   }
 
   .it-header-wrapper #menu-toggle .icon {
@@ -442,7 +599,7 @@ body a:any-link:hover .icon {
   }
 
   .it-header-wrapper #main-nav .close-menu .icon {
-    fill: #005a74;
+    fill: var(--sns-primary);
     width: 24px;
     height: 24px;
   }
@@ -461,7 +618,7 @@ body a:any-link:hover .icon {
   .sns-mobile-menu-intro .it-brand-title {
     font-size: 28px;
     line-height: 36px;
-    color: #005a74;
+    color: var(--sns-primary);
     font-weight: 700;
   }
 
@@ -527,7 +684,7 @@ body a:any-link:hover .icon {
   }
 
   .it-header-wrapper .sns-mobile-menu-extras .sns-header-socials .icon {
-    fill: #005a74;
+    fill: var(--sns-primary);
   }
 
   .sns-mobile-menu-extras .it-access-top-wrapper {
@@ -555,7 +712,7 @@ body a:any-link:hover .icon {
     white-space: normal;
     font-size: 16px;
     line-height: 24px;
-    color: #005a74;
+    color: var(--sns-primary);
     margin-top: 24px;
   }
 
@@ -604,8 +761,22 @@ body a:any-link:hover .icon {
     display: block;
   }
 
+  .newsletter h2 {
+    font-size: 32px;
+    line-height: 40px;
+  }
+
   .newsletter .btn {
     margin-top: 1.5rem;
+  }
+
+  .sns-footer h2.h4 {
+    font-size: 18px;
+    line-height: 26px;
+  }
+
+  .sns-footer .social {
+    margin-bottom: 24px;
   }
 }
 
@@ -628,7 +799,7 @@ body a:any-link:hover .icon {
 
 .it-card.home-video-card .it-card-image-wrapper {
   position: relative;
-  background: #005a74;
+  background: var(--sns-primary);
   overflow: hidden;
 }
 
@@ -658,7 +829,7 @@ body a:any-link:hover .icon {
 .it-card.home-video-card .sns-video-poster {
   width: 100%;
   height: auto;
-  background: #005a74;
+  background: var(--sns-primary);
 }
 
 .it-card.home-video-card .sns-video-poster .sns-video-play {
@@ -667,7 +838,7 @@ body a:any-link:hover .icon {
   line-height: 45px;
   border: 1px solid #fff;
   border-radius: 9px;
-  background: #005a74;
+  background: var(--sns-primary);
   color: #fff;
   top: 50%;
   left: 50%;
@@ -799,6 +970,32 @@ body a:any-link:hover .icon {
   aspect-ratio: 4 / 3;
   object-fit: cover;
   border-radius: 4px;
+}
+
+.school-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: space-between;
+  margin: 3rem 0 0;
+}
+
+.school-stats > div {
+  display: flex;
+  flex-direction: column-reverse;
+  flex: 1 1 8rem;
+  min-width: 0;
+}
+
+.school-stats dd {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--sns-primary);
+  margin: 0;
+}
+
+.school-stats dt {
+  font-weight: 400;
 }
 
 .school-page-header .school-stats {
@@ -1068,4 +1265,108 @@ article.it-card .it-card-body .it-card-text,
   border-top: 0;
   padding-top: 0;
   margin-top: 0;
+}
+
+/* layout_2026_10_07 — discipline cards (la-normale #ambiti, sportello). */
+.it-card.discipline-card {
+  min-height: 160px;
+  border: 0;
+  border-top: 3px solid var(--sns-primary);
+  background: #fff url('/sns/assets/images/discipline-card-decoration.png') no-repeat right bottom;
+  background-size: 180px auto;
+  overflow: hidden;
+}
+
+.it-card.discipline-card .it-card-title {
+  padding: 24px 28px 0;
+  margin: 0;
+  color: var(--sns-primary);
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+}
+
+.it-card.discipline-card .it-card-body {
+  padding: 20px 28px 28px;
+}
+
+.it-card.discipline-card .it-card-body:has(.discipline-description) {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.it-card.discipline-card .discipline-description {
+  margin: 0;
+  flex: 1;
+}
+
+.it-card.discipline-card .discipline-tutors {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: #23643b;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.discipline-tutors .availability-dot {
+  width: 8px;
+  height: 8px;
+  background: #31834b;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.it-card.discipline-card .text-link {
+  gap: 12px;
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 600;
+  color: var(--sns-primary);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.it-card.discipline-card .text-link:hover {
+  text-decoration: underline;
+}
+
+.it-card.discipline-card .icon {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+}
+
+@media (max-width: 767px) {
+  .section {
+    padding: 48px 0;
+  }
+}
+
+@media (max-width: 575px) {
+  .it-card.discipline-card .it-card-title {
+    padding: 24px 24px 0;
+  }
+
+  .it-card.discipline-card .it-card-body {
+    padding: 20px 24px 28px;
+  }
+
+  .sns-footer .container {
+    width: calc(100% - 36px);
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .sns-footer .it-footer-main section {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .sns-footer .it-footer-small-prints-list {
+    padding-left: 0;
+    padding-right: 0;
+  }
 }

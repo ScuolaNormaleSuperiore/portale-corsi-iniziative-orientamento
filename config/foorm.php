@@ -48,6 +48,7 @@ return [
     38 => 'cupparis_entity',
     39 => 'categoria_iniziativa',
     40 => 'orario',
+    41 => 'pagina_la_normale',
   ],
   'foorm-actions' => [
     0 => 'multi-delete',

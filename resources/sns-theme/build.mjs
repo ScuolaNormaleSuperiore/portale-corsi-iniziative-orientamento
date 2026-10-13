@@ -31,6 +31,12 @@ for (const file of ['sns-brand.css', 'sns-legacy-forms.css']) {
   fs.copyFileSync(path.join(root, 'css', file), path.join(publicCss, file));
 }
 
+const themeAssetsDir = path.join(root, 'assets');
+const publicAssetsDir = path.join(repoRoot, 'public/sns/assets');
+if (fs.existsSync(themeAssetsDir)) {
+  fs.cpSync(themeAssetsDir, publicAssetsDir, {recursive: true});
+}
+
 if (fs.existsSync(designTokensSource)) {
   fs.copyFileSync(designTokensSource, path.join(publicCss, 'design-tokens-italia.css'));
 } else {

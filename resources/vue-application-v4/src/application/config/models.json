@@ -40,5 +40,6 @@
     "ModelUser": "ModelUser.js",
     "ModelVideo": "ModelVideo.js",
     "ModelCategoriaIniziativa": "ModelCategoriaIniziativa.js",
-    "ModelOrario": "ModelOrario.js"
+    "ModelOrario": "ModelOrario.js",
+    "ModelPaginaLaNormale": "ModelPaginaLaNormale.js"
 }

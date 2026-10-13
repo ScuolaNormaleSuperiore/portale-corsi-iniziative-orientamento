@@ -4,7 +4,7 @@
         ['path' => '/orientamento', 'title' => 'Attività', 'key' => 'orientamento'],
         ['path' => '/archivio-eventi', 'title' => 'Eventi', 'key' => 'eventi'],
         ['path' => '/archivio-video', 'title' => 'Video', 'key' => 'video'],
-        ['path' => 'https://www.sns.it', 'title' => 'La Normale', 'key' => 'normale', 'external' => true],
+        ['path' => '/la-normale', 'title' => 'La Normale', 'key' => 'normale'],
         ['path' => '/chat', 'title' => 'Parla con noi', 'key' => 'chat', 'services' => true],
         ['path' => '/sportello-studenti', 'title' => 'Sportello da studente a studente', 'key' => 'sportello-studenti'],
     ];
@@ -24,6 +24,8 @@
             $navActiveKey = 'sportello-studenti';
         } elseif (\Illuminate\Support\Str::startsWith($uri, ['/chat'])) {
             $navActiveKey = 'chat';
+        } elseif (\Illuminate\Support\Str::startsWith($uri, ['/la-normale'])) {
+            $navActiveKey = 'la-normale';
         }
     }
 @endphp

@@ -35,6 +35,7 @@ import ModelNews from './ModelNews.js';
 import ModelPagina from './ModelPagina.js';
 import ModelPaginaInfo from './ModelPaginaInfo.js';
 import ModelPaginaOrientamento from './ModelPaginaOrientamento.js';
+import ModelPaginaLaNormale from './ModelPaginaLaNormale.js';
 import ModelProfessione from './ModelProfessione.js';
 import ModelProvincia from './ModelProvincia.js';
 import ModelQueue from './ModelQueue.js';
@@ -80,6 +81,7 @@ import ModelVideo from './ModelVideo.js';
 		cs.CrudVars.modelConfs.ModelNews = ModelNews;
 		cs.CrudVars.modelConfs.ModelPagina = ModelPagina;
 		cs.CrudVars.modelConfs.ModelPaginaInfo = ModelPaginaInfo;
+		cs.CrudVars.modelConfs.ModelPaginaLaNormale = ModelPaginaLaNormale;
 		cs.CrudVars.modelConfs.ModelPaginaOrientamento = ModelPaginaOrientamento;
 		cs.CrudVars.modelConfs.ModelProfessione = ModelProfessione;
 		cs.CrudVars.modelConfs.ModelProvincia = ModelProvincia;
@@ -95,4 +97,3 @@ import ModelVideo from './ModelVideo.js';
 		cs.CrudVars.modelConfs.ModelUser = ModelUser;
 		cs.CrudVars.modelConfs.ModelVideo = ModelVideo;
 //INSTALL END
-

@@ -21,6 +21,7 @@ return [
   'pagina_orientamento' => 'pagina (orientamento)|pagine (orientamento)',
   'pagina' => 'pagina (stanndard)|pagine (standard)',
   'pagina_info' => 'pagina (info corsi)|pagine (info corsi)',
+  'pagina_la_normale' => 'pagina La Normale|pagina La Normale',
   'sezione_contenuto' => 'sezione|sezioni',
   'fotos' => 'Foto|Foto',
   'attachments' => 'Allegati|Allegati',

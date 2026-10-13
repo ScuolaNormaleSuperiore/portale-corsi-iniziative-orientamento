@@ -12,6 +12,7 @@ use App\Models\MateriaOrientamento;
 use App\Models\News;
 use App\Models\Pagina;
 use App\Models\PaginaInfo;
+use App\Models\PaginaLaNormale;
 use App\Models\PaginaOrientamento;
 use App\Models\SezioneLayout;
 use App\Models\StudenteOrientamento;
@@ -159,6 +160,23 @@ class FEController extends Controller
         ];
         $headTitle = $pagina->titolo_it;
         return view('pagina-orientamento', compact('pagina', 'navleft', 'breadcrumbs','headTitle'));
+    }
+
+    public function paginaLaNormale(Request $request)
+    {
+
+        $paginaLaNormale = PaginaLaNormale::find(1);
+
+//        $navleft     = [
+//            'sezioni'  => $pagina->sezioni,
+//            'allegati' => $pagina->attachments,
+//        ];
+        $breadcrumbs = [
+            'Home'             => '/',
+            $paginaLaNormale->titolo_it => '#',
+        ];
+        $headTitle = $paginaLaNormale->titolo_it;
+        return view('pagina-la-normale', compact('paginaLaNormale',  'breadcrumbs','headTitle'));
     }
 
     public function pagina(Request $request, Pagina $pagina)

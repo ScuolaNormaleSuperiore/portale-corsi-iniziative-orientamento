@@ -101,6 +101,9 @@ return [
                     "label" => 'Copertina', "icon" => 'fal fa-star', "to" => '/manage/edit/ModelCopertina/1'
                 ],
                 [
+                    "label" => 'Pagina La Normale', "icon" => 'fal fa-university', "to" => '/manage/edit/ModelPaginaLaNormale/1'
+                ],
+                [
                     "label" => 'Categorie FAQ', "icon" => 'fal fa-question-circle', "to" => '/manage/ModelFaqCategoria'
                 ],
                 [
