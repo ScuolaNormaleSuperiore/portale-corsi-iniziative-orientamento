@@ -143,65 +143,38 @@
                 </div>
             </section>
 
-        {{--        News--}}
-
-        @if (count($feeds) > 0)
-        <section class="pt-5">
-            <div class="container">
-                <h2 class="pb-5">In evidenza</h2>
-
-
-                <div class="row pb-5">
-
-                    @foreach ($feeds as $feed)
-                        <div class="col-12 col-lg-4">
-                            <!--start card-->
-                            <div class="card-wrapper">
-                                <div class="card card-bg  card-img no-after">
-                                    <div class="img-responsive-wrapper">
-                                        <div class="img-responsive img-responsive-panoramic">
-                                            <figure class="img-wrapper">
-                                                <img src="{{$feed['media']}}"
-                                                     title="{!! $feed['title'] !!}" alt="{!! $feed['title'] !!}">
-                                            </figure>
-                                        </div>
-                                    </div>
-                                    <div class="card-body">
-                                        <h3 class="card-title h5 ">
-                                            <a target="_blank" href="{{$feed['link']}}">
-                                                {!! $feed['title'] !!}
-                                            </a>
-                                        </h3>
-
-                                        {{--                                        <p class="card-text font-serif"></p>--}}
-                                        {{--                                        <a class="read-more" href="#">--}}
-                                        {{--                                            <span class="text">Leggi di più</span>--}}
-                                        {{--                                            <span class="visually-hidden">su Lorem ipsum dolor sit amet, consectetur adipiscing elit…</span>--}}
-                                        {{--                                            <svg class="icon">--}}
-                                        {{--                                                <use href="/bootstrap-italia/dist/svg/sprites.svg#it-arrow-right"></use>--}}
-                                        {{--                                            </svg>--}}
-                                        {{--                                        </a>--}}
-                                    </div>
-                                </div>
-                            </div>
-                            <!--end card-->
+        {{-- News --}}
+        @if ($impostazioni->news_attive && count($feeds) > 0)
+            <section class="section" id="news">
+                <div class="container">
+                    <div class="section-head">
+                        <div>
+                            <span class="eyebrow">News</span>
+                            <h2>News della Normale</h2>
+                            <p>Le ultime notizie dal mondo accademico e della ricerca.</p>
                         </div>
-                    @endforeach
-
+                        <div class="news-external-destination">
+                            <a
+                                class="text-link"
+                                href="https://normalenews.sns.it/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                <span class="h6">Tutte le notizie su NormaleNews</span>
+                                <svg class="icon" aria-hidden="true">
+                                    <use href="{{ Theme::url('svg/sprites.svg') }}#it-external-link"></use>
+                                </svg>
+                            </a>
+                            <span>Le notizie si aprono su normalenews.sns.it · Sito esterno</span>
+                        </div>
+                    </div>
+                    <div class="row g-4 news-grid">
+                        @foreach ($feeds as $feed)
+                            @include('sns2026.partials.news-card', ['feed' => $feed])
+                        @endforeach
+                    </div>
                 </div>
-
-                <div class="d-flex justify-content-end pb-5">
-                    <a target="_blank" href="https://normalenews.sns.it">
-                        <button type="button" class="btn btn-outline-primary">
-                            Tutte le notizie
-                            <svg class="icon icon-primary">
-                                <use href="{{Theme::url('svg/sprites.svg')}}#it-arrow-right"></use>
-                            </svg>
-                        </button>
-                    </a>
-                </div>
-            </div>
-        </section>
+            </section>
         @endif
 
 
@@ -297,7 +270,7 @@
         @endif
         {{--        Evento speciale --}}
 
-        @if($eventoSpeciale)
+        <!--@if($eventoSpeciale)
 
             <section class="pt-5 it-hero-wrapper it-dark it-overlay bg-white it-hero-small-size">
                 <!-- - img-->
@@ -338,6 +311,6 @@
                     </div>
                 </div>
             </section>
-    @endif
+    @endif-->
 
 @stop
