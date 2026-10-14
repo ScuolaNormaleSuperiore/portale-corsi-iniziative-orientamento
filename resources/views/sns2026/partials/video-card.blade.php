@@ -1,10 +1,24 @@
 @php
     $featured = $featured ?? false;
-    $url = $video['url'] ?? $video['link'] ?? '#';
-    $external = str_starts_with($url, 'http');
-    $title = $video['title'] ?? '';
-    $thumb = $video['thumb'] ?? $video['image'] ?? '';
-    $category = $video['category'] ?? '';
+
+    if ($video instanceof \App\Models\Video) {
+        $title = $video->titolo_it;
+        $category = $video->categoria?->nome_it ?? '';
+        $url = match ($video->tipo) {
+            'vimeo' => 'https://vimeo.com/' . $video->video_id,
+            default => 'https://www.youtube.com/watch?v=' . $video->video_id,
+        };
+        $thumb = 'https://img.youtube.com/vi/' . $video->video_id . '/hqdefault.jpg';
+        $external = true;
+        $isYoutube = $video->tipo !== 'vimeo';
+    } else {
+        $url = $video['url'] ?? $video['link'] ?? '#';
+        $external = str_starts_with($url, 'http');
+        $title = $video['title'] ?? '';
+        $thumb = $video['thumb'] ?? $video['image'] ?? '';
+        $category = $video['category'] ?? '';
+        $isYoutube = str_contains($url, 'youtube.com') || str_contains($url, 'youtu.be');
+    }
 @endphp
 
 <article @class(['it-card', 'it-card-image', 'it-card-height-full', 'home-video-card', 'home-video-featured' => $featured])>
@@ -14,7 +28,9 @@
             @if ($external) target="_blank" rel="noopener noreferrer" @endif
         >
             {{ $title }}
-            <span class="visually-hidden"> — Guarda il video@if ($external), nuova scheda @endif</span>
+            <span class="visually-hidden">
+                — @if ($isYoutube) Guarda su YouTube@else Guarda il video @endif @if ($external), nuova scheda @endif
+            </span>
         </a>
     </h3>
     <div class="it-card-image-wrapper">
@@ -26,13 +42,17 @@
                 class="vjs-big-play-button sns-video-play"
                 href="{{ $url }}"
                 @if ($external) target="_blank" rel="noopener noreferrer" @endif
-                aria-label="Guarda {{ $title }}"
-            ></a>
+                aria-label="@if ($isYoutube) Guarda su YouTube: @else Guarda il video: @endif{{ $title }}@if ($external) (nuova scheda) @endif"
+            >
+                <span class="vjs-icon-placeholder" aria-hidden="true"></span>
+            </a>
         </div>
     </div>
-    @if ($category)
-        <footer class="it-card-footer">
-            <span class="video-destination">{{ $category }}</span>
-        </footer>
-    @endif
+    <footer class="it-card-footer">
+        @if ($category)
+            <span class="chip chip-primary chip-simple">
+                <span class="chip-label">{{ $category }}</span>
+            </span>
+        @endif
+    </footer>
 </article>

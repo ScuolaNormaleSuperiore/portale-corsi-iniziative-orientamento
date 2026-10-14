@@ -180,37 +180,28 @@
 
         {{-- Video --}}
         @if ($video->count() > 0)
-            <section class="pt-5">
+            <section class="section section-tinted" id="video">
                 <div class="container">
-                    <h2 class="pb-5">Video</h2>
-
-
-                    <div class="row pb-5">
-
-                        <script>
-                            const loadYouTubeVideo = function (videoUrl, id) {
-                                const videoEl = document.getElementById(id);
-                                const video = bootstrap.VideoPlayer.getOrCreateInstance(videoEl);
-                                video.setYouTubeVideo(videoUrl);
-                            }
-                        </script>
-                        @foreach ($video as $singleVideo)
-                            <div class="col-12 col-lg-4">
-                                @include('single-video',['item' => $singleVideo])
-                            </div>
-                        @endforeach
-
-                    </div>
-
-                    <div class="d-flex justify-content-end pb-5">
-                        <a href="/archivio-video">
-                            <button type="button" class="btn btn-outline-primary">
-                                Tutti i video
-                                <svg class="icon icon-primary">
-                                    <use href="{{Theme::url('svg/sprites.svg')}}#it-arrow-right"></use>
-                                </svg>
-                            </button>
+                    <div class="section-head">
+                        <div>
+                            <span class="eyebrow">Video</span>
+                            <h2>Voci e volti della Normale</h2>
+                            <p>Ricercatrici, ricercatori e allievi raccontano la vita e gli studi alla Scuola Normale.</p>
+                        </div>
+                        <a class="text-link" href="/archivio-video">
+                            Tutti i video
+                            <svg class="icon" aria-hidden="true">
+                                <use href="{{ Theme::url('svg/sprites.svg') }}#it-arrow-right"></use>
+                            </svg>
                         </a>
+                    </div>
+                    <div class="home-video-grid">
+                        @foreach ($video as $index => $singleVideo)
+                            @include('sns2026.partials.video-card', [
+                                'video' => $singleVideo,
+                                'featured' => $index === 0,
+                            ])
+                        @endforeach
                     </div>
                 </div>
             </section>

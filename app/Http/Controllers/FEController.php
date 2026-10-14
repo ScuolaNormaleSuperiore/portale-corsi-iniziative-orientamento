@@ -134,7 +134,8 @@ class FEController extends Controller
                 ->first()
             : null;
 
-        $video = Video::where('attivo', 1)
+        $video = Video::with('categoria')
+            ->where('attivo', 1)
             ->where('homepage', 1)
             ->orderBy('ordine', 'ASC')
             ->limit(3)

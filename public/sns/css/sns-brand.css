@@ -781,20 +781,39 @@ body a:any-link:hover .icon {
 }
 
 /* layout_2026_10_07 — video cards, archivio video, La Normale hero. */
+#video {
+  background-color: #fff;
+}
+
+.home-video-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
 .home-video-featured {
   grid-row: span 2;
 }
 
-.it-card.home-video-card .it-card-title {
-  font-size: 20px;
-  line-height: 28px;
-  font-weight: 600;
+.it-card.home-video-card .chip,
+.it-card.home-video-card .chip.chip-primary.chip-simple {
+  min-width: 0;
+  height: auto;
+  min-height: 26px;
+  padding: 2px 10px;
+  margin: 0;
+  background: #e8f3f6;
+  border-color: #d9e5e8;
 }
 
-.home-video-grid .home-video-featured .it-card-title {
-  font-size: 32px;
-  line-height: 40px;
-  font-weight: 700;
+.it-card.home-video-card .chip .chip-label {
+  color: #005a73;
+  height: auto;
+  line-height: 20px;
+  font-size: 14px;
+  transform: none;
+  white-space: normal;
 }
 
 .it-card.home-video-card .it-card-image-wrapper {
@@ -824,6 +843,13 @@ body a:any-link:hover .icon {
   margin: 0;
   padding: 20px 0;
   flex: 1;
+}
+
+.home-video-grid .it-card.home-video-card.home-video-featured .it-card-title,
+.home-video-grid .it-card.home-video-card.home-video-featured .it-card-title a {
+  font-size: 32px;
+  line-height: 40px;
+  font-weight: 700;
 }
 
 .it-card.home-video-card .sns-video-poster {
@@ -905,9 +931,11 @@ body a:any-link:hover .icon {
     grid-column: auto;
   }
 
-  .home-video-grid .home-video-featured .it-card-title {
+  .home-video-grid .it-card.home-video-card.home-video-featured .it-card-title,
+  .home-video-grid .it-card.home-video-card.home-video-featured .it-card-title a {
     font-size: 28px;
     line-height: 36px;
+    font-weight: 700;
   }
 }
 
