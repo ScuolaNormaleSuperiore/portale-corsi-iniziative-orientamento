@@ -79,6 +79,9 @@ return [
                 [
                     "label" => 'Pagine info corsi', "icon" => 'fal fa-file-alt', "to" => '/manage/ModelPaginaInfo'
                 ],
+                [
+                    "label" => 'Pagina La Normale', "icon" => 'fal fa-university', "to" => '/manage/edit/ModelPaginaLaNormale/1'
+                ],
 //                    [
 //                        "label" => 'News', "icon" => 'fal fa-newspaper', "to" => '/manage/ModelNews'
 //                    ],
@@ -99,12 +102,6 @@ return [
                 ],
                 [
                     "label" => 'Copertina', "icon" => 'fal fa-star', "to" => '/manage/edit/ModelCopertina/1'
-                ],
-                [
-                    "label" => 'Pagina La Normale', "icon" => 'fal fa-university', "to" => '/manage/edit/ModelPaginaLaNormale/1'
-                ],
-                [
-                    "label" => 'Impostazioni portale', "icon" => 'fal fa-cog', "to" => '/manage/edit/ModelImpostazioni/1'
                 ],
                 [
                     "label" => 'Categorie FAQ', "icon" => 'fal fa-question-circle', "to" => '/manage/ModelFaqCategoria'
@@ -141,6 +138,9 @@ return [
                 [
                     "label" => 'Utenti', "icon" => 'fal fa-users', "to" => '/manage/ModelUser',
                     //"visible" => ['Superutente'],
+                ],
+                [
+                    "label" => 'Impostazioni portale', "icon" => 'fal fa-cog', "to" => '/manage/edit/ModelImpostazioni/1'
                 ],
                 [
                     "label" => 'Richieste scuole', "icon" => 'fal fa-question-circle', "to" => '/manage/ModelScuolaRichiesta',
