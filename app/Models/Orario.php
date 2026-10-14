@@ -58,6 +58,48 @@ class Orario extends Breeze
     public $itemNoneForSelectList = false;
     public $fieldsSeparator = ' - ';
 
+
+    public static function getOrariSettimana($tipo = 'operatori') {
+        $orari = [];
+        $date = now()->startOfWeek(Carbon::MONDAY);
+        for ($day = 0; $day < 7; $day++ ) {
+
+            $orari[] = static::getOrariGiorno($date, $tipo);
+            $date->addDay();
+        }
+
+        $orari = array_combine(array_keys(OrariTipologie::getGiorniOptions()),$orari);
+
+        $orariAccorpati = [];
+        $orarioPrecedente = null;
+        $chiavi = [];
+        foreach ($orari as $giorno => $orario) {
+            $giorno = ucfirst($giorno);
+            if ($orario !== $orarioPrecedente) {
+                if (!is_null($orarioPrecedente)) {
+                    $orariAccorpati[implode(', ',$chiavi)] = $orarioPrecedente;
+                }
+                $chiavi = [$giorno];
+            } else {
+                $chiavi[] = $giorno;
+            }
+            $orarioPrecedente = $orario;
+        }
+        $orariAccorpati[implode(',',$chiavi)] = $orario;
+
+        foreach ($orariAccorpati as $key => $orarioCurrent) {
+            $orarioString = "";
+            $orarioIntervals = [];
+            foreach ($orarioCurrent as $interval) {
+                $orarioIntervals[] = implode(' - ',$interval);
+            }
+            $orarioString = implode('; ',$orarioIntervals);
+
+            $orariAccorpati[$key] = $orarioString;
+        }
+
+        return array_filter($orariAccorpati);
+    }
     public static function getOrariGiorno(Carbon $date = null, $tipo = 'operatori') {
         if (is_null($date)) {
             $date = now();
