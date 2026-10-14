@@ -1370,3 +1370,158 @@ article.it-card .it-card-body .it-card-text,
     padding-right: 0;
   }
 }
+
+/* Homepage eventi (layout_2026_10_07 homeAgenda) */
+#eventi {
+  background-color: var(--sns-surface);
+}
+
+.home-event-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.it-card.home-event-card {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr) auto;
+  gap: 24px;
+  align-items: center;
+  padding: 24px;
+}
+
+.home-event-date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #e8f3f6;
+  color: var(--sns-primary);
+  border-radius: 4px;
+  padding: 16px 8px;
+  align-self: start;
+}
+
+.home-event-date strong {
+  font-size: 40px;
+  line-height: 44px;
+  font-weight: 700;
+}
+
+.home-event-date span {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.it-card.home-event-card .it-card-title {
+  padding: 0;
+  margin: 0;
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 700;
+}
+
+.home-event-content .event-heading {
+  margin-bottom: 12px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.it-card.home-event-card .event-heading .it-card-title {
+  margin: 0;
+}
+
+.event-heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.event-details {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  color: #394b54;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.home-event-content .event-details {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+.event-details li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.event-details .icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  fill: var(--sns-primary);
+  margin-top: 2px;
+}
+
+.home-event-action a {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  font-weight: 600;
+}
+
+@media (max-width: 991px) {
+  .it-card.home-event-card {
+    grid-template-columns: 80px minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .home-event-action {
+    grid-column: 2;
+  }
+
+  .home-event-content .event-details {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 575px) {
+  .it-card.home-event-card {
+    grid-template-columns: 1fr;
+    padding: 20px;
+    gap: 16px;
+  }
+
+  .home-event-date {
+    width: 80px;
+  }
+
+  .home-event-action {
+    grid-column: 1;
+    padding-top: 16px;
+    border-top: 1px solid #d9e5e8;
+  }
+
+  .home-event-action a {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .it-card.home-event-card .it-card-title {
+    font-size: 24px;
+    line-height: 32px;
+  }
+}

@@ -270,79 +270,30 @@
 
         </section>-->
 
-        {{--        Eventi--}}
-
-        @if($eventi->count() > 0)
-        <section class="pt-5" style="background-color:#F4FAFB">
-            <div class="container">
-                <h2 class="pb-5">Eventi</h2>
-
-
-                <div class="row pb-5">
-
-                    @foreach ($eventi as $evento)
-                        <div class="col-12 col-lg-4">
-                            <!--start card-->
-                            <div class="card-wrapper">
-                                <div class="card card-bg  card-img no-after">
-                                    <div class="img-responsive-wrapper">
-                                        <div class="img-responsive img-responsive">
-                                            <figure class="img-wrapper">
-                                                <img src="{{$evento->picture}}"
-                                                     title="{{$evento->picture_alt}}"
-                                                     alt="{{$evento->picture_alt}}">
-                                            </figure>
-                                            @if ($evento->data)
-                                                @php
-                                                    $date = \Carbon\Carbon::createFromFormat("Y-m-d",$evento->data)->locale('it_IT');
-                                                @endphp
-                                                <div class="card-calendar d-flex flex-column justify-content-center">
-                                                    <span class="card-date">{{$date->day}}</span>
-                                                    <span class="card-day">{{$date->monthName}}</span>
-                                                </div>
-                                            @endif
-                                        </div>
-                                    </div>
-                                    <div class="card-body">
-                                      <a href="/dettaglio-evento/{{$evento->id}}" class="text-decoration-none" data-element="evento-category-link">
-                                          <h3 class="card-title">{{$evento->titolo_it}}</h3>
-                                      </a>
-                                      @if($evento->sottotitolo_it)
-                                      <p class="card-text text-secondary">
-                                          {{$evento->sottotitolo_it}}
-                                      </p>
-                                      @endif
-
-                                        {{--                                        <p class="card-text font-serif"></p>--}}
-                                        {{--                                        <a class="read-more" href="#">--}}
-                                        {{--                                            <span class="text">Leggi di più</span>--}}
-                                        {{--                                            <span class="visually-hidden">su Lorem ipsum dolor sit amet, consectetur adipiscing elit…</span>--}}
-                                        {{--                                            <svg class="icon">--}}
-                                        {{--                                                <use href="/bootstrap-italia/dist/svg/sprites.svg#it-arrow-right"></use>--}}
-                                        {{--                                            </svg>--}}
-                                        {{--                                        </a>--}}
-                                    </div>
-                                </div>
-                            </div>
-                            <!--end card-->
+        {{-- Eventi --}}
+        @if ($impostazioni->eventi_attivi && $eventi->count() > 0)
+            <section class="section section-tinted" id="eventi">
+                <div class="container">
+                    <div class="section-head">
+                        <div>
+                            <span class="eyebrow">Prossimi eventi</span>
+                            <h2>Eventi in calendario</h2>
+                            <p>Appuntamenti aperti al pubblico, open day e incontri organizzati dalla Scuola Normale.</p>
                         </div>
-                    @endforeach
-
-                </div>
-
-                <div class="d-flex justify-content-end pb-5">
-                    <a href="/archivio-eventi">
-                        <button type="button" class="btn btn-outline-primary">
-                            Tutti gli eventi
-                            <svg class="icon icon-primary">
-                                <use href="{{Theme::url('svg/sprites.svg')}}#it-arrow-right"></use>
+                        <a class="text-link" href="/archivio-eventi">
+                            Calendario completo
+                            <svg class="icon" aria-hidden="true">
+                                <use href="{{ Theme::url('svg/sprites.svg') }}#it-arrow-right"></use>
                             </svg>
-                        </button>
-                    </a>
+                        </a>
+                    </div>
+                    <ul class="home-event-list">
+                        @foreach ($eventi as $evento)
+                            @include('sns2026.partials.home-event-card', ['evento' => $evento])
+                        @endforeach
+                    </ul>
                 </div>
-            </div>
-        </section>
-
+            </section>
         @endif
         {{--        Evento speciale --}}
 

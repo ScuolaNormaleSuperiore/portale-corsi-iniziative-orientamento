@@ -151,7 +151,8 @@ class FEController extends Controller
             'video',
             'feeds',
             'copertina',
-            'corsi'
+            'corsi',
+            'impostazioni'
         ));
     }
 
