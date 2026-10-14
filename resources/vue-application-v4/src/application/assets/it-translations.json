@@ -833,6 +833,8 @@
     "evento.fields.slug_it.label": "Slug",
     "evento.fields.data_fine.label": "Data fine",
     "evento.fields.luogo.label": "Luogo",
+    "evento.fields.tipo.label": "Tipo evento",
+    "evento.fields.link.label": "Link evento online",
     "evento.fields.attivo.label": "Attivo",
     "evento.fields.evidenza.label": "Evidenza",
     "evento.fields.id.label": "Id",

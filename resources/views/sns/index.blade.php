@@ -245,7 +245,7 @@
 
         {{-- Newsletter --}}
 
-        <section class="pt-5" style="background: #B8D9E2;">
+        <!--<section class="pt-5" style="background: #B8D9E2;">
             <div class="container text-center">
                 <h2 class="">Vuoi rimanere aggiornato sulle nostre attività?</h2>
                 <p>Iscriviti per ricevere la nostra newsletter</p>
@@ -268,7 +268,7 @@
 
             </div>
 
-        </section>
+        </section>-->
 
         {{--        Eventi--}}
 
@@ -390,4 +390,3 @@
     @endif
 
 @stop
-

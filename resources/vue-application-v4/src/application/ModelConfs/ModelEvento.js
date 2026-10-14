@@ -1,6 +1,33 @@
 import cs from "cupparis-primevue";
 import CrudHelpers from "cupparis-primevue/src/lib/CrudHelpers";
 
+function humanizeEventoTipo(value) {
+    if (!value) {
+        return '';
+    }
+    return String(value)
+        .replace(/_/g, ' ')
+        .replace(/^./, (char) => char.toUpperCase());
+}
+
+function updateEventoLuogoLinkVisibility(viewInstance, tipo) {
+    const value = tipo || 'in_presenza';
+    const showLuogo = value === 'in_presenza' || value === 'ibrido';
+    const showLink = value === 'online' || value === 'ibrido';
+
+    if (showLuogo) {
+        viewInstance.showWidget('luogo');
+    } else {
+        viewInstance.hideWidget('luogo');
+    }
+
+    if (showLink) {
+        viewInstance.showWidget('link');
+    } else {
+        viewInstance.hideWidget('link');
+    }
+}
+
 export default () => {
     return {
     modelName : 'evento',
@@ -49,6 +76,7 @@ export default () => {
 			'titolo_it',
 			'sottotitolo_it',
 			'luogo',
+			'tipo',
 			'attivo',
 			'evidenza',
 
@@ -128,6 +156,12 @@ export default () => {
 			'luogo' : {
                 type : "w-text",
 			},
+			'tipo' : {
+                type : "w-text",
+                ready() {
+                    this.value = humanizeEventoTipo(this.value);
+                },
+			},
 			'attivo' : {
                 type : "w-swap",
                 modelName : 'evento',
@@ -145,6 +179,7 @@ export default () => {
 			'slug_it' : 'slug_it',
 			'data_fine' : 'data_fine',
 			'luogo' : 'luogo',
+			'tipo' : 'tipo',
 			'attivo' : 'attivo',
 			'evidenza' : 'evidenza',
 
@@ -156,14 +191,16 @@ export default () => {
         modelName : 'evento',
         actions : ['action-save','action-save-back','action-back'],
         fields: [
-			'data',
-			'orario',
 			'titolo_it',
 			'sottotitolo_it',
+			'data',
+			'orario',
 			'data_fine',
-			'luogo',
 			'attivo',
 			'evidenza',
+			'tipo',
+			'luogo',
+			'link',
 			'sezioni',
 			'fotos',
 			'attachments',
@@ -173,10 +210,17 @@ export default () => {
 			'data' : {
                 type : "w-input",
 				inputType : 'date',
+                layout : {
+                    colClass: 'col-span-12 lg:col-span-4',
+                }
 			},
 			'orario' : {
                 type : "w-input",
-			},
+                layout : {
+                    colClass: 'col-span-12 lg:col-span-4',
+                }
+
+            },
 			'titolo_it' : {
                 type : "w-input",
 			},
@@ -189,9 +233,34 @@ export default () => {
 			'data_fine' : {
                 type : "w-input",
 				inputType : 'date',
+                layout : {
+                    colClass: 'col-span-12 lg:col-span-4',
+                }
+			},
+			'tipo' : {
+                type : "w-select",
+                change() {
+                    updateEventoLuogoLinkVisibility(this.viewInstance, this.getValue());
+                },
+                ready() {
+                    updateEventoLuogoLinkVisibility(this.viewInstance, this.getValue());
+                },
+                layout : {
+                    colClass: 'col-span-12 lg:col-span-3',
+                }
 			},
 			'luogo' : {
                 type : "w-input",
+                layout : {
+                    colClass: 'col-span-12 lg:col-span-4',
+                }
+			},
+			'link' : {
+                type : "w-input",
+                hiddenWidget: true,
+                layout : {
+                    colClass: 'col-span-12 lg:col-span-5',
+                }
 			},
 			'attivo' : {
                 type : "w-radio",
