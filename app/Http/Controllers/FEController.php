@@ -143,6 +143,8 @@ class FEController extends Controller
 
         $copertina = Copertina::find(1);
 
+        $paginaLaNormale = PaginaLaNormale::with(['fotos', 'statistiche'])->find(1);
+
         return view('index', compact(
             'pagine',
             'newsBasse',
@@ -153,7 +155,8 @@ class FEController extends Controller
             'feeds',
             'copertina',
             'corsi',
-            'impostazioni'
+            'impostazioni',
+            'paginaLaNormale'
         ));
     }
 

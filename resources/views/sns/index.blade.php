@@ -143,6 +143,12 @@
                 </div>
             </section>
 
+        {{-- La scuola --}}
+        @if (! empty($paginaLaNormale) && $paginaLaNormale->attivo)
+            @include('sns2026.partials.home-normale-feature', ['pagina' => $paginaLaNormale])
+        @endif
+
+
         {{-- News --}}
         @if ($impostazioni->news_attive && count($feeds) > 0)
             <section class="section" id="news">

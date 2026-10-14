@@ -780,7 +780,150 @@ body a:any-link:hover .icon {
   }
 }
 
-/* layout_2026_10_07 — video cards, archivio video, La Normale hero. */
+/* layout_2026_10_07 — homepage La Normale feature, video cards, archivio video. */
+.normale-feature-group {
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #d9e5e8;
+}
+
+#about .normale-feature {
+  background: #004b61;
+  color: #fff;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+#about .normale-feature .it-card-inline-content {
+  padding: 2rem 1.5rem;
+  flex: 1 1 50%;
+}
+
+#about .normale-feature .it-card-title {
+  color: #fff;
+  font-size: 40px;
+  line-height: 48px;
+  font-weight: 700;
+}
+
+#about .normale-feature .it-card-text {
+  color: #fff;
+  font-size: 18px;
+  line-height: 28px;
+}
+
+#about .normale-feature .it-card-image-wrapper {
+  flex: 1 1 50%;
+  width: 50%;
+  max-width: none;
+  margin: 0;
+}
+
+#about .normale-feature .it-card-image-wrapper .ratio {
+  height: 100%;
+  min-height: 440px;
+}
+
+#about .normale-feature .it-card-image-wrapper img {
+  object-position: center;
+}
+
+#about .normale-feature .it-card-footer {
+  justify-content: flex-start;
+  padding-top: 1.5rem;
+}
+
+.normale-feature .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.normale-facts > div {
+  display: flex;
+}
+
+.normale-fact {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  width: 100%;
+  padding: 2rem;
+  min-height: 156px;
+  border-right: 1px solid #d9e5e8;
+}
+
+.normale-facts > div:last-child .normale-fact {
+  border-right: 0;
+}
+
+.normale-fact dd {
+  font-size: 48px;
+  line-height: 56px;
+  font-weight: 700;
+  color: #005a73;
+  margin: 0 0 0.5rem;
+}
+
+.normale-fact dt {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  color: #394b54;
+}
+
+@media (max-width: 991px) {
+  #about .normale-feature {
+    flex-direction: column;
+  }
+
+  #about .normale-feature .it-card-image-wrapper {
+    width: 100%;
+    flex-basis: auto;
+  }
+
+  #about .normale-feature .it-card-image-wrapper .ratio {
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+    height: auto;
+  }
+
+  #about .normale-feature .it-card-inline-content {
+    padding: 1rem;
+  }
+
+  .normale-facts > div:nth-child(2n) .normale-fact {
+    border-right: 0;
+  }
+
+  .normale-facts > div:nth-child(-n + 2) .normale-fact {
+    border-bottom: 1px solid #d9e5e8;
+  }
+}
+
+@media (max-width: 767px) {
+  #about .normale-feature .it-card-title {
+    font-size: 32px;
+    line-height: 40px;
+  }
+
+  #about .normale-feature .it-card-text {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .normale-fact {
+    padding: 1.5rem 1rem;
+    min-height: 140px;
+  }
+
+  .normale-fact dd {
+    font-size: 40px;
+    line-height: 48px;
+  }
+}
+
 #video {
   background-color: #fff;
 }
@@ -1083,6 +1226,7 @@ body a:any-link:hover .icon {
 .it-card .it-card-text,
 article.it-card .it-card-body .it-card-text,
 .it-card.activity-card .it-card-text,
+#about .normale-feature .it-card-text,
 .application-banner > p {
   font-size: var(--sns-content-font-size);
   line-height: var(--sns-content-line-height);
