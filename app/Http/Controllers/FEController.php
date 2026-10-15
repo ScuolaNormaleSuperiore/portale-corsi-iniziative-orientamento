@@ -141,7 +141,7 @@ class FEController extends Controller
             ->limit(3)
             ->get();
 
-        $copertina = Copertina::find(1);
+        $copertina = Copertina::with('fotos')->find(1);
 
         $paginaLaNormale = PaginaLaNormale::with(['fotos', 'statistiche'])->find(1);
 

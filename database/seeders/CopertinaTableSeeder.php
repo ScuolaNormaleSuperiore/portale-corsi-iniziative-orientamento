@@ -49,13 +49,13 @@ class CopertinaTableSeeder extends Seeder
         if ($saved) {
             $i = 0;
             foreach ($fotonames as  $fotoname => $nome) {
-                $fotofile = resource_path('documenti/seeder_files/la_normale_fotos/'.$fotoname);
+                $fotofile = resource_path('documenti/seeder_files/copertina_fotos/'.$fotoname);
                 if ($files->exists($fotofile)) {
                     $foto = Foto::create([
                         'ext' => Str::afterLast($fotoname,'.'),
                         'nome' => $nome,
                         'ordine' => $i,
-                        'mediable_type' => PaginaLaNormale::class,
+                        'mediable_type' => Copertina::class,
                         'mediable_id' => $copertina->getKey(),
                     ]);
                     $fotoAbsoluteFile = $foto->getResourcePathAttribute();

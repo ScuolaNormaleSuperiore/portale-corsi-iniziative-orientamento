@@ -780,7 +780,76 @@ body a:any-link:hover .icon {
   }
 }
 
-/* layout_2026_10_07 — homepage servizi, La Normale feature, video cards, archivio video. */
+/* layout_2026_10_07 — homepage hero, servizi, La Normale feature, video cards, archivio video. */
+.it-hero-wrapper.hero-with-caption {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-end;
+}
+
+.hero-with-caption .it-hero-text-wrapper {
+  max-width: 960px;
+}
+
+.it-hero-wrapper.hero-with-caption .it-hero-text-wrapper h1 {
+  font-size: 56px;
+  line-height: 64px;
+  letter-spacing: -0.02em;
+}
+
+.hero-with-caption .it-hero-text-wrapper h1 .hero-title-line {
+  display: block;
+  margin: 0;
+}
+
+.hero-with-caption .it-hero-text-wrapper > p {
+  max-width: 720px;
+}
+
+.hero-with-caption.it-hero-wrapper.it-overlay.it-dark .img-responsive-wrapper::after {
+  background: rgba(23, 50, 77, 0.68);
+}
+
+.hero-with-caption .hero-credit-section {
+  background: transparent;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.hero-with-caption .hero-credit-container {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 12px;
+  padding-bottom: 24px;
+}
+
+.hero-with-caption .hero-caption {
+  background: transparent;
+  color: #fff;
+  text-align: right;
+  font-size: 14px;
+  line-height: 20px;
+  padding: 0;
+  margin: 0;
+  max-width: 100%;
+}
+
+@media (max-width: 1199px) {
+  .it-hero-wrapper.hero-with-caption .it-hero-text-wrapper h1 {
+    font-size: 48px;
+    line-height: 56px;
+  }
+}
+
+@media (max-width: 767px) {
+  .it-hero-wrapper.hero-with-caption .it-hero-text-wrapper h1 {
+    font-size: 36px;
+    line-height: 44px;
+  }
+}
+
 #servizi {
   background-color: #fff;
 }

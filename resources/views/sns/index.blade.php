@@ -1,9 +1,6 @@
 @extends('layouts.app')
 @section('content-body')
     <div class="container-fluid px-0">
-        <h1 class="visually-hidden">Homepage</h1>
-
-
         @if($avvisi->count() > 0 || request()->get('newsletterconfirmed'))
             <section class="my-2 px-2 bg-white d-flex flex-column gap-2">
                 @if(request()->get('newsletterconfirmed'))
@@ -20,38 +17,7 @@
         @endif
 
 
-        @php
-            $heroText = $copertina->titolo_it ?: "Scopri il tuo futuro, costruisci l'eccellenza: entra alla Normale.";
-            $heroCallToAction = $copertina->call_to_action ?: "Candidati per i corsi di orientamento";
-            $heroLink = $copertina->link ?: "/candidature";
-        @endphp
-        <section class="it-hero-wrapper it-dark
-            @if ($copertina->picture) it-overlay @endif
-        ">
-            <!-- - img-->
-            <div class="img-responsive-wrapper">
-                <div class="img-responsive">
-                    <div class="img-wrapper"><img
-                            src="{{$copertina->picture ?: Theme::url('/assets/bg-hero-index.png')}}"
-                            title="{{$copertina->picture_alt}}"
-                            alt="{{$copertina->picture_alt}}">
-                    </div>
-                </div>
-            </div>
-            <!-- - texts-->
-            <div class="container">
-                <div class="row">
-                    <div class="col-12">
-                        <div class="it-hero-text-wrapper bg-dark">
-                            <h2 class="fw-bold @if ($copertina->picture) text-white @endif">{{$heroText}}</h2>
-                            <div class="it-btn-container"><a class="btn btn-sm btn-secondary" href="{{$heroLink}}">
-                                    {{$heroCallToAction}}
-                                </a></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+        @include('sns2026.partials.home-hero', ['copertina' => $copertina])
 
 
         {{-- Per saperne di più --}}
