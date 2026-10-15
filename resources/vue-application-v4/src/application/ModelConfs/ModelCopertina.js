@@ -15,18 +15,6 @@ export default () => {
 			},
 
         },
-        // groups: {
-        //     'g0': {
-        //         fields: [
-        //
-        //         ],
-        //     },
-        //     'g1': {
-        //         fields: [
-        //
-        //         ],
-        //     }
-        // },
 
     },
     list: {
@@ -36,9 +24,9 @@ export default () => {
             'action-insert',
             'action-edit',
             'action-delete',
-            // 'action-delete-selected',
         ],
         fields: [
+			'occhiello_it',
 			'titolo_it',
 			'sottotitolo_it',
 			'link',
@@ -48,6 +36,9 @@ export default () => {
 
         ],
         fieldsConfig: {
+			'occhiello_it' : {
+                type : "w-text",
+			},
 			'titolo_it' : {
                 type : "w-text",
 			},
@@ -60,8 +51,6 @@ export default () => {
 			'homepage' : {
                 type : "w-swap",
                 modelName : '{{$modelName}}',
-                //switchClass: 'form-switch-danger banned',
-                //dataSwitched : true,
 			},
 			'ordine' : {
                 type : "w-text",
@@ -69,12 +58,11 @@ export default () => {
 			'attivo' : {
                 type : "w-swap",
                 modelName : '{{$modelName}}',
-                //switchClass: 'form-switch-danger banned',
-                //dataSwitched : true,
 			},
 
         },
         orderFields : {
+			'occhiello_it' : 'occhiello_it',
 			'titolo_it' : 'titolo_it',
 			'sottotitolo_it' : 'sottotitolo_it',
 			'link' : 'link',
@@ -91,37 +79,50 @@ export default () => {
         actions : ['action-save','action-save-back','action-back'],
         fields: [
 			'titolo_it',
+            'occhiello_it',
+			'sottotitolo_it',
 			'call_to_action',
 			'link',
-            'fotos'
-			// 'homepage',
-			// 'ordine',
-			// 'attivo',
+			'call_to_action_2',
+			'link_2',
+            'fotos',
 
         ],
         fieldsConfig: {
+			'occhiello_it' : {
+                type : "w-input",
+                label: 'Occhiello',
+                layout: { colClass: 'col-span-12' },
+			},
 			'titolo_it' : {
                 type : "w-input",
+                label: 'Titolo',
+                layout: { colClass: 'col-span-12' },
 			},
 			'sottotitolo_it' : {
                 type : "w-input",
+                label: 'Sottotitolo',
+                layout: { colClass: 'col-span-12' },
+			},
+			'call_to_action' : {
+                type : "w-input",
+                label: 'Call to action — testo',
+                layout: { colClass: 'col-span-12 md:col-span-6' },
 			},
 			'link' : {
                 type : "w-input",
+                label: 'Call to action — link',
+                layout: { colClass: 'col-span-12 md:col-span-6' },
 			},
-			'homepage' : {
-                type : "w-radio",
-                //domainValues : [],
-                //domainValuesOrder : [],
-			},
-			'ordine' : {
+			'call_to_action_2' : {
                 type : "w-input",
-                inputType: "number",
+                label: 'Seconda call to action — testo',
+                layout: { colClass: 'col-span-12 md:col-span-6' },
 			},
-			'attivo' : {
-                type : "w-radio",
-                //domainValues : [],
-                //domainValuesOrder : [],
+			'link_2' : {
+                type : "w-input",
+                label: 'Seconda call to action — link',
+                layout: { colClass: 'col-span-12 md:col-span-6' },
 			},
             fotos: {
                 type: 'w-hasmany',
@@ -138,7 +139,6 @@ export default () => {
                         resource: {
                             type: 'w-upload-ajax',
                             extensions: ['jpg', 'png'],
-                            //extensions : ['csv','xls'],
                             maxFileSize: '2M',
                             ajaxFields: {
                                 field: 'fotos|resource',
