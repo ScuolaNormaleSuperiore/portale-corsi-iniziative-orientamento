@@ -41,9 +41,13 @@
                             Piazza dei Cavalieri, 7 - 56125 Pisa
                         </p>
                         <p>
-                            <strong>Orari uffici</strong><br>
-                            Lun-Ven 9.30-12.30<br>
-                            Lun, Mar, Mer, Gio 14.30-16.30
+                            <strong>Orari uffici</strong>
+                            @if (! empty($orariOperatoriLabels))
+                                <br>
+                                @foreach ($orariOperatoriLabels as $orarioLabel)
+                                    {{ $orarioLabel }}@unless ($loop->last)<br>@endunless
+                                @endforeach
+                            @endif
                         </p>
                         <div class="link-list-wrapper">
                             <ul class="footer-list link-list clearfix">

@@ -145,6 +145,8 @@ class FEController extends Controller
 
         $paginaLaNormale = PaginaLaNormale::with(['fotos', 'statistiche'])->find(1);
 
+        $tutorAttivi = StudenteOrientamento::where('attivo', 1)->count();
+
         return view('index', compact(
             'pagine',
             'newsBasse',
@@ -156,7 +158,8 @@ class FEController extends Controller
             'copertina',
             'corsi',
             'impostazioni',
-            'paginaLaNormale'
+            'paginaLaNormale',
+            'tutorAttivi'
         ));
     }
 

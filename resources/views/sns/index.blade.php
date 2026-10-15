@@ -54,6 +54,9 @@
         </section>
 
 
+        {{-- Per saperne di più --}}
+        @include('sns2026.partials.home-services-section')
+
 
 
         {{--        Pagine orientamento--}}
@@ -109,39 +112,6 @@
                 </section>
             @endif
 
-
-            {{-- Per saperne di più --}}
-
-            <section class="evidence-section">
-                <div class=""
-                     {{--                 style="background: linear-gradient(to bottom, #B8D9E2 50%, #FFFFFF 50%);"--}}
-                     style="background-color: #B8D9E2;margin-bottom:-120px;min-height:260px;padding-top:40px;"
-                >
-                    <div class="container" style="">
-                        <div class="row">
-                            <h2 class="text-center">Parla con noi</h2>
-                        </div>
-                    </div>
-                </div>
-                <div class="container" style="background-color: transparent">
-                    <div class="row">
-                        <div class="col-12 col-lg-6">
-                            @include('components/card-img-bottom',['title' => "Parla con noi",
-                                    'subtitle' =>  "chiedi al nostro chatbot o contatta direttamente i nostri operatori",
-                                    'img' =>  Theme::url('/assets/img1.png'),
-                                    'link' => '/chat',
-                                    ])
-                        </div>
-                        <div class="col-12 col-lg-6">
-                            @include('components/card-img-bottom',['title' => "Sportello da studente a studente",
-                                    'subtitle' =>  "incontra online studenti e studentesse Tutor",
-                                    'img' =>  Theme::url('/assets/img2.png'),
-                                    'link' => '/sportello-studenti',
-                                    ])
-                        </div>
-                    </div>
-                </div>
-            </section>
 
         {{-- La scuola --}}
         @if (! empty($paginaLaNormale) && $paginaLaNormale->attivo)

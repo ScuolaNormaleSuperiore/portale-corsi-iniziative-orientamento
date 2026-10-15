@@ -100,6 +100,19 @@ class Orario extends Breeze
 
         return array_filter($orariAccorpati);
     }
+
+    public static function getOrariSettimanaLabels(string $tipo = 'operatori'): array
+    {
+        return collect(static::getOrariSettimana($tipo))
+            ->map(function (string $orario, string $giorni): string {
+                $giorniLabel = str_replace(',', ', ', $giorni);
+
+                return $giorniLabel . ': ' . $orario;
+            })
+            ->values()
+            ->all();
+    }
+
     public static function getOrariGiorno(Carbon $date = null, $tipo = 'operatori') {
         if (is_null($date)) {
             $date = now();
