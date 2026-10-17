@@ -338,15 +338,14 @@ class FEController extends Controller
 
         switch ($className) {
             case Video::class:
-                $items->orderBy('titolo_it', 'DESC');
+                $items->with('categoria')->orderBy('titolo_it', 'ASC');
                 if ($filter) {
                     $items->where(function ($q) use ($filter) {
                         return $q->where('titolo_it', 'LIKE', '%' . $filter . '%')
                             ->orWhere('descrizione_it', 'LIKE', '%' . $filter . '%');
                     });
                 }
-                $categoriaSelected = intval($request->get('video-categoria'));
-                Log::info("CAT::::" . $categoriaSelected);
+                $categoriaSelected = intval($request->get('categoria') ?: $request->get('video-categoria'));
                 if ($categoriaSelected > 0) {
                     $items->where('materia_id', $categoriaSelected);
                 }
@@ -409,21 +408,43 @@ class FEController extends Controller
 
         $descrizione = SezioneLayout::where('codice', 'video-intro')->firstOrNew();
 
-        $filter            = $request->get('filter');
-        $categoriaSelected = $request->get('video-categoria');
+        $filter = $request->get('q') ?: $request->get('filter');
+        $categoriaSelected = $request->get('categoria') ?: $request->get('video-categoria');
+
+        $showcaseVideos = Video::with('categoria')
+            ->where('attivo', 1)
+            ->where('homepage', 1)
+            ->orderBy('ordine')
+            ->limit(4)
+            ->get();
+
+        $featured = $showcaseVideos->first();
+        $previews = $showcaseVideos->slice(1, 3)->values();
 
         $items = $this->getArchivioItems($request, $filter, Video::class);
 
         $categorie = (new MateriaOrientamento())->getForSelectList();
 
-        //        $items = $this->getArchivioItems($request,$filter,Video::class);
-
         $breadcrumbs = [
             'Home'  => '/',
             'Video' => '#',
         ];
-        $headTitle = "Video";
-        return view('archivio-video', compact('items', 'filter', 'descrizione', 'breadcrumbs', 'categoriaSelected', 'categorie','headTitle'));
+        $headTitle = 'Video';
+        $pageLead = strip_tags($descrizione->testo_it ?? '')
+            ?: 'Scopri la Scuola Normale Superiore attraverso incontri, racconti e approfondimenti: guarda i video e trova i contenuti che ti interessano.';
+
+        return view('archivio-video', compact(
+            'items',
+            'filter',
+            'descrizione',
+            'breadcrumbs',
+            'categoriaSelected',
+            'categorie',
+            'headTitle',
+            'pageLead',
+            'featured',
+            'previews'
+        ));
     }
 
     public

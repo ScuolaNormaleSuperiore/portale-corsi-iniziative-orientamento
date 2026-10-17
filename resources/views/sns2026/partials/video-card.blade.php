@@ -1,8 +1,10 @@
 @php
     $featured = $featured ?? false;
+    $details = $details ?? false;
 
     if ($video instanceof \App\Models\Video) {
         $title = $video->titolo_it;
+        $description = $video->descrizione_it ?? '';
         $category = $video->categoria?->nome_it ?? '';
         $url = match ($video->tipo) {
             'vimeo' => 'https://vimeo.com/' . $video->video_id,
@@ -15,6 +17,7 @@
         $url = $video['url'] ?? $video['link'] ?? '#';
         $external = str_starts_with($url, 'http');
         $title = $video['title'] ?? '';
+        $description = $video['desc'] ?? $video['description'] ?? '';
         $thumb = $video['thumb'] ?? $video['image'] ?? '';
         $category = $video['category'] ?? '';
         $isYoutube = str_contains($url, 'youtube.com') || str_contains($url, 'youtu.be');
@@ -48,6 +51,11 @@
             </a>
         </div>
     </div>
+    @if ($details && ! empty($description))
+        <div class="it-card-body">
+            <p class="it-card-text">{{ $description }}</p>
+        </div>
+    @endif
     <footer class="it-card-footer">
         @if ($category)
             <span class="chip chip-primary chip-simple">
