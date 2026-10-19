@@ -1,4 +1,4 @@
-{{-- Intestazione pagina interna (layout_2026_10_07). Variabili: $title, $lead (opz.), $breadcrumbs. --}}
+{{-- Intestazione pagina interna (layout_2026_10_07). Variabili: $title, $lead (opz.), $kicker (opz.), $breadcrumbs. --}}
 <div class="page-banner">
     <div class="container">
         <nav aria-label="Percorso di navigazione">
@@ -15,6 +15,9 @@
             </ol>
         </nav>
         <div class="page-heading">
+            @if (! empty($kicker))
+                <span class="eyebrow">{{ $kicker }}</span>
+            @endif
             <h1>{{ $title }}</h1>
             @if (! empty($lead))
                 <p class="lead">{{ $lead }}</p>

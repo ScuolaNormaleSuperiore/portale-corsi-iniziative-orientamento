@@ -516,20 +516,16 @@ class FEController extends Controller
         Evento $evento,
     ) {
 
-        $navleft     = [
-            'sezioni'          => $evento->sezioni,
-            'luogo_evento'     => $evento->luogo,
-            'data_evento'      => $evento->data,
-            'orario_evento'    => $evento->orario,
-            'data_fine_evento' => $evento->data_fine,
-            'allegati'         => $evento->attachments,
-        ];
+        $evento->load(['sezioni', 'fotos', 'attachments']);
+
         $breadcrumbs = [
             'Home'             => '/',
-            'Notizie'          => '/archivio-eventi',
+            'Eventi'           => '/archivio-eventi',
             $evento->titolo_it => '#',
         ];
-        return view('dettaglio-evento', compact('evento', 'navleft', 'breadcrumbs'));
+        $headTitle = $evento->titolo_it;
+
+        return view('dettaglio-evento', compact('evento', 'breadcrumbs', 'headTitle'));
     }
 
     public

@@ -1,89 +1,147 @@
 @extends('layouts.app')
 @section('content-body')
 
-    <div class="container-fluid px-0 mb-5">
+    @php
+        use App\Enums\EventoTipo;
 
-        @include('sections.breadcrumbs-standard')
-        <div class="container">
+        $sezioni = $evento->sezioni ?? collect();
+        $allegati = $evento->attachments ?? collect();
+        $hasSidebar = $sezioni->count() + $allegati->count() > 0;
 
-            <div class="row">
+        $tipo = $evento->tipo ?? EventoTipo::IN_PRESENZA;
+        $tipoValue = $tipo instanceof EventoTipo ? $tipo->value : (string) $tipo;
+        $tipoLabel = $tipo instanceof EventoTipo
+            ? __('enums.statuses.evento_tipo.' . $tipo->value)
+            : __('enums.statuses.evento_tipo.' . $tipoValue);
 
-                @php
-                    $sezioni = \Illuminate\Support\Arr::get($navleft,'sezioni',[]);
-                    $allegati = \Illuminate\Support\Arr::get($navleft, 'allegati', []);
-                    $sidebar = (count($sezioni) + count($allegati)) > 0;
-                @endphp
+        $picture = $evento->fotos->first()?->getUrl();
+        $pictureAlt = $evento->picture_alt ?? $evento->titolo_it;
 
-                @if($sidebar)
-                    <div class="col-12 col-lg-4">
-                        @include('sections.navleft')
-                    </div>
+        $dateLabel = null;
+        if ($evento->data) {
+            $dateStart = \Carbon\Carbon::createFromFormat('Y-m-d', $evento->data)->locale('it_IT');
+            if ($evento->data_fine) {
+                $dateEnd = \Carbon\Carbon::createFromFormat('Y-m-d', $evento->data_fine)->locale('it_IT');
+                $dateLabel = 'Dal ' . $dateStart->day . ' ' . $dateStart->monthName . ' ' . $dateStart->year
+                    . ' al ' . $dateEnd->day . ' ' . $dateEnd->monthName . ' ' . $dateEnd->year;
+            } else {
+                $dateLabel = $dateStart->day . ' ' . $dateStart->monthName . ' ' . $dateStart->year;
+            }
+            if ($evento->orario) {
+                $dateLabel .= ' · ' . $evento->orario;
+            }
+        }
+    @endphp
+
+    <div class="container-fluid px-0">
+        @include('sns2026.partials.page-banner', [
+            'title' => $evento->titolo_it,
+            'kicker' => $tipoLabel,
+            'breadcrumbs' => $breadcrumbs,
+        ])
+
+        <div class="container page-content">
+            <div class="row g-3 g-lg-4 detail-layout">
+                @if ($hasSidebar)
+                    @include('sns2026.partials.event-detail-toc', [
+                        'sezioni' => $sezioni,
+                        'allegati' => $allegati,
+                    ])
                 @endif
 
-                <div class="col-12 {{$sidebar ? 'col-lg-8' : ''}}">
-                    @if($evento->picture)
-                        <div class="img-responsive-wrapper">
-                            <div class="img-responsive img-responsive-panoramic">
-                                <figure class="img-wrapper">
-                                    <img src="{{$evento->picture}}"
-                                         title="{{$evento->picture_alt}}"
-                                         alt="{{$evento->picture_alt}}">
-                                </figure>
-                            </div>
-                        </div>
-
+                <article @class(['prose', 'col-12', 'col-lg-9' => $hasSidebar])>
+                    @if ($picture)
+                        <img
+                            class="detail-photo"
+                            src="{{ $picture }}"
+                            alt="{{ $pictureAlt }}"
+                            width="800"
+                            height="350"
+                        >
                     @endif
 
-                    <div class="d-xl-flex gap-3 pt-4">
-
-                        <div class="">
-
-                            @if($evento->data)
-                                @php
-                                    $date = \Carbon\Carbon::createFromFormat("Y-m-d",$evento->data)->locale('it_IT');
-                                @endphp
-                                <div class="chip chip-lg alert chip-primary">
-                                    <svg class="icon icon-xs icon-primary">
-                                        <use href="{{Theme::url('svg/sprites.svg')}}#it-calendar"></use>
+                    @if ($dateLabel || $evento->luogo || $evento->link || $tipoValue !== EventoTipo::IN_PRESENZA->value)
+                        <div class="fact-panel">
+                            @if ($dateLabel)
+                                <p>
+                                    <svg class="icon" aria-hidden="true">
+                                        <use href="{{ Theme::url('svg/sprites.svg') }}#it-calendar"></use>
                                     </svg>
-                                    <span class="chip-label">
-                                        Dal {{$date->day}} {{$date->monthName}} {{$date->year}}
-                                        @if($evento->orario)
-                                            alle {{$evento->orario}}
-                                        @endif
-                                        @if($evento->data_fine)
-                                            @php
-                                                $date = \Carbon\Carbon::createFromFormat("Y-m-d",$evento->data_fine)->locale('it_IT');
-                                            @endphp
-                                            al {{$date->day}} {{$date->monthName}} {{$date->year}}
-                                        @endif
-                                    </span>
-                                </div>
+                                    <span>{{ $dateLabel }}</span>
+                                </p>
+                            @endif
+                            @if ($tipoValue === EventoTipo::IN_PRESENZA->value && $evento->luogo)
+                                <p>
+                                    <svg class="icon" aria-hidden="true">
+                                        <use href="{{ Theme::url('svg/sprites.svg') }}#it-pin"></use>
+                                    </svg>
+                                    <span>{{ $evento->luogo }}</span>
+                                </p>
+                            @elseif ($tipoValue === EventoTipo::ONLINE->value)
+                                <p>
+                                    <svg class="icon" aria-hidden="true">
+                                        <use href="{{ Theme::url('svg/sprites.svg') }}#it-video"></use>
+                                    </svg>
+                                    @if ($evento->link)
+                                        <a href="{{ $evento->link }}">{{ $evento->link }}</a>
+                                    @else
+                                        <span>{{ $tipoLabel }}</span>
+                                    @endif
+                                </p>
+                            @elseif ($tipoValue === EventoTipo::IBRIDO->value)
+                                @if ($evento->luogo)
+                                    <p>
+                                        <svg class="icon" aria-hidden="true">
+                                            <use href="{{ Theme::url('svg/sprites.svg') }}#it-pin"></use>
+                                        </svg>
+                                        <span>{{ $evento->luogo }}</span>
+                                    </p>
+                                @endif
+                                @if ($evento->link)
+                                    <p>
+                                        <svg class="icon" aria-hidden="true">
+                                            <use href="{{ Theme::url('svg/sprites.svg') }}#it-video"></use>
+                                        </svg>
+                                        <a href="{{ $evento->link }}">{{ $evento->link }}</a>
+                                    </p>
+                                @endif
                             @endif
                         </div>
-                        @if($evento->luogo)
-                            <div class="pb-4">
-                                <div class="chip chip-lg chip-success alert">
-                                    <svg class="icon icon-xs icon-success">
-                                        <use href="{{Theme::url('svg/sprites.svg')}}#it-map-marker-circle"></use>
-                                    </svg>
-                                    <span class="chip-label">{{$evento->luogo}}</span>
-                                </div>
-                            </div>
-                        @endif
-                    </div>
+                    @endif
 
-                    @foreach ($evento->sezioni as $section)
-                        <div class="pt-4" id="sezione_{{$loop->index}}">
-                            <h2 class="h3">{{$section->nome_it}}</h2>
-                            <p>{!! $section->contenuto_it !!}</p>
-                        </div>
+                    @if ($evento->sottotitolo_it)
+                        <p class="lead">{{ $evento->sottotitolo_it }}</p>
+                    @endif
+
+                    @foreach ($sezioni as $section)
+                        <section id="{{ $loop->first ? 'programma' : 'sezione-' . $loop->index }}">
+                            @if ($section->nome_it)
+                                <h2>{{ $section->nome_it }}</h2>
+                            @endif
+                            {!! $section->contenuto_it !!}
+                        </section>
                     @endforeach
-                </div>
 
+                    @if ($allegati->count() > 0)
+                        <section id="allegati">
+                            <h2>Documenti e allegati</h2>
+                            <ul class="utility-list">
+                                @foreach ($allegati as $allegato)
+                                    <li>
+                                        <a href="/{{ $allegato->getUrl() }}">
+                                            {{ $allegato->nome }}
+                                            <svg class="icon icon-sm" aria-hidden="true">
+                                                <use href="{{ Theme::url('svg/sprites.svg') }}#it-download"></use>
+                                            </svg>
+                                        </a>
+                                    </li>
+                                @endforeach
+                            </ul>
+                        </section>
+                    @endif
+                </article>
             </div>
         </div>
-
     </div>
-@stop
 
+@stop
