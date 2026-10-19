@@ -215,18 +215,33 @@ class FEController extends Controller
     {
 
         $descrizione = SezioneLayout::where('codice', 'sportello-studenti-intro')->firstOrNew();
-        $classi      = Classe::all();
+        $paginaLaNormale = PaginaLaNormale::with('aree')->find(1);
+        $areeByTitle = $paginaLaNormale?->aree->keyBy('titolo_it') ?? collect();
+
+        $classiCards = [];
         $studentiTotali = StudenteOrientamento::where('attivo', 1)->count();
-        if ($studentiTotali == 0) {
-            $classi = [];
+        if ($studentiTotali > 0) {
+            foreach (Classe::orderBy('nome_it')->get() as $classe) {
+                $tutorCount = StudenteOrientamento::where('attivo', 1)
+                    ->whereHas('materia', fn ($q) => $q->where('classe_id', $classe->id))
+                    ->count();
+
+                $classiCards[] = [
+                    'title' => $classe->nome_it,
+                    'text' => $areeByTitle->get($classe->nome_it)?->testo_it,
+                    'url' => '/sportello-studenti/' . $classe->id,
+                    'tutors' => $tutorCount,
+                ];
+            }
         }
+
         $breadcrumbs = [
             'Home'                             => '/',
             'Sportello da studente a studente' => '#',
         ];
         $headTitle = 'Sportello da studente a studente';
 
-        return view('sportello-studenti', compact('descrizione', 'classi', 'breadcrumbs','headTitle'));
+        return view('sportello-studenti', compact('descrizione', 'classiCards', 'breadcrumbs', 'headTitle'));
     }
 
     public function orientamento(Request $request)

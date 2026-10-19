@@ -1703,6 +1703,14 @@ article.it-card .it-card-body .it-card-text,
   flex-shrink: 0;
 }
 
+.discipline-tutors.is-unavailable {
+  color: #5c0616;
+}
+
+.discipline-tutors .availability-dot.is-unavailable {
+  background: #cc334d;
+}
+
 .it-card.discipline-card .text-link {
   gap: 12px;
   font-size: 18px;

@@ -6,9 +6,13 @@
             <p class="it-card-text discipline-description">{{ $text }}</p>
         @endif
         @if (isset($tutors))
-            <p class="discipline-tutors">
-                <span class="availability-dot" aria-hidden="true"></span>
-                <span><strong>{{ $tutors }}</strong> tutor disponibili</span>
+            <p @class(['discipline-tutors', 'is-unavailable' => $tutors === 0])>
+                <span @class(['availability-dot', 'is-unavailable' => $tutors === 0]) aria-hidden="true"></span>
+                @if ($tutors === 0)
+                    <span>Nessun tutor disponibile al momento</span>
+                @else
+                    <span><strong>{{ $tutors }}</strong> tutor disponibili</span>
+                @endif
             </p>
         @endif
         @if (! empty($url))
