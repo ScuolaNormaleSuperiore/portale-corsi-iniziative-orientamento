@@ -350,6 +350,20 @@ class FEController extends Controller
                     $items->where('materia_id', $categoriaSelected);
                 }
                 break;
+            case Evento::class:
+                $items->with('fotos')->orderBy('data', 'ASC')->orderBy('titolo_it', 'ASC');
+
+                $mese = $request->get('mese');
+                if ($mese && preg_match('/^\d{4}-\d{2}$/', $mese)) {
+                    [$year, $month] = explode('-', $mese);
+                    $items->whereYear('data', $year)->whereMonth('data', $month);
+                }
+
+                $periodo = $request->get('periodo', 'tutti');
+                if ($periodo === 'futuri') {
+                    $items->where('data', '>=', Carbon::today()->toDateString());
+                }
+                break;
             default:
                 $items = $items->orderBy('data', 'DESC');
                 if ($filter) {
@@ -383,21 +397,51 @@ class FEController extends Controller
         return view('archivio-news', compact('items', 'filter', 'breadcrumbs','headTitle'));
     }
 
+    protected function getEventiMesiConEventi(): array
+    {
+        $mesi = Evento::where('attivo', 1)
+            ->whereNotNull('data')
+            ->selectRaw("DATE_FORMAT(data, '%Y-%m') as mese")
+            ->distinct()
+            ->orderBy('mese')
+            ->pluck('mese');
+
+        $options = ['' => 'Tutti i mesi'];
+        foreach ($mesi as $mese) {
+            $date = Carbon::createFromFormat('Y-m', $mese)->locale('it_IT');
+            $options[$mese] = ucfirst($date->translatedFormat('F Y'));
+        }
+
+        return $options;
+    }
+
     public
     function archivioEventi(
         Request $request,
     ) {
 
-        $filter = $request->get('filter');
+        $meseSelected = $request->get('mese', '');
+        $periodoSelected = $request->get('periodo', 'tutti');
 
-        $items = $this->getArchivioItems($request, $filter, Evento::class);
+        $items = $this->getArchivioItems($request, null, Evento::class);
+        $mesi = $this->getEventiMesiConEventi();
 
         $breadcrumbs = [
             'Home'   => '/',
             'Eventi' => '#',
         ];
-        $headTitle = "Eventi";
-        return view('archivio-eventi', compact('items', 'filter', 'breadcrumbs','headTitle'));
+        $headTitle = 'Eventi in calendario';
+        $pageLead = 'Appuntamenti aperti al pubblico, open day e incontri organizzati dalla Scuola Normale.';
+
+        return view('archivio-eventi', compact(
+            'items',
+            'breadcrumbs',
+            'headTitle',
+            'pageLead',
+            'mesi',
+            'meseSelected',
+            'periodoSelected'
+        ));
     }
 
 
