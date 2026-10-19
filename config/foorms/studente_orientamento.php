@@ -141,6 +141,9 @@ return [
             ],"picture" => [
 
             ],
+            "email" => [
+
+            ],
         ],
         'appends' => [
             "picture",
@@ -199,6 +202,9 @@ return [
                 "default" => 0,
             ],
             "slug_it" => [
+
+            ],
+            "email" => [
 
             ],
             "id" => [

@@ -27,6 +27,9 @@ export default () => {
             'link': {
                 type: "w-input",
             },
+            'email': {
+                type: "w-input",
+            },
             'attivo': {
                 type: "w-select",
                 //domainValues : [],
@@ -97,6 +100,9 @@ export default () => {
             'link': {
                 type: "w-text",
             },
+            'email': {
+                type: "w-text",
+            },
             'attivo': {
                 type: "w-swap",
                 modelName: 'studente_orientamento',
@@ -129,6 +135,7 @@ export default () => {
             'cognome',
             'materia_id',
             'link',
+            'email',
             'attivo',
             'descrizione_it',
             'fotos',
@@ -153,6 +160,9 @@ export default () => {
                 }
             },
             'link': {
+                type: "w-input",
+            },
+            'email': {
                 type: "w-input",
             },
             'attivo': {

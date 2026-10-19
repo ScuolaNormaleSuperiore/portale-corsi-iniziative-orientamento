@@ -2391,3 +2391,82 @@ article.it-card .it-card-body .it-card-text,
     margin-bottom: 8px;
   }
 }
+
+/* layout_2026_10_07 — tutor listing (sportello-studenti-classe / tutor.html). */
+.tutor-results-count {
+  margin-bottom: 2rem;
+}
+
+.tutor-grid .it-card.tutor-card .it-card-title {
+  padding: 24px 28px 0;
+  margin: 0;
+  color: var(--sns-primary);
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+}
+
+.tutor-grid .it-card.tutor-card .it-card-body {
+  padding: 20px 28px 28px;
+}
+
+.tutor-grid .it-card.tutor-card .it-card-text,
+.tutor-grid .it-card.tutor-card .tutor-bio {
+  margin-bottom: 0;
+}
+
+.tutor-grid .it-card.tutor-card .tutor-discipline {
+  margin: 0 0 12px;
+}
+
+.tutor-grid .it-card.tutor-card .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.tutor-grid .it-card.tutor-card .it-card-related {
+  padding: 18px 28px;
+  font-size: 14px;
+  line-height: 24px;
+}
+
+.tutor-grid .it-card.tutor-card .it-card-footer {
+  border-top: 1px solid var(--sns-line, #d9e5e8);
+  margin-top: auto;
+  background: #f8fafb;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--sns-surface, #f4fafb);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: var(--sns-primary);
+  font-size: 22px;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.avatar.size-lg {
+  width: 64px;
+  height: 64px;
+  font-size: 24px;
+}
+
+.tutor-avatar {
+  margin-bottom: 1rem;
+}
+
+.tutor-avatar--photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}

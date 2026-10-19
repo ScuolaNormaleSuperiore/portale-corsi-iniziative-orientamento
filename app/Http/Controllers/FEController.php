@@ -229,7 +229,7 @@ class FEController extends Controller
                 $classiCards[] = [
                     'title' => $classe->nome_it,
                     'text' => $areeByTitle->get($classe->nome_it)?->testo_it,
-                    'url' => '/sportello-studenti/' . $classe->id,
+                    'url' => '/sportello-studenti/' . $classe->slug_it,
                     'tutors' => $tutorCount,
                 ];
             }
@@ -327,21 +327,47 @@ class FEController extends Controller
 
     public function sportelloStudentiClasse(Request $request, Classe $classe)
     {
+        $query = trim((string) $request->input('q', ''));
 
-        $studenti = StudenteOrientamento::whereHas('materia', function ($q) use ($classe) {
-            return $q->where('classe_id', $classe->id);
-        })
-            ->where('attivo', 1)
+        $studentiQuery = StudenteOrientamento::with(['materia', 'fotos'])
+            ->whereHas('materia', function ($q) use ($classe) {
+                return $q->where('classe_id', $classe->id);
+            })
+            ->where('attivo', 1);
+
+        if ($query !== '') {
+            $studentiQuery->where(function ($builder) use ($query) {
+                $builder->where('nome', 'like', '%' . $query . '%')
+                    ->orWhere('cognome', 'like', '%' . $query . '%')
+                    ->orWhereHas('materia', fn ($q) => $q->where('nome_it', 'like', '%' . $query . '%'));
+            });
+        }
+
+        $studenti = $studentiQuery
+            ->orderBy('cognome')
+            ->orderBy('nome')
             ->get();
 
-        $classi      = Classe::all();
+        $paginaLaNormale = PaginaLaNormale::with('aree')->find(1);
+        $areaDescription = $paginaLaNormale?->aree->firstWhere('titolo_it', $classe->nome_it)?->testo_it;
+        $tutorsLead = 'Contatta liberamente una studentessa o uno studente disponibile: ti risponderà via email o potrà fissare un appuntamento online per parlare a voce. Nessuna prenotazione obbligatoria.';
+        $pageLead = trim(($areaDescription ? $areaDescription . ' ' : '') . $tutorsLead);
+
         $breadcrumbs = [
             'Home'                             => '/',
             'Sportello da studente a studente' => '/sportello-studenti',
             'Tutor ' . $classe->nome_it => '/sportello-studenti/' . $classe->id,
         ];
-        $headTitle = 'Tutor ' . $classe->nome_it . ' - ' . 'Sportello da studente a studente';
-        return view('sportello-studenti-classe', compact('studenti', 'breadcrumbs','headTitle'));
+        $headTitle = 'Tutor ' . $classe->nome_it . ' - Sportello da studente a studente';
+
+        return view('sportello-studenti-classe', compact(
+            'studenti',
+            'classe',
+            'query',
+            'pageLead',
+            'breadcrumbs',
+            'headTitle'
+        ));
     }
 
 

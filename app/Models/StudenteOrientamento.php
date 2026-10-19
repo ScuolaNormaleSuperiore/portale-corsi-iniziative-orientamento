@@ -89,6 +89,15 @@ class StudenteOrientamento extends Breeze
         return '/imagecache/small/0';
     }
 
+    public function getInitialsAttribute(): string
+    {
+        $initials = mb_strtoupper(
+            mb_substr((string) $this->nome, 0, 1) . mb_substr((string) $this->cognome, 0, 1)
+        );
+
+        return $initials ?: '?';
+    }
+
     public static function getModalitaCandidaturaOptions() {
         return [
             'singola' => "Solo candidatura singola",

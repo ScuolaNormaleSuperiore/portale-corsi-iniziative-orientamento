@@ -782,6 +782,7 @@
     "studente_orientamento.fields.cognome.label": "Cognome",
     "studente_orientamento.fields.descrizione_it.label": "Descrizione",
     "studente_orientamento.fields.link.label": "Link",
+    "studente_orientamento.fields.email.label": "Email",
     "studente_orientamento.fields.attivo.label": "Attivo",
     "studente_orientamento.fields.slug_it.label": "Slug",
     "studente_orientamento.fields.id.label": "Id",
