@@ -3,6 +3,17 @@
     Variabili: $iniziative, $categorie, $categoriaSelected, $soloAperte, $conteggiCategorie, $conteggioTotale.
 --}}
 @if ($conteggioTotale > 0)
+    @php
+        $homeFilterUrl = function (?int $categoriaId = null, ?bool $soloAperteFilter = null) use ($soloAperte) {
+            $params = array_filter([
+                'categoria' => $categoriaId ?: null,
+                'aperte' => ($soloAperteFilter ?? $soloAperte) ? 'yes' : null,
+            ], fn ($value) => $value !== null && $value !== '');
+
+            return url('/') . ($params ? '?' . http_build_query($params) : '') . '#attivita';
+        };
+    @endphp
+
     <section class="section section-tinted" id="attivita">
         <div class="container">
             <div class="section-head">
@@ -19,61 +30,47 @@
                 </a>
             </div>
 
-            @php
-                $homeFilterUrl = function (?int $categoriaId = null, ?bool $soloAperteFilter = null) use ($soloAperte) {
-                    $params = array_filter([
-                        'categoria' => $categoriaId ?: null,
-                        'aperte' => ($soloAperteFilter ?? $soloAperte) ? 'yes' : null,
-                    ], fn ($value) => $value !== null && $value !== '');
-
-                    return url('/') . ($params ? '?' . http_build_query($params) : '') . '#attivita';
-                };
-            @endphp
-
-            <form
-                class="home-filter activity-filters"
-                action="{{ $homeFilterUrl($categoriaSelected ?: null) }}"
-                method="get"
-            >
-                @if ($categoriaSelected)
-                    <input type="hidden" name="categoria" value="{{ $categoriaSelected }}">
-                @endif
-
+            <div class="home-filter activity-filters">
                 <div class="activity-filter-toolbar">
                     <fieldset>
                         <legend class="visually-hidden">Filtra per modalità</legend>
-                        <div class="home-filter-buttons">
-                            <button
-                                type="submit"
-                                formaction="{{ $homeFilterUrl(null) }}"
+                        <div class="home-filter-buttons" role="group" aria-label="Filtra per modalità">
+                            <a
+                                href="{{ $homeFilterUrl(null) }}"
                                 @class([
-                                    'btn btn-sm',
-                                    'btn-primary' => !$categoriaSelected,
+                                    'btn btn-sm home-filter-btn',
+                                    'btn-primary is-active' => !$categoriaSelected,
                                     'btn-outline-primary' => (bool) $categoriaSelected,
                                 ])
-                                aria-pressed="{{ $categoriaSelected ? 'false' : 'true' }}"
+                                @if (!$categoriaSelected) aria-current="true" @endif
                             >
                                 Tutte
                                 <span class="ms-1">{{ $conteggioTotale }}</span>
-                            </button>
+                            </a>
                             @foreach ($categorie as $categoria)
-                                <button
-                                    type="submit"
-                                    formaction="{{ $homeFilterUrl($categoria->id) }}"
+                                <a
+                                    href="{{ $homeFilterUrl($categoria->id) }}"
                                     @class([
-                                        'btn btn-sm',
-                                        'btn-primary' => $categoriaSelected === $categoria->id,
+                                        'btn btn-sm home-filter-btn',
+                                        'btn-primary is-active' => $categoriaSelected === $categoria->id,
                                         'btn-outline-primary' => $categoriaSelected !== $categoria->id,
                                     ])
-                                    aria-pressed="{{ $categoriaSelected === $categoria->id ? 'true' : 'false' }}"
+                                    @if ($categoriaSelected === $categoria->id) aria-current="true" @endif
                                 >
                                     {{ $categoria->nome }}
                                     <span class="ms-1">{{ $conteggiCategorie[$categoria->id] ?? 0 }}</span>
-                                </button>
+                                </a>
                             @endforeach
                         </div>
                     </fieldset>
-                    <div class="activity-open-filter">
+                    <form
+                        class="activity-open-filter"
+                        action="{{ url('/') }}#attivita"
+                        method="get"
+                    >
+                        @if ($categoriaSelected)
+                            <input type="hidden" name="categoria" value="{{ $categoriaSelected }}">
+                        @endif
                         <div class="form-check">
                             <input
                                 type="checkbox"
@@ -85,7 +82,7 @@
                             >
                             <label for="home-aperte">Solo candidature aperte</label>
                         </div>
-                    </div>
+                    </form>
                 </div>
 
                 <div class="activity-results">
@@ -102,7 +99,7 @@
                         <a class="btn btn-link btn-sm" href="{{ url('/') }}#attivita">Rimuovi filtri</a>
                     @endif
                 </div>
-            </form>
+            </div>
 
             @if ($iniziative->isNotEmpty())
                 <div class="row g-4 activity-grid">
