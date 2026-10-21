@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Avviso;
+use App\Models\CategoriaIniziativa;
 use App\Models\Classe;
 use App\Models\Copertina;
 use App\Models\Corso;
@@ -454,6 +455,78 @@ class FEController extends Controller
         }
 
         return $options;
+    }
+
+    public function archivioIniziative(Request $request)
+    {
+        $descrizione = SezioneLayout::where('codice', 'info-corsi-intro')->firstOrNew();
+        $query = trim((string) $request->get('q', ''));
+        $categoriaSelected = (int) $request->get('categoria', 0);
+        $ordine = $request->get('ordine', 'data_chiusura');
+
+        $itemsQuery = Iniziativa::with([
+            'categorie',
+            'corsi' => fn ($q) => $q->where('attivo', 1)->with('fotos'),
+        ])->where('attivo', 1);
+
+        if ($query !== '') {
+            $itemsQuery->where(function ($builder) use ($query) {
+                $builder->where('titolo', 'like', '%' . $query . '%')
+                    ->orWhere('descrizione', 'like', '%' . $query . '%');
+            });
+        }
+
+        if ($categoriaSelected > 0) {
+            $itemsQuery->whereHas('categorie', fn ($q) => $q->where('categorie_iniziative.id', $categoriaSelected));
+        }
+
+        if ($ordine === 'titolo') {
+            $itemsQuery->orderBy('titolo', 'ASC');
+        } else {
+            $itemsQuery->orderBy('data_chiusura', 'ASC')->orderBy('titolo', 'ASC');
+        }
+
+        $items = $itemsQuery->paginate(Config::get('sns.per-page'))->withQueryString();
+
+        $categorie = CategoriaIniziativa::orderBy('nome')->pluck('nome', 'id');
+
+        $breadcrumbs = [
+            'Home'      => '/',
+            'Attività'  => '#',
+        ];
+        $headTitle = 'Attività di orientamento';
+        $pageLead = null;
+
+        return view('archivio-iniziative', compact(
+            'items',
+            'query',
+            'categoriaSelected',
+            'ordine',
+            'categorie',
+            'descrizione',
+            'breadcrumbs',
+            'headTitle',
+            'pageLead'
+        ));
+    }
+
+    public function dettaglioIniziativa(Request $request, Iniziativa $iniziativa)
+    {
+        if (!$iniziativa->attivo) {
+            return redirect(RouteServiceProvider::HOME);
+        }
+
+        $iniziativa->load(['categorie', 'corsi' => fn ($q) => $q->where('attivo', 1)->with('fotos')]);
+
+        $breadcrumbs = [
+            'Home'     => '/',
+            'Attività' => '/archivio-iniziative',
+            $iniziativa->titolo => '#',
+        ];
+        $headTitle = $iniziativa->titolo;
+        $pageLead = null;
+
+        return view('dettaglio-iniziativa', compact('iniziativa', 'breadcrumbs', 'headTitle', 'pageLead'));
     }
 
     public

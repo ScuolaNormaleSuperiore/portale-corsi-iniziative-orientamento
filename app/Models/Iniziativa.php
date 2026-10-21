@@ -7,12 +7,15 @@ use Gecche\Cupparis\App\Breeze\Breeze;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
+use Spatie\Sluggable\HasSlug;
+use Spatie\Sluggable\SlugOptions;
 
 /**
  * Breeze (Eloquent) model for iniziative table.
  */
 class Iniziativa extends Breeze
 {
+    use HasSlug;
     use Relations\IniziativaRelations;
 
 
@@ -104,6 +107,18 @@ class Iniziativa extends Breeze
             'scuola' => "Solo candidatura tramite scuola",
             'singola_sccuola' => "Candidatura singola e tramite scuola",
         ];
+    }
+
+    public function getSlugOptions(): SlugOptions
+    {
+        return SlugOptions::create()
+            ->generateSlugsFrom('titolo')
+            ->saveSlugsTo('slug_it');
+    }
+
+    public function getRouteKeyName(): string
+    {
+        return 'slug_it';
     }
 
     public function getCandidatureData()

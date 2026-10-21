@@ -51,6 +51,6 @@ Route::group([
     Route::put('/candidatura/edit/{candidatura}/{step?}', [\App\Http\Controllers\CandidatureController::class, 'updateAuto'])->name('candidatura.update-auto');
 });
 
-Route::get('/iniziativa-corsi/{iniziativa}',[\App\Http\Controllers\Api\AppController::class,'getIniziativaCorsi'])->name('iniziativa-corsi');
+Route::get('/iniziativa-corsi/{iniziativa:id}',[\App\Http\Controllers\Api\AppController::class,'getIniziativaCorsi'])->name('iniziativa-corsi');
 Route::post('/scuole-suggest',[\App\Http\Controllers\Api\AppController::class,'getScuoleAutocomplete'])->name('scuole-suggest');
 Route::post('/comuni-provincia',[\App\Http\Controllers\Api\AppController::class,'getComuniProvincia'])->name('comuni-provincia');

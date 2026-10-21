@@ -24,6 +24,8 @@ use App\Http\Controllers\CandidatureController;
 
 Route::get('/', [FEController::class,'index'])->name('fe-index')->middleware([]);
 Route::get('/orientamento', [FEController::class,'orientamento'])->name('orientamento')->middleware([]);
+Route::get('/archivio-iniziative', [FEController::class,'archivioIniziative'])->name('archivio-iniziative')->middleware([]);
+Route::get('/iniziativa/{iniziativa}', [FEController::class,'dettaglioIniziativa'])->name('dettaglio-iniziativa')->middleware([]);
 Route::get('/info-corsi/{pagina?}', [FEController::class,'infoCorsi'])->name('info-corsi')->middleware([]);
 Route::get('/info-corso/{corso}', [FEController::class,'infoCorso'])->name('info-corso')->middleware([]);
 Route::get('/pagina-orientamento/{pagina}', [FEController::class,'paginaOrientamento'])->name('pagina-orientamento')->middleware([]);
@@ -46,9 +48,9 @@ Route::group([
 ], function () {
     Route::get('/candidature', [CandidatureController::class, 'index'])->name('candidature');
     Route::post('/candidature', [CandidatureController::class, 'index'])->name('candidature-post');
-    Route::get('/candidatura/{iniziativa}/new', [CandidatureController::class, 'create'])->name('candidatura.new');
+    Route::get('/candidatura/{iniziativa:id}/new', [CandidatureController::class, 'create'])->name('candidatura.new');
     Route::get('/candidatura/edit/{candidatura}/{step?}', [CandidatureController::class, 'edit'])->name('candidatura.edit');
-    Route::post('/candidatura/{iniziativa}/new', [CandidatureController::class, 'store'])->name('candidatura.store');
+    Route::post('/candidatura/{iniziativa:id}/new', [CandidatureController::class, 'store'])->name('candidatura.store');
     Route::put('/candidatura/edit/{candidatura}/{step?}', [CandidatureController::class, 'update'])->name('candidatura.update');
     Route::get('/candidatura/view/{candidatura}', [CandidatureController::class, 'view'])->name('candidatura.view');
     Route::get('/candidatura/delete/{candidatura}', [CandidatureController::class, 'delete'])->name('candidatura.delete');

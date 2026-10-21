@@ -1,0 +1,96 @@
+{{-- Card iniziativa (layout_2026_10_07 activityCard). Variabile: $iniziativa (Iniziativa). --}}
+@php
+    $url = route('dettaglio-iniziativa', $iniziativa);
+    $corso = $iniziativa->corsi->first(fn ($c) => (bool) $c->homepage)
+        ?? $iniziativa->corsi->first();
+    $corsoImmagine = $corso ?? $iniziativa->corsi->first();
+    $picture = $corsoImmagine?->picture ?? '/imagecache/orig/0';
+    $pictureAlt = $corsoImmagine?->picture_alt ?? $iniziativa->titolo;
+
+    $abstract = '';
+    if ($iniziativa->descrizione) {
+        if (preg_match('/<p[^>]*>(.*?)<\/p>/is', $iniziativa->descrizione, $matches)) {
+            $abstract = trim(strip_tags($matches[1]));
+        } else {
+            $abstract = trim(strip_tags($iniziativa->descrizione));
+        }
+    }
+
+    $availability = null;
+    if ($iniziativa->data_chiusura) {
+        $now = now()->startOfDay();
+        $apertura = \Carbon\Carbon::parse($iniziativa->data_apertura)->startOfDay();
+        $chiusura = \Carbon\Carbon::parse($iniziativa->data_chiusura)->startOfDay();
+        $deadlineText = 'Termine candidature: ' . $chiusura->locale('it_IT')->translatedFormat('j F Y');
+
+        if ($now->lt($apertura)) {
+            $availability = ['state' => 'coming', 'label' => 'Prossimamente', 'text' => $deadlineText, 'icon' => 'it-calendar'];
+        } elseif ($now->gt($chiusura)) {
+            $availability = ['state' => 'closed', 'label' => 'Candidature chiuse', 'text' => $deadlineText, 'icon' => 'it-lock'];
+        } else {
+            $availability = ['state' => 'open', 'label' => 'Candidature aperte', 'text' => $deadlineText, 'icon' => 'it-check-circle'];
+        }
+    }
+@endphp
+
+<div class="col-12 col-md-6 col-lg-4">
+    <article class="it-card it-card-image it-card-height-full rounded shadow-sm border activity-card">
+        <h3 class="it-card-title">
+            @if ($url)
+                <a href="{{ $url }}">{{ $iniziativa->titolo }}</a>
+            @else
+                {{ $iniziativa->titolo }}
+            @endif
+        </h3>
+        <div class="it-card-image-wrapper">
+            <div class="ratio activity-card-ratio">
+                <figure class="figure img-full">
+                    <img
+                        src="{{ $picture }}"
+                        alt="{{ $pictureAlt }}"
+                        loading="lazy"
+                        width="640"
+                        height="360"
+                    >
+                </figure>
+            </div>
+        </div>
+        <div class="it-card-body">
+            @if ($iniziativa->categorie->isNotEmpty())
+                <div class="activity-card-types">
+                    @foreach ($iniziativa->categorie as $categoria)
+                        <span class="chip chip-simple">
+                            <span class="chip-label">{{ $categoria->nome }}</span>
+                        </span>
+                    @endforeach
+                </div>
+            @endif
+            @if ($abstract)
+                <p class="it-card-text activity-card-excerpt">{{ $abstract }}</p>
+            @endif
+        </div>
+        @if ($availability || $url)
+            <footer class="it-card-footer activity-card-footer">
+                @if ($availability)
+                    <div @class(['activity-availability', 'availability-' . $availability['state']])>
+                        <svg class="icon" aria-hidden="true">
+                            <use href="{{ Theme::url('svg/sprites.svg') }}#{{ $availability['icon'] }}"></use>
+                        </svg>
+                        <div>
+                            <strong>{{ $availability['label'] }}</strong>
+                            <span>{{ $availability['text'] }}</span>
+                        </div>
+                    </div>
+                @endif
+                @if ($url)
+                    <a class="read-more text-link" href="{{ $url }}">
+                        <span>Scopri l'attività<span class="visually-hidden">: {{ $iniziativa->titolo }}</span></span>
+                        <svg class="icon icon-sm" aria-hidden="true">
+                            <use href="{{ Theme::url('svg/sprites.svg') }}#it-arrow-right"></use>
+                        </svg>
+                    </a>
+                @endif
+            </footer>
+        @endif
+    </article>
+</div>

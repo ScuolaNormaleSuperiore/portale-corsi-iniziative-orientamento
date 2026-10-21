@@ -1,7 +1,7 @@
 @php
     $headerNav2026 = $headerNav2026 ?? [
         ['path' => '/', 'title' => 'Home', 'key' => 'home'],
-        ['path' => '/orientamento', 'title' => 'Attività', 'key' => 'orientamento'],
+        ['path' => '/archivio-iniziative', 'title' => 'Attività', 'key' => 'orientamento'],
         ['path' => '/archivio-eventi', 'title' => 'Eventi', 'key' => 'eventi'],
         ['path' => '/archivio-video', 'title' => 'Video', 'key' => 'video'],
         ['path' => '/la-normale', 'title' => 'La Normale', 'key' => 'normale'],
@@ -14,7 +14,7 @@
         $uri = request()->getRequestUri();
         if ($uri === '/' || \Illuminate\Support\Str::startsWith($uri, '/?')) {
             $navActiveKey = 'home';
-        } elseif (\Illuminate\Support\Str::startsWith($uri, ['/orientamento', '/pagina-orientamento'])) {
+        } elseif (\Illuminate\Support\Str::startsWith($uri, ['/orientamento', '/pagina-orientamento', '/archivio-iniziative', '/iniziativa/', '/info-corso'])) {
             $navActiveKey = 'orientamento';
         } elseif (\Illuminate\Support\Str::startsWith($uri, ['/archivio-eventi', '/dettaglio-evento'])) {
             $navActiveKey = 'eventi';

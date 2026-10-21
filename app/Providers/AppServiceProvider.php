@@ -196,6 +196,9 @@ class AppServiceProvider extends ServiceProvider
         if (Str::startsWith($uri, ['/archivio-eventi', '/dettaglio-evento'])) {
             return 'eventi';
         }
+        if (Str::startsWith($uri, ['/archivio-iniziative', '/iniziativa/'])) {
+            return 'orientamento';
+        }
         if (Str::startsWith($uri, ['/info-corsi', '/info-corso'])) {
             return 'info-corsi';
         }
