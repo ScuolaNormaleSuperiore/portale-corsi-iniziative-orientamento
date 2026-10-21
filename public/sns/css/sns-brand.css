@@ -2144,11 +2144,6 @@ article.it-card .it-card-body .it-card-text,
   text-decoration: none;
 }
 
-.activity-filters .home-filter-btn.is-active,
-.activity-filters .home-filter-btn.btn-primary {
-  pointer-events: none;
-}
-
 .activity-filters .home-filter-btn.btn-outline-primary {
   background: #fff;
 }

@@ -16,11 +16,13 @@
         }
     }
 
+    $candidatureAperte = false;
     $availability = null;
-    if ($iniziativa->data_chiusura) {
+    if ($iniziativa->data_apertura && $iniziativa->data_chiusura) {
         $now = now()->startOfDay();
         $apertura = \Carbon\Carbon::parse($iniziativa->data_apertura)->startOfDay();
         $chiusura = \Carbon\Carbon::parse($iniziativa->data_chiusura)->startOfDay();
+        $candidatureAperte = $now->gte($apertura) && $now->lte($chiusura);
         $deadlineText = 'Termine candidature: ' . $chiusura->locale('it_IT')->translatedFormat('j F Y');
 
         if ($now->lt($apertura)) {
@@ -33,7 +35,11 @@
     }
 @endphp
 
-<div class="col-12 col-md-6 col-lg-4">
+<div
+    class="col-12 col-md-6 col-lg-4 home-iniziativa-item"
+    data-categorie="{{ $iniziativa->categorie->pluck('id')->implode(',') }}"
+    data-aperte="{{ $candidatureAperte ? '1' : '0' }}"
+>
     <article class="it-card it-card-image it-card-height-full rounded shadow-sm border activity-card">
         <h3 class="it-card-title">
             @if ($url)

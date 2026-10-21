@@ -93,7 +93,7 @@ class FEController extends Controller
      *
      * @return \Illuminate\Contracts\Support\Renderable
      */
-    public function index(Request $request)
+    public function index()
     {
         $pagine = PaginaOrientamento::where('attivo', 1)
             ->where('homepage', 1)
@@ -112,7 +112,7 @@ class FEController extends Controller
                 ->get()
             : collect();
 
-        $homeIniziative = $this->getHomeIniziativeData($request);
+        $homeIniziative = $this->getHomeIniziativeData();
 
         $feeds = $this->getFeeds();
 
@@ -161,37 +161,15 @@ class FEController extends Controller
         ));
     }
 
-    protected function getHomeIniziativeData(Request $request): array
+    protected function getHomeIniziativeData(): array
     {
-        $categoriaSelected = (int) $request->get('categoria', 0);
-        $soloAperte = $request->get('aperte') === 'yes';
-
         $with = [
             'categorie',
             'corsi' => fn ($q) => $q->where('attivo', 1)->with('fotos'),
         ];
 
-        $tutteIniziative = Iniziativa::with($with)
+        $iniziative = Iniziativa::with($with)
             ->where('attivo', 1)
-            ->orderBy('titolo', 'ASC')
-            ->get();
-
-        $itemsQuery = Iniziativa::with($with)->where('attivo', 1);
-
-        if ($categoriaSelected > 0) {
-            $itemsQuery->whereHas(
-                'categorie',
-                fn ($q) => $q->where('categorie_iniziative.id', $categoriaSelected)
-            );
-        }
-
-        if ($soloAperte) {
-            $today = date('Y-m-d');
-            $itemsQuery->whereDate('data_apertura', '<=', $today)
-                ->whereDate('data_chiusura', '>=', $today);
-        }
-
-        $iniziative = $itemsQuery
             ->orderBy('data_chiusura', 'ASC')
             ->orderBy('titolo', 'ASC')
             ->get();
@@ -199,8 +177,8 @@ class FEController extends Controller
         $categorie = CategoriaIniziativa::orderBy('nome')->get();
         $conteggiCategorie = $categorie->mapWithKeys(
             fn ($categoria) => [
-                $categoria->id => $tutteIniziative
-                    ->filter(fn ($iniziativa) => $iniziativa->categorie->contains('id', $categoria->id))
+                $categoria->id => $iniziative
+                    ->filter(fn ($item) => $item->categorie->contains('id', $categoria->id))
                     ->count(),
             ]
         );
@@ -208,10 +186,8 @@ class FEController extends Controller
         return [
             'iniziative' => $iniziative,
             'categorie' => $categorie,
-            'categoriaSelected' => $categoriaSelected,
-            'soloAperte' => $soloAperte,
             'conteggiCategorie' => $conteggiCategorie,
-            'conteggioTotale' => $tutteIniziative->count(),
+            'conteggioTotale' => $iniziative->count(),
         ];
     }
 

@@ -1,20 +1,9 @@
 {{--
     Sezione attività homepage (layout_2026_10_07 / index.html#attivita).
-    Variabili: $iniziative, $categorie, $categoriaSelected, $soloAperte, $conteggiCategorie, $conteggioTotale.
+    Variabili: $iniziative, $categorie, $conteggiCategorie, $conteggioTotale.
 --}}
 @if ($conteggioTotale > 0)
-    @php
-        $homeFilterUrl = function (?int $categoriaId = null, ?bool $soloAperteFilter = null) use ($soloAperte) {
-            $params = array_filter([
-                'categoria' => $categoriaId ?: null,
-                'aperte' => ($soloAperteFilter ?? $soloAperte) ? 'yes' : null,
-            ], fn ($value) => $value !== null && $value !== '');
-
-            return url('/') . ($params ? '?' . http_build_query($params) : '') . '#attivita';
-        };
-    @endphp
-
-    <section class="section section-tinted" id="attivita">
+    <section class="section section-tinted" id="attivita" data-home-iniziative>
         <div class="container">
             <div class="section-head">
                 <div>
@@ -35,81 +24,67 @@
                     <fieldset>
                         <legend class="visually-hidden">Filtra per modalità</legend>
                         <div class="home-filter-buttons" role="group" aria-label="Filtra per modalità">
-                            <a
-                                href="{{ $homeFilterUrl(null) }}"
-                                @class([
-                                    'btn btn-sm home-filter-btn',
-                                    'btn-primary is-active' => !$categoriaSelected,
-                                    'btn-outline-primary' => (bool) $categoriaSelected,
-                                ])
-                                @if (!$categoriaSelected) aria-current="true" @endif
+                            <button
+                                type="button"
+                                class="btn btn-sm home-filter-btn btn-primary is-active"
+                                data-home-categoria=""
+                                aria-pressed="true"
                             >
                                 Tutte
                                 <span class="ms-1">{{ $conteggioTotale }}</span>
-                            </a>
+                            </button>
                             @foreach ($categorie as $categoria)
-                                <a
-                                    href="{{ $homeFilterUrl($categoria->id) }}"
-                                    @class([
-                                        'btn btn-sm home-filter-btn',
-                                        'btn-primary is-active' => $categoriaSelected === $categoria->id,
-                                        'btn-outline-primary' => $categoriaSelected !== $categoria->id,
-                                    ])
-                                    @if ($categoriaSelected === $categoria->id) aria-current="true" @endif
+                                <button
+                                    type="button"
+                                    class="btn btn-sm home-filter-btn btn-outline-primary"
+                                    data-home-categoria="{{ $categoria->id }}"
+                                    aria-pressed="false"
                                 >
                                     {{ $categoria->nome }}
                                     <span class="ms-1">{{ $conteggiCategorie[$categoria->id] ?? 0 }}</span>
-                                </a>
+                                </button>
                             @endforeach
                         </div>
                     </fieldset>
-                    <form
-                        class="activity-open-filter"
-                        action="{{ url('/') }}#attivita"
-                        method="get"
-                    >
-                        @if ($categoriaSelected)
-                            <input type="hidden" name="categoria" value="{{ $categoriaSelected }}">
-                        @endif
+                    <div class="activity-open-filter">
                         <div class="form-check">
                             <input
                                 type="checkbox"
                                 id="home-aperte"
-                                name="aperte"
                                 value="yes"
-                                @checked($soloAperte)
-                                onchange="this.form.submit()"
                             >
                             <label for="home-aperte">Solo candidature aperte</label>
                         </div>
-                    </form>
+                    </div>
                 </div>
 
                 <div class="activity-results">
                     <p role="status" class="mb-0">
-                        <strong>{{ $iniziative->count() }}</strong>
+                        <strong data-home-iniziative-count>{{ $conteggioTotale }}</strong>
                         attività
-                        @if ($categoriaSelected)
-                            nella categoria selezionata
-                        @else
-                            di orientamento
-                        @endif
+                        <span data-home-iniziative-count-label>di orientamento</span>
                     </p>
-                    @if ($categoriaSelected || $soloAperte)
-                        <a class="btn btn-link btn-sm" href="{{ url('/') }}#attivita">Rimuovi filtri</a>
-                    @endif
+                    <button
+                        type="button"
+                        class="btn btn-link btn-sm d-none"
+                        data-home-iniziative-reset
+                    >
+                        Rimuovi filtri
+                    </button>
                 </div>
             </div>
 
-            @if ($iniziative->isNotEmpty())
-                <div class="row g-4 activity-grid">
-                    @foreach ($iniziative as $iniziativa)
-                        @include('sns2026.partials.iniziativa-card', ['iniziativa' => $iniziativa])
-                    @endforeach
-                </div>
-            @else
-                <p class="mt-4 mb-0">Nessuna attività corrisponde ai criteri selezionati.</p>
-            @endif
+            <div class="row g-4 activity-grid" data-home-iniziative-grid>
+                @foreach ($iniziative as $iniziativa)
+                    @include('sns2026.partials.iniziativa-card', ['iniziativa' => $iniziativa])
+                @endforeach
+            </div>
+
+            <p class="mt-4 mb-0 d-none" data-home-iniziative-empty>
+                Nessuna attività corrisponde ai criteri selezionati.
+            </p>
         </div>
     </section>
+
+    {!! Theme::js('js/home-iniziative-filters.js') !!}
 @endif
