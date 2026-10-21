@@ -35,6 +35,23 @@
         //     // do something...
         // })
 
+        if (typeof bootstrap !== 'undefined' && !bootstrap.cookies) {
+            bootstrap.cookies = {
+                rememberChoice: function (service, remember) {
+                    var preferences = JSON.parse(localStorage.getItem('bs-ck3') || '{}');
+                    preferences[service] = remember;
+                    localStorage.setItem('bs-ck3', JSON.stringify(preferences));
+                },
+                isChoiceRemembered: function (service) {
+                    var preferences = JSON.parse(localStorage.getItem('bs-ck3') || '{}');
+                    return preferences[service] || false;
+                },
+                clearAllRememberedChoices: function () {
+                    localStorage.removeItem('bs-ck3');
+                },
+            };
+        }
+
         CookieConsent.run({
 
             categories: {
@@ -49,13 +66,10 @@
                         youtube: {
                             label: 'Google Youtube',
                             onAccept: () => {
-                                bootstrap.cookies.rememberChoice('youtube.com',true);
-                                // enable ga
+                                bootstrap.cookies?.rememberChoice('youtube.com', true);
                             },
                             onReject: () => {
-                                alert('here');
-                                    bootstrap.cookies.rememberChoice('youtube.com',false);
-                                // disable ga
+                                bootstrap.cookies?.rememberChoice('youtube.com', false);
                             },
                             cookies: [
                                 {
