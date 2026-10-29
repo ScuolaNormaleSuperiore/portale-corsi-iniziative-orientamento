@@ -102,6 +102,46 @@ body a:any-link:hover .icon {
   padding-bottom: 4rem;
 }
 
+.sns-page-separator {
+  border-bottom: 1px solid var(--sns-line);
+}
+
+.newsletter-result:not(:empty) {
+  margin-bottom: 2rem;
+}
+
+#newsletter-result .alert h2 {
+  margin-bottom: 0.5rem;
+}
+
+.sns-footer-newsletter-cta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.sns-footer .sns-footer-newsletter-btn {
+  color: #fff;
+  background-color: transparent;
+  border: 1px solid #fff;
+  flex-shrink: 0;
+}
+
+.sns-footer .sns-footer-newsletter-btn:hover,
+.sns-footer .sns-footer-newsletter-btn:focus-visible {
+  color: #fff;
+  background-color: rgba(255, 255, 255, 0.12);
+  border-color: #fff;
+  box-shadow: 0 0 0 0.15rem rgba(255, 255, 255, 0.2);
+}
+
+.sns-footer .sns-footer-newsletter-btn:active {
+  color: #fff;
+  background-color: rgba(255, 255, 255, 0.18);
+  border-color: #fff;
+}
+
 .eyebrow {
   display: block;
   text-transform: uppercase;

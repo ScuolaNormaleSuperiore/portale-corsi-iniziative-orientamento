@@ -5,6 +5,6 @@
             <h2 id="newsletter-title">Resta aggiornato sulle nostre attività</h2>
             <p>Iscriviti alla newsletter per ricevere in anteprima informazioni su candidature, eventi e novità.</p>
         </div>
-        <a class="btn btn-light" href="#footer-newsletter">Iscriviti</a>
+        <a class="btn btn-light" href="{{ route('newsletter') }}">Iscriviti</a>
     </div>
 </section>

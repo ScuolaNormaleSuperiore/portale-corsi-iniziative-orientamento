@@ -1,5 +1,7 @@
 {{-- Footer layout 2026: newsletter, partner, footer BI. --}}
-@include('sns2026.partials.footer-newsletter-band')
+@if (! request()->routeIs('newsletter'))
+    @include('sns2026.partials.footer-newsletter-band')
+@endif
 @include('sns2026.partials.footer-partners')
 
 <footer class="it-footer sns-footer" id="footer">
@@ -33,8 +35,8 @@
             </section>
 
             <section class="py-4 border-white border-top">
-                <div class="row">
-                    <div class="col-lg-6 col-md-6 pb-2">
+                <div class="row align-items-center">
+                    <div class="col-lg-6 col-md-6 pb-2 pb-lg-0">
                         <h2 class="h4">Contatti</h2>
                         <p>
                             <strong>Scuola Normale Superiore</strong><br>
@@ -62,31 +64,17 @@
                         </div>
                     </div>
 
-                    <div class="col-lg-6 col-md-6 pb-2 d-flex flex-column justify-content-end">
-                        <div class="pb-2">
+                    <div class="col-lg-6 col-md-6 pb-2 d-flex flex-column justify-content-center gap-3">
+                        <div>
                             <h2 class="h4">Segui la Scuola Normale su</h2>
                             @include('sns2026.partials.footer-social')
                         </div>
-                        <div id="footer-newsletter">
-                            <h2 class="h4">Newsletter</h2>
-                            <div class="row pt-4">
-                                <div class="m-auto">
-                                    <div class="form-group">
-                                        <div class="input-group mb-3 newsletter-form sns-footer-newsletter">
-                                            <label class="visually-hidden" for="footer-newsletter-email">Email per la newsletter</label>
-                                            <input type="email"
-                                                   required
-                                                   class="form-control"
-                                                   placeholder="Inserisci la tua email"
-                                                   aria-label="Inserisci la tua email"
-                                                   name="email"
-                                                   id="footer-newsletter-email"
-                                                   autocomplete="email">
-                                            <button class="btn btn-primary" type="button">Iscriviti</button>
-                                        </div>
-                                    </div>
-                                </div>
+                        <div id="footer-newsletter" class="sns-footer-newsletter-cta">
+                            <div>
+                                <h2 class="h4 mb-2">Newsletter</h2>
+                                <p class="mb-0">Ricevi in anteprima informazioni su candidature, eventi e novità.</p>
                             </div>
+                            <a class="btn btn-sm sns-footer-newsletter-btn" href="{{ route('newsletter') }}">Iscriviti</a>
                         </div>
                     </div>
                 </div>

@@ -21,7 +21,12 @@
                 @endif
             </div>
             <footer class="it-card-footer">
-                <a href="{{ $url }}">{{ $linkLabel }}</a>
+                <a class="text-link" href="{{ $url }}">
+                    {{ $linkLabel }}
+                    <svg class="icon" aria-hidden="true">
+                        <use href="{{ Theme::url('svg/sprites.svg') }}#it-arrow-right"></use>
+                    </svg>
+                </a>
             </footer>
         </div>
         <div class="it-card-image-wrapper">

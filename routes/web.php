@@ -32,6 +32,7 @@ Route::get('/pagina-orientamento/{pagina}', [FEController::class,'paginaOrientam
 Route::get('/pagina/{pagina}', [FEController::class,'pagina'])->name('pagina')->middleware([]);
 Route::get('/sportello-studenti', [FEController::class,'sportelloStudenti'])->name('sportello-studenti')->middleware([]);
 Route::get('/sportello-studenti/{classe}', [FEController::class,'sportelloStudentiClasse'])->name('sportello-studenti-classe')->middleware([]);
+Route::get('/newsletter', [FEController::class,'newsletter'])->name('newsletter')->middleware([]);
 Route::get('/archivio-news', [FEController::class,'archivioNews'])->name('archivio-news')->middleware([]);
 Route::get('/dettaglio-news/{notizia}', [FEController::class,'dettaglioNews'])->name('dettaglio-news')->middleware([]);
 Route::get('/archivio-eventi', [FEController::class,'archivioEventi'])->name('archivio-eventi')->middleware([]);

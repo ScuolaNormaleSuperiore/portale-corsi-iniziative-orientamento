@@ -13,20 +13,18 @@
     {{--});--}}
 
     window.addEventListener('load', function () {
-        document.querySelectorAll('.newsletter-form')
-            .forEach(function (node) {
-                var button = node.querySelector('button');
-                button.addEventListener('click', function () {
-                    var input = node.querySelector('input');
-                    var valid = input.checkValidity();
-                    console.log("VALID::: ",valid);
-                    if (valid) {
-                        newsletterIn(input.value);
-                    } else {
-                        triggerNotificationMsg('Inserisci un indirizzo e-mail valido','not-newsletter-error');
-                    };
-                })
-            })
+        document.querySelectorAll('.newsletter-page-form')
+            .forEach(function (form) {
+                form.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    if (!form.checkValidity()) {
+                        form.reportValidity();
+                        return;
+                    }
+                    var input = form.querySelector('input[type=email]');
+                    newsletterIn(input.value, form);
+                });
+            });
 
         // const myToastEl = document.querySelector('#not-newsletter-error')
         // console.log("NOT:::",myToastEl);
@@ -132,41 +130,52 @@
     })
 
 
-    function newsletterIn(email) {
+    function showNewsletterFeedback(variant, title, message) {
+        var result = document.getElementById('newsletter-result');
+        if (!result) {
+            return;
+        }
 
+        result.replaceChildren();
+        var alert = document.createElement('div');
+        alert.className = 'alert alert-' + variant;
+        alert.setAttribute('role', 'alert');
+
+        var heading = document.createElement('h2');
+        heading.className = 'h5';
+        heading.textContent = title;
+
+        var paragraph = document.createElement('p');
+        paragraph.className = 'mb-0';
+        paragraph.textContent = message;
+
+        alert.append(heading, paragraph);
+        result.append(alert);
+        alert.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function newsletterIn(email, form) {
         axios.post('/api/newsletter/add', {
             email: email,
         })
-            .then(function (response) {
-                // console.log("RESPONSE" ,response);
-                // var data = response.data;
-                triggerNotification('not-newsletter-success');
+            .then(function () {
+                if (form) {
+                    form.hidden = true;
+                }
+                showNewsletterFeedback(
+                    'success',
+                    'Conferma inserimento newsletter',
+                    'Hai ricevuto una email per confermare la tua iscrizione alla nostra newsletter.'
+                );
             })
             .catch(function (error) {
-                var data = error.response.data;
-                // console.log(error.response.data);
-                var msg = "Ci sono stati dei problemi con l'inserimento della tua email";
+                var data = error.response && error.response.data;
+                var msg = "Ci sono stati dei problemi con l'inserimento della tua email.";
                 if (data && data.msg) {
-                   msg = data.msg;
+                    msg = data.msg;
                 }
-                triggerNotificationMsg(msg,'not-newsletter-error');
-                // console.log(error);
+                showNewsletterFeedback('danger', 'Inserimento newsletter', msg);
             });
-
-    }
-
-
-    function triggerNotificationMsg(msg,notificationId,timeout) {
-        var notificationDOM = document.querySelector('#'+notificationId);
-        notificationDOM.querySelector('p').innerText = msg;
-        triggerNotification(notificationId,timeout);
-    }
-    function triggerNotification(notificationId,timeout) {
-        const myNotification = new bootstrap.Notification(document.getElementById(notificationId), {
-            timeout: (timeout ? timeout : 3000),
-
-        })
-        myNotification.show();
     }
 </script>
 

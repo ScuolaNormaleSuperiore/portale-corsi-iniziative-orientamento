@@ -669,6 +669,20 @@ class FEController extends Controller
         return view('dettaglio-evento', compact('evento', 'breadcrumbs', 'headTitle'));
     }
 
+    public function newsletter(Request $request)
+    {
+        $breadcrumbs = [
+            'Home'       => '/',
+            'Newsletter' => '#',
+        ];
+        $headTitle    = 'Newsletter';
+        $pageTitle    = 'Resta aggiornato sulle nostre attività';
+        $pageLead     = 'Iscriviti alla newsletter per ricevere in anteprima informazioni su candidature, eventi e novità.';
+        $prefillEmail = trim((string) $request->get('email', ''));
+
+        return view('newsletter', compact('breadcrumbs', 'headTitle', 'pageTitle', 'pageLead', 'prefillEmail'));
+    }
+
     public
     function scuolaRichiestaCortesia(
         Request $request,
