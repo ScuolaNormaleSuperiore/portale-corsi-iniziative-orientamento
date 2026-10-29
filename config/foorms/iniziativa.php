@@ -54,6 +54,9 @@ return [
             "titolo" => [
 
             ],
+            "destinatari" => [
+
+            ],
             "slug_it" => [
 
             ],
@@ -138,6 +141,9 @@ return [
             "titolo" => [
 
             ],
+            "destinatari" => [
+
+            ],
             "slug_it" => [
 
             ],
@@ -201,6 +207,9 @@ return [
                 'default' => date('Y'),
             ],
             "titolo" => [
+
+            ],
+            "destinatari" => [
 
             ],
             "slug_it" => [

@@ -488,6 +488,7 @@
     "iniziativa.label": "iniziativa|iniziative",
     "iniziativa.fields.anno.label": "Anno",
     "iniziativa.fields.titolo.label": "Titolo",
+    "iniziativa.fields.destinatari.label": "Destinatari",
     "iniziativa.fields.descrizione.label": "Descrizione",
     "iniziativa.fields.data_apertura.label": "Data apertura",
     "iniziativa.fields.data_chiusura.label": "Data chiusura",

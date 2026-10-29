@@ -72,6 +72,7 @@ export default () => {
         fields: [
 			'anno',
 			'titolo',
+            'destinatari',
             'categorie',
 			'descrizione',
 			'data_apertura',
@@ -89,6 +90,9 @@ export default () => {
 			'titolo' : {
                 type : "w-text",
 			},
+            'destinatari' : {
+                type : "w-text",
+            },
 			'data_apertura' : {
                 type : "w-date-text",
 			},
@@ -149,10 +153,11 @@ export default () => {
 
             'posti',
             'posti_onere',
-            'note',
+            'destinatari',
             'has_candidature',
 			'attivo',
             'categorie',
+            'note',
 			'descrizione',
 
 
@@ -165,6 +170,9 @@ export default () => {
 			'titolo' : {
                 type : "w-input",
 			},
+            'destinatari' : {
+                type : "w-input",
+            },
             'max_candidature_scuola' : {
                 type : "w-input",
                 inputType: 'number',
@@ -220,7 +228,7 @@ export default () => {
             'categorie' : {
               type: 'w-multi-select',
                 layout: {
-                    colClass: 'col-span-12',
+                    // colClass: 'col-span-12',
                 }
             },
             attachments : {
