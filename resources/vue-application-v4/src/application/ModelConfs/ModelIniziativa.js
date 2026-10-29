@@ -1,4 +1,4 @@
-import CrudHelpers from "cupparis-primevue/src/lib/CrudHelpers";
+import cs from "cupparis-primevue";
 
 export default () => {
     return {
@@ -87,6 +87,12 @@ export default () => {
             'anno' : {
                 type : "w-text",
 			},
+            'descrizione' : {
+                type : "w-custom",
+                ready() {
+                    this.value = cs.CrudHelpers.lining(this.value,40, " ", 5);
+                }
+            },
 			'titolo' : {
                 type : "w-text",
 			},
