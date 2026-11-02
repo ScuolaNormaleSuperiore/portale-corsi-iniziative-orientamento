@@ -34,19 +34,47 @@ class FoormController extends Controller
     protected $isGuestFoorm = false;
 
     /**
+     * Azioni che un ospite puo' eseguire, con l'unico tipo di foorm ammesso.
+     */
+    protected const GUEST_ACTIONS = [
+        'getNew' => 'insert',
+        'postCreate' => 'insert',
+    ];
+
+    /**
      * Le rotte /api/foorm del pacchetto cupparis (v13) non hanno piu' auth:sanctum:
-     * l'autenticazione e' applicata qui, salvo per i foorm in config('foorm.guest_foorms').
+     * l'autenticazione e' applicata qui. Fail closed: si salta l'auth solo se l'azione
+     * e' in GUEST_ACTIONS, il {type} dell'URL (se presente) coincide col tipo ammesso
+     * e "foorm.tipo" e' in config('foorm.guest_foorms').
      */
     public function __construct()
     {
-        $route = request()->route();
-        $foorm = $route ? $route->parameter('foorm') : null;
-        $type = $route ? $route->parameter('type', $route->getActionMethod() === 'getNew' ? 'insert' : null) : null;
-
-        $this->isGuestFoorm = in_array($foorm . '.' . $type, config('foorm.guest_foorms', []) ?? [], true);
+        $this->isGuestFoorm = $this->resolveIsGuestFoorm();
         if (!$this->isGuestFoorm) {
             $this->middleware('auth:sanctum');
         }
+    }
+
+    protected function resolveIsGuestFoorm(): bool
+    {
+        $route = request()->route();
+        if (!$route) {
+            return false;
+        }
+
+        $guestType = self::GUEST_ACTIONS[$route->getActionMethod()] ?? null;
+        $foorm = $route->parameter('foorm');
+        if ($guestType === null || !is_string($foorm) || $foorm === '') {
+            return false;
+        }
+
+        $requestedType = $route->parameter('type');
+        if ($requestedType !== null && $requestedType !== $guestType) {
+            return false;
+        }
+
+        $guestFoorms = config('foorm.guest_foorms', []);
+        return is_array($guestFoorms) && in_array($foorm . '.' . $guestType, $guestFoorms, true);
     }
 
     public function getDatafileList($foormName, $datafileId, $type = 'datafile_list')
