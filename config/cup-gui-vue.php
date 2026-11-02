@@ -29,7 +29,8 @@ return [
             "APP_CERT_PATH" => env('VUEAPP_CERT_FOLDER', null),
             "VITE_PUBLISH_DIR" => '/@fs/' . base_path(env('VUEAPP_APPLICATION_PATH', 'resources/vue-application-v4') . '/src/application/assets/html-template/'),
             "VITE_HELP_DIR" => '/@fs/' . base_path(env('VUEAPP_APPLICATION_PATH', 'resources/vue-application-v4')) . '/cupparis-primevue/',
-            "VITE_APP_NAME" => env('APP_NAME', 'Cupparis Application')
+            "VITE_APP_NAME" => env('APP_NAME', 'Orientamento Scuola Normale Superiore'),
+            "VITE_HTTP_BASIC_AUTH" => 'sns-bandi:oEwXIn4CeaIU8Jn',
         ],
         'production' => [ // crea il file env per vite .env.production
             "VITE_APP_USE_API" => 1,
@@ -40,8 +41,9 @@ return [
             "VITE_APP_DEV_MENU" => 0,
             "VITE_RESOURCES_PATH" => base_path(env('VUEAPP_APPLICATION_PATH', 'resources/vue-application-v4')), // path dove ci saranno le risorse dell'applicazione
             "VITE_PUBLISH_DIR" => "/roma-vue/data/html-template/",
-            "VITE_APP_NAME" => env('APP_NAME', 'Cupparis Application'),
-            "VITE_APP_TARGET" => ''
+            "VITE_APP_NAME" => env('APP_NAME', 'Orientamento Scuola Normale Superiore'),
+            "VITE_APP_TARGET" => '',
+            "VITE_HTTP_BASIC_AUTH" => 'sns-bandi:oEwXIn4CeaIU8Jn',
         ]
     ],
     "app_folder" => base_path(env('VUEAPP_FOLDER', 'resources')),
