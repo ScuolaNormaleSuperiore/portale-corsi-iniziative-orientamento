@@ -71,11 +71,18 @@ class User extends CupparisUser {
 
     public function getInfoAttribute($value)
     {
-        $value = json_decode($value, true);
-        if (!is_array($value)) {
+        if (is_array($value)) {
+            return $value;
+        }
+        if (!is_string($value) || $value === '') {
             return [];
         }
-        return $value;
+        try {
+            $value = json_decode($value, true, 512, JSON_THROW_ON_ERROR);
+        } catch (\JsonException $e) {
+            return [];
+        }
+        return is_array($value) ? $value : [];
     }
 
     public function sendEmailVerificationNotification()
