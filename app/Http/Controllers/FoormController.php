@@ -31,6 +31,24 @@ class FoormController extends Controller
         'msg' => '',
     ];
 
+    protected $isGuestFoorm = false;
+
+    /**
+     * Le rotte /api/foorm del pacchetto cupparis (v13) non hanno piu' auth:sanctum:
+     * l'autenticazione e' applicata qui, salvo per i foorm in config('foorm.guest_foorms').
+     */
+    public function __construct()
+    {
+        $route = request()->route();
+        $foorm = $route ? $route->parameter('foorm') : null;
+        $type = $route ? $route->parameter('type', $route->getActionMethod() === 'getNew' ? 'insert' : null) : null;
+
+        $this->isGuestFoorm = in_array($foorm . '.' . $type, config('foorm.guest_foorms', []) ?? [], true);
+        if (!$this->isGuestFoorm) {
+            $this->middleware('auth:sanctum');
+        }
+    }
+
     public function getDatafileList($foormName, $datafileId, $type = 'datafile_list')
     {
         $this->buildAndGetFoormResult($foormName, $type, null, ['datafile_id' => $datafileId]);
