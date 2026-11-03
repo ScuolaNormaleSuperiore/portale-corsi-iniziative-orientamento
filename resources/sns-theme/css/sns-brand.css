@@ -90,7 +90,7 @@ body a:any-link:hover .icon {
 }
 
 .page-heading {
-  max-width: 55rem;
+  max-width: none;
 }
 
 .page-heading h1 {
