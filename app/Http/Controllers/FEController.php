@@ -319,9 +319,9 @@ class FEController extends Controller
     public function infoCorso(Request $request, Corso $corso)
     {
 
-        if (!$corso->homepage) {
-            return redirect(RouteServiceProvider::HOME);
-        }
+//        if (!$corso->homepage) {
+//            return redirect(RouteServiceProvider::HOME);
+//        }
         $iniziative = Iniziativa::with('corsi')
             ->where('attivo', 1)
             ->whereDate('data_apertura', '<=', date('Y-m-d'))
@@ -546,9 +546,9 @@ class FEController extends Controller
         $iniziativa->load(['categorie', 'corsi' => fn ($q) => $q->where('attivo', 1)->with('fotos')]);
 
         $breadcrumbs = [
-            'Home'     => '/',
-            'Attività' => '/archivio-iniziative',
-            $iniziativa->titolo => '#',
+            'Home'                      => '/',
+            'Attività di orientamento'  => '/archivio-iniziative',
+            $iniziativa->titolo        => '#',
         ];
         $headTitle = $iniziativa->titolo;
         $pageLead = null;

@@ -1,15 +1,113 @@
 @extends('layouts.app')
 @section('content-body')
 
+    @php
+        $kicker = $iniziativa->categorie->pluck('nome')->implode(' · ');
+
+        $corsoImmagine = $iniziativa->corsi->first(fn ($c) => (bool) $c->homepage)
+            ?? $iniziativa->corsi->first();
+        $picture = $corsoImmagine?->picture ?? '/imagecache/orig/0';
+        $pictureAlt = $corsoImmagine?->picture_alt ?? $iniziativa->titolo;
+
+        $modalita = $iniziativa->categorie->pluck('nome')->implode(', ');
+
+        $luoghi = $iniziativa->corsi
+            ->pluck('luogo')
+            ->filter(fn ($luogo) => filled($luogo))
+            ->unique()
+            ->values();
+        $dove = $luoghi->isNotEmpty() ? $luoghi->implode(', ') : 'non specificato';
+
+        $termineCandidature = $iniziativa->data_chiusura
+            ? \Carbon\Carbon::parse($iniziativa->data_chiusura)->locale('it_IT')->translatedFormat('j F Y')
+            : null;
+
+        $candidature = null;
+        if ($iniziativa->data_apertura && $iniziativa->data_chiusura) {
+            $now = now()->startOfDay();
+            $apertura = \Carbon\Carbon::parse($iniziativa->data_apertura)->locale('it_IT')->startOfDay();
+            $chiusura = \Carbon\Carbon::parse($iniziativa->data_chiusura)->locale('it_IT')->startOfDay();
+            $aperturaLabel = $apertura->translatedFormat('j F Y');
+            $chiusuraLabel = $chiusura->translatedFormat('j F Y');
+
+            if ($now->lt($apertura)) {
+                $candidature = [
+                    'state' => 'coming',
+                    'title' => 'Candidature non ancora aperte',
+                    'text' => 'Apertura candidature: ' . $aperturaLabel,// . ' · Termine candidature: ' . $chiusuraLabel,
+                ];
+            } elseif ($now->gt($chiusura)) {
+                $candidature = [
+                    'state' => 'closed',
+                    'title' => 'Candidature concluse',
+                    'text' => 'Termine candidature: ' . $chiusuraLabel,
+                ];
+            } else {
+                $candidature = [
+                    'state' => 'open',
+                    'title' => 'Partecipa a questa iniziativa',
+                    'text' => 'Termine candidature: ' . $chiusuraLabel,
+                ];
+            }
+        }
+    @endphp
+
     <div class="container-fluid px-0">
         @include('sns2026.partials.page-banner', [
             'title' => $iniziativa->titolo,
-            'lead' => $pageLead,
+            'kicker' => $kicker ?: null,
             'breadcrumbs' => $breadcrumbs,
         ])
 
         <div class="container page-content">
-            {{-- Contenuti dettaglio iniziativa: da implementare --}}
+            <div class="fact-panel iniziativa-fact-panel">
+                <div class="iniziativa-facts">
+                    <div class="iniziativa-fact">
+                        <p class="iniziativa-fact-label">Destinatari</p>
+                        <p class="iniziativa-fact-value">{{ $iniziativa->destinatari ?: '—' }}</p>
+                    </div>
+                    <div class="iniziativa-fact">
+                        <p class="iniziativa-fact-label">Modalità</p>
+                        <p class="iniziativa-fact-value">{{ $modalita ?: '—' }}</p>
+                    </div>
+                    <div class="iniziativa-fact">
+                        <p class="iniziativa-fact-label">Dove</p>
+                        <p class="iniziativa-fact-value">{{ $dove }}</p>
+                    </div>
+                    <div class="iniziativa-fact">
+                        <p class="iniziativa-fact-label">Termine candidature</p>
+                        <p class="iniziativa-fact-value">{{ $termineCandidature ?: '—' }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <article class="prose">
+                <img
+                    class="detail-photo"
+                    src="{{ $picture }}"
+                    alt="{{ $pictureAlt }}"
+                    width="800"
+                    height="350"
+                >
+
+                @if ($candidature)
+                    <div class="application-banner">
+                        <h2>{{ $candidature['title'] }}</h2>
+                        <p>{{ $candidature['text'] }}</p>
+                        @if ($candidature['state'] === 'open' && $iniziativa->has_candidature)
+                            <a class="btn btn-primary" href="{{ route('candidatura.new', $iniziativa) }}">
+                                Candidati
+                            </a>
+                        @endif
+                    </div>
+                @endif
+
+                @if ($iniziativa->descrizione)
+                    <section class="iniziativa-description">
+                        {!! $iniziativa->descrizione !!}
+                    </section>
+                @endif
+            </article>
         </div>
     </div>
 

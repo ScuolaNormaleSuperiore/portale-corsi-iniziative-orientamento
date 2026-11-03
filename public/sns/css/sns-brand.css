@@ -2611,7 +2611,7 @@ article.it-card .it-card-body .it-card-text,
   max-height: 26rem;
   height: 350px;
   object-fit: cover;
-  margin: 0 0 2rem;
+  margin: 0;
 }
 
 .toc {
@@ -2646,7 +2646,76 @@ article.it-card .it-card-body .it-card-text,
   margin-bottom: 2rem;
 }
 
-.fact-panel p {
+.iniziativa-fact-panel {
+  padding: 1.75rem;
+  margin-bottom: 2rem;
+}
+
+.iniziativa-facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+.iniziativa-fact-panel .iniziativa-fact-label,
+.iniziativa-fact-panel .iniziativa-fact-value {
+  display: block;
+}
+
+.iniziativa-fact-label {
+  margin: 0 0 4px;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--sns-text, #17323c);
+}
+
+.iniziativa-fact-value {
+  margin: 0;
+  font-size: 18px;
+  line-height: 28px;
+}
+
+.prose .application-banner {
+  padding: 1.5rem;
+  border-left: 4px solid #005a73;
+  background-color: #f4fafb;
+  margin: 2rem 0;
+}
+
+.prose .application-banner h2 {
+  font-size: 40px;
+  line-height: 48px;
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+
+.prose .application-banner > p {
+  margin: 0;
+}
+
+.prose .application-banner .btn {
+  margin-top: 1rem;
+}
+
+@media (max-width: 991px) {
+  .iniziativa-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 575px) {
+  .iniziativa-facts {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .iniziativa-fact-panel {
+    padding: 1.25rem;
+  }
+}
+
+.fact-panel:not(.iniziativa-fact-panel) > p {
   display: flex;
   align-items: flex-start;
   gap: 12px;
@@ -2655,7 +2724,7 @@ article.it-card .it-card-body .it-card-text,
   line-height: 28px;
 }
 
-.fact-panel p:last-child {
+.fact-panel:not(.iniziativa-fact-panel) > p:last-child {
   margin-bottom: 0;
 }
 
