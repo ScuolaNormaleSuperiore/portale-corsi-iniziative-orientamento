@@ -108,6 +108,14 @@
                     </section>
                 @endif
             </article>
+
+            @if ($iniziativa->corsi->isNotEmpty())
+                <div class="iniziativa-corsi-list">
+                    @foreach ($iniziativa->corsi as $corso)
+                        @include('sns2026.partials.corso-card', ['corso' => $corso])
+                    @endforeach
+                </div>
+            @endif
         </div>
     </div>
 

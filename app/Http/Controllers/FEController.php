@@ -543,7 +543,12 @@ class FEController extends Controller
             return redirect(RouteServiceProvider::HOME);
         }
 
-        $iniziativa->load(['categorie', 'corsi' => fn ($q) => $q->where('attivo', 1)->with('fotos')]);
+        $iniziativa->load([
+            'categorie',
+            'corsi' => fn ($q) => $q->where('attivo', 1)
+                ->orderBy('data_inizio')
+                ->with(['fotos', 'attachments', 'provincia']),
+        ]);
 
         $breadcrumbs = [
             'Home'                      => '/',
