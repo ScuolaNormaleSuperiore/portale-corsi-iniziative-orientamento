@@ -2601,9 +2601,15 @@ article.it-card .it-card-body .it-card-text,
   }
 }
 
-/* Dettaglio evento (layout_2026_10_07) */
-.detail-layout > article {
+/* Dettaglio evento / iniziativa (layout_2026_10_07) */
+.detail-layout > article,
+.detail-layout > .iniziativa-detail-main {
   min-width: 0;
+}
+
+#informazioni-generali,
+.it-card.corso-card {
+  scroll-margin-top: 2rem;
 }
 
 .detail-photo {

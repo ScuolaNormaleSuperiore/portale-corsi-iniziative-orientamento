@@ -81,41 +81,49 @@
                 </div>
             </div>
 
-            <article class="prose">
-                <img
-                    class="detail-photo"
-                    src="{{ $picture }}"
-                    alt="{{ $pictureAlt }}"
-                    width="800"
-                    height="350"
-                >
+            <div class="row g-3 g-lg-4 detail-layout">
+                @include('sns2026.partials.iniziativa-detail-toc', ['iniziativa' => $iniziativa])
 
-                @if ($candidature)
-                    <div class="application-banner">
-                        <h2>{{ $candidature['title'] }}</h2>
-                        <p>{{ $candidature['text'] }}</p>
-                        @if ($candidature['state'] === 'open' && $iniziativa->has_candidature)
-                            <a class="btn btn-primary" href="{{ route('candidatura.new', $iniziativa) }}">
-                                Candidati
-                            </a>
-                        @endif
-                    </div>
-                @endif
+                <div class="col-12 col-lg-9 iniziativa-detail-main">
+                    <article class="prose">
+                        <img
+                            class="detail-photo"
+                            src="{{ $picture }}"
+                            alt="{{ $pictureAlt }}"
+                            width="800"
+                            height="350"
+                        >
 
-                @if ($iniziativa->descrizione)
-                    <section class="iniziativa-description">
-                        {!! $iniziativa->descrizione !!}
-                    </section>
-                @endif
-            </article>
+                        <section id="informazioni-generali" class="iniziativa-informazioni-generali">
+                            @if ($candidature)
+                                <div class="application-banner">
+                                    <h2>{{ $candidature['title'] }}</h2>
+                                    <p>{{ $candidature['text'] }}</p>
+                                    @if ($candidature['state'] === 'open' && $iniziativa->has_candidature)
+                                        <a class="btn btn-primary" href="{{ route('candidatura.new', $iniziativa) }}">
+                                            Candidati
+                                        </a>
+                                    @endif
+                                </div>
+                            @endif
 
-            @if ($iniziativa->corsi->isNotEmpty())
-                <div class="iniziativa-corsi-list">
-                    @foreach ($iniziativa->corsi as $corso)
-                        @include('sns2026.partials.corso-card', ['corso' => $corso])
-                    @endforeach
+                            @if ($iniziativa->descrizione)
+                                <div class="iniziativa-description">
+                                    {!! $iniziativa->descrizione !!}
+                                </div>
+                            @endif
+                        </section>
+                    </article>
+
+                    @if ($iniziativa->corsi->isNotEmpty())
+                        <div class="iniziativa-corsi-list">
+                            @foreach ($iniziativa->corsi as $corso)
+                                @include('sns2026.partials.corso-card', ['corso' => $corso])
+                            @endforeach
+                        </div>
+                    @endif
                 </div>
-            @endif
+            </div>
         </div>
     </div>
 

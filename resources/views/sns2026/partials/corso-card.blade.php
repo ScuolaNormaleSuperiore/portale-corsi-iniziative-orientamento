@@ -24,7 +24,7 @@
     $hasSidebar = $picture || $allegati->isNotEmpty();
 @endphp
 
-<article class="it-card corso-card rounded shadow-sm border">
+<article id="corso-{{ $corso->id }}" class="it-card corso-card rounded shadow-sm border">
     <div @class(['corso-card-layout', 'corso-card-layout--with-sidebar' => $hasSidebar])>
         @if ($picture)
             <div class="corso-card-image">
