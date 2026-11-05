@@ -1,45 +1,46 @@
 import { bsIcon } from '@components/icons/bootstrap/icons';
 
 export type RootAttributes = {
-	userAvatar: string;
-	faqs: Faqs;
-	info: Info;
-	pageChatTitle: string;
-	firstAnswer: string;
-	questionsTitle: string;
+  userAvatar: string;
+  faqs: Faqs;
+  info: Info;
+  pageChatTitle: string;
+  firstAnswer: string;
+  questionsTitle: string;
+  isFloating: boolean;
 };
 
 export type Faqs = {
-	title?: string;
-	questions?: Questions[];
+  title?: string;
+  questions?: Questions[];
 };
 
 export type Questions = {
-	id?: string;
-	heading: string;
-	items?: Question[];
+  id?: string;
+  heading: string;
+  items?: Question[];
 };
 
 export type Question = {
-	id?: string;
-	title?: string;
+  id?: string;
+  title?: string;
 };
 
 export type Info = {
-	items?: InfoItem[];
+  items?: InfoItem[];
 };
 
 export type InfoItem = {
-	id?: string;
-	bsIcon?: bsIcon;
-	title?: string;
-	list?: InfoItemList[];
-	text?: string;
+  id?: string;
+  bsIcon?: bsIcon;
+  title?: string;
+  list?: InfoItemList[];
+  text?: string;
 };
 
 export type InfoItemList = {
-	id?: string;
-	key?: string;
-	value?: string;
-	valueType?: 'phone' | 'email';
+  id?: string;
+  key?: string;
+  value?: string;
+  valueType?: 'phone' | 'email';
 };
