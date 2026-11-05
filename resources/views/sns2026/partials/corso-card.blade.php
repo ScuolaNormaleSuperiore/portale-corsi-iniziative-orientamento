@@ -1,5 +1,7 @@
 {{-- Card corso full-width (dettaglio iniziativa). Variabile: $corso (Corso). --}}
 @php
+    use App\Services\FormatValues;
+
     $picture = $corso->picture;
     $pictureAlt = $corso->picture_alt ?? $corso->titolo;
 
@@ -22,22 +24,11 @@
 
     $allegati = $corso->attachments ?? collect();
     $hasSidebar = $picture || $allegati->isNotEmpty();
+    $descrizione = FormatValues::cleanRichText($corso->descrizione);
 @endphp
 
 <article id="corso-{{ $corso->id }}" class="it-card corso-card rounded shadow-sm border">
     <div @class(['corso-card-layout', 'corso-card-layout--with-sidebar' => $hasSidebar])>
-        @if ($picture)
-            <div class="corso-card-image">
-                <img
-                    src="{{ $picture }}"
-                    alt="{{ $pictureAlt }}"
-                    loading="lazy"
-                    width="640"
-                    height="360"
-                >
-            </div>
-        @endif
-
         <div class="corso-card-main">
             <h3 class="corso-card-title">{{ $corso->titolo }}</h3>
 
@@ -62,28 +53,65 @@
                 </div>
             @endif
 
-            @if ($corso->descrizione)
-                <div class="corso-card-description prose">
-                    {!! $corso->descrizione !!}
+            @if ($descrizione)
+                <div class="corso-card-description-panel" data-corso-description-panel>
+                    <div class="corso-card-description prose is-collapsed">
+                        {!! $descrizione !!}
+                    </div>
+                    <button
+                        type="button"
+                        class="btn btn-link corso-card-description-toggle"
+                        aria-expanded="false"
+                        hidden
+                    >
+                        <span data-label-expand>
+                            Leggi tutto
+                            <svg class="icon icon-sm" aria-hidden="true">
+                                <use href="{{ Theme::url('svg/sprites.svg') }}#it-arrow-down"></use>
+                            </svg>
+                        </span>
+                        <span data-label-collapse hidden>
+                            Riduci
+                            <svg class="icon icon-sm" aria-hidden="true">
+                                <use href="{{ Theme::url('svg/sprites.svg') }}#it-arrow-up"></use>
+                            </svg>
+                        </span>
+                    </button>
                 </div>
             @endif
         </div>
 
-        @if ($allegati->isNotEmpty())
-            <aside class="corso-card-attachments" aria-label="Documenti e allegati">
-                <h4 class="corso-card-attachments-title">Documenti e allegati</h4>
-                <ul class="utility-list corso-card-utility-list">
-                    @foreach ($allegati as $allegato)
-                        <li>
-                            <a href="/{{ $allegato->getUrl() }}">
-                                {{ $allegato->nome }}
-                                <svg class="icon icon-sm" aria-hidden="true">
-                                    <use href="{{ Theme::url('svg/sprites.svg') }}#it-download"></use>
-                                </svg>
-                            </a>
-                        </li>
-                    @endforeach
-                </ul>
+        @if ($hasSidebar)
+            <aside class="corso-card-sidebar">
+                @if ($picture)
+                    <div class="corso-card-image">
+                        <img
+                            src="{{ $picture }}"
+                            alt="{{ $pictureAlt }}"
+                            loading="lazy"
+                            width="640"
+                            height="360"
+                        >
+                    </div>
+                @endif
+
+                @if ($allegati->isNotEmpty())
+                    <div class="corso-card-attachments" aria-label="Documenti e allegati">
+                        <h4 class="corso-card-attachments-title">Documenti e allegati</h4>
+                        <ul class="utility-list corso-card-utility-list">
+                            @foreach ($allegati as $allegato)
+                                <li>
+                                    <a href="/{{ $allegato->getUrl() }}">
+                                        {{ $allegato->nome }}
+                                        <svg class="icon icon-sm" aria-hidden="true">
+                                            <use href="{{ Theme::url('svg/sprites.svg') }}#it-download"></use>
+                                        </svg>
+                                    </a>
+                                </li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
             </aside>
         @endif
     </div>

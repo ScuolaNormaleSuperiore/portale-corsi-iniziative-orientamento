@@ -2908,21 +2908,75 @@ article.it-card .it-card-body .it-card-text,
   flex-shrink: 0;
 }
 
+.corso-card-description-panel {
+  --corso-description-collapsed-height: 480px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.corso-card-description-panel .corso-card-description {
+  align-self: stretch;
+}
+
 .corso-card-description {
   font-size: 16px;
   line-height: 24px;
   color: #394b54;
 }
 
+.corso-card-description.is-collapsed {
+  max-height: var(--corso-description-collapsed-height);
+  overflow: hidden;
+  position: relative;
+}
+
+.corso-card-description.is-collapsed::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 72px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #fff 88%);
+  pointer-events: none;
+}
+
 .corso-card-description p:last-child {
   margin-bottom: 0;
 }
 
+.corso-card-description-toggle {
+  margin-top: 32px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.corso-card-description-toggle:hover {
+  text-decoration: underline;
+}
+
+.corso-card-description-toggle [data-label-expand],
+.corso-card-description-toggle [data-label-collapse] {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.corso-card-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
 .corso-card-attachments {
   margin-top: 0;
-  padding: 24px;
-  padding-top: 24px;
-  border-top: 1px solid var(--sns-line, #d9e5e8);
+  padding: 0;
   min-width: 0;
 }
 
@@ -2942,27 +2996,33 @@ article.it-card .it-card-body .it-card-text,
   font-size: 17px;
 }
 
+@media (max-width: 991px) {
+  .corso-card-sidebar {
+    display: contents;
+  }
+
+  .corso-card-attachments {
+    padding: 0 24px 24px;
+    border-top: 1px solid var(--sns-line, #d9e5e8);
+    padding-top: 24px;
+  }
+}
+
 @media (min-width: 992px) {
   .corso-card-layout--with-sidebar {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 280px);
-    grid-template-rows: auto auto;
-    gap: 20px 32px;
+    gap: 32px;
     padding: 24px;
     align-items: start;
   }
 
   .corso-card-layout--with-sidebar .corso-card-main {
-    grid-column: 1;
-    grid-row: 1 / -1;
     padding: 0;
-    align-self: stretch;
   }
 
   .corso-card-layout--with-sidebar .corso-card-image {
     order: unset;
-    grid-column: 2;
-    grid-row: 1;
     padding: 10px;
     background: #fff;
     border: 1px solid var(--sns-line, #d9e5e8);
@@ -2976,21 +3036,9 @@ article.it-card .it-card-body .it-card-text,
     object-fit: cover;
   }
 
-  .corso-card-layout--with-sidebar .corso-card-attachments {
-    grid-column: 2;
-    grid-row: 2;
-    padding: 0;
-    border-top: 0;
-  }
-
-  .corso-card-layout--with-sidebar:not(:has(.corso-card-image)) .corso-card-attachments {
-    grid-row: 1 / -1;
+  .corso-card-layout--with-sidebar:not(:has(.corso-card-image)) .corso-card-sidebar {
     border-left: 3px solid var(--sns-line, #d9e5e8);
     padding-left: 24px;
-  }
-
-  .corso-card-layout--with-sidebar:has(.corso-card-image):not(:has(.corso-card-attachments)) .corso-card-main {
-    grid-row: 1;
   }
 }
 

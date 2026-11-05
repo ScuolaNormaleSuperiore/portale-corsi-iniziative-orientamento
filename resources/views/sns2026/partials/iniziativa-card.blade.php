@@ -1,5 +1,7 @@
 {{-- Card iniziativa (layout_2026_10_07 activityCard). Variabile: $iniziativa (Iniziativa). --}}
 @php
+    use App\Services\FormatValues;
+
     $url = route('dettaglio-iniziativa', $iniziativa);
     $corso = $iniziativa->corsi->first(fn ($c) => (bool) $c->homepage)
         ?? $iniziativa->corsi->first();
@@ -10,9 +12,9 @@
     $abstract = '';
     if ($iniziativa->descrizione) {
         if (preg_match('/<p[^>]*>(.*?)<\/p>/is', $iniziativa->descrizione, $matches)) {
-            $abstract = trim(strip_tags($matches[1]));
+            $abstract = FormatValues::richTextExcerpt($matches[1]);
         } else {
-            $abstract = trim(strip_tags($iniziativa->descrizione));
+            $abstract = FormatValues::richTextExcerpt($iniziativa->descrizione);
         }
     }
 

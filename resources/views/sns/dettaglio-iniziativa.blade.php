@@ -2,6 +2,8 @@
 @section('content-body')
 
     @php
+        use App\Services\FormatValues;
+
         $kicker = $iniziativa->categorie->pluck('nome')->implode(' · ');
 
         $corsoImmagine = $iniziativa->corsi->first(fn ($c) => (bool) $c->homepage)
@@ -109,7 +111,7 @@
 
                             @if ($iniziativa->descrizione)
                                 <div class="iniziativa-description">
-                                    {!! $iniziativa->descrizione !!}
+                                    {!! FormatValues::cleanRichText($iniziativa->descrizione) !!}
                                 </div>
                             @endif
                         </section>

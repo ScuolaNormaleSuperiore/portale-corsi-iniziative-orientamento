@@ -12,7 +12,55 @@
     {{--    // }--}}
     {{--});--}}
 
+    function initCorsoDescriptionPanels() {
+        var collapsedHeight = 480;
+
+        document.querySelectorAll('[data-corso-description-panel]').forEach(function (panel) {
+            var content = panel.querySelector('.corso-card-description');
+            var toggle = panel.querySelector('.corso-card-description-toggle');
+            if (!content || !toggle) {
+                return;
+            }
+
+            var expandLabel = toggle.querySelector('[data-label-expand]');
+            var collapseLabel = toggle.querySelector('[data-label-collapse]');
+
+            function setCollapsed(collapsed) {
+                content.classList.toggle('is-collapsed', collapsed);
+                content.classList.toggle('is-expanded', !collapsed);
+                if (expandLabel) {
+                    expandLabel.hidden = !collapsed;
+                }
+                if (collapseLabel) {
+                    collapseLabel.hidden = collapsed;
+                }
+                toggle.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+            }
+
+            function syncToggle() {
+                content.classList.remove('is-collapsed', 'is-expanded');
+                var overflows = content.scrollHeight > collapsedHeight + 4;
+
+                if (!overflows) {
+                    toggle.hidden = true;
+                    return;
+                }
+
+                toggle.hidden = false;
+                setCollapsed(true);
+            }
+
+            toggle.addEventListener('click', function () {
+                setCollapsed(!content.classList.contains('is-collapsed'));
+            });
+
+            syncToggle();
+        });
+    }
+
     window.addEventListener('load', function () {
+        initCorsoDescriptionPanels();
+
         document.querySelectorAll('.newsletter-page-form')
             .forEach(function (form) {
                 form.addEventListener('submit', function (e) {
