@@ -158,8 +158,8 @@ trait CandidatoTrait
                 $hasManyType = $hasManyType . Str::studly($saveType);
             }
 
-            $hasManyInputs = $this->getHasManyInputs($hasManyKey,$input);
-            $this->$saveRelatedName($hasManyType, $hasManyKey, $hasManyValue, $hasManyInputs, $saveParams);
+            //$hasManyInputs = $this->getHasManyInputs($hasManyKey,$input);
+            $this->$saveRelatedName($hasManyType, $hasManyKey, $hasManyValue, Arr::get($input,$hasManyKey,[]), $saveParams);
         }
     }
 

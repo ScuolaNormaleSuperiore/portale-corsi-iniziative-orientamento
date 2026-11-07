@@ -4,13 +4,12 @@
     $value = old($field) ?: \Illuminate\Support\Arr::get($fieldData,'value');
     $referredData = old('scuola_referred_data') ?: \Illuminate\Support\Arr::get($fieldData,'referred_data');
     $referredDataFull = old('scuola_referred_data_full') ?:  \Illuminate\Support\Arr::get($fieldData,'referred_data_full');
+    $referredDataLabel = is_string($referredData) ? $referredData : '';
 @endphp
 <div class="d-flex justify-items-center gap-3">
     <div class="select-wrapper w-50 form-group-candidature" id="form-group-candidature-scuola_id">
         <label for="scuolaAutocomplete">Scuola*</label>
-        <select class="form-control" id="scuolaAutocomplete" title="Scegli una scuola"
-        >
-        </select>
+        <div id="scuolaAutocomplete-container"></div>
         <input type="hidden" value="{{$value}}" name="scuola_id" id="scuola_id"/>
     </div>
     <div class="w-50">
@@ -50,7 +49,10 @@
 </div>
 
 <script type="text/javascript">
-    document.addEventListener('DOMContentLoaded', function () {
+    window.addEventListener('load', function () {
+        if (typeof bootstrap === 'undefined' || !bootstrap.SelectAutocomplete) {
+            return;
+        }
 
         let status;
 
@@ -147,15 +149,17 @@
             }
         }
 
-        // And finally we can set up our accessible autocomplete
-        const element = document.getElementById("scuolaAutocomplete")
-        const id = 'scuolaAutocomplete'
-        new bootstrap.SelectAutocomplete(element, {
-
-            name: 'scuolaAutocomplete',
+        const container = document.getElementById('scuolaAutocomplete-container');
+        if (!container || container.dataset.scuolaAutocompleteInit) {
+            return;
+        }
+        container.dataset.scuolaAutocompleteInit = '1';
+        new bootstrap.SelectAutocomplete(container, {
+            id: 'scuolaAutocomplete',
             confirmOnBlur: false,
+            minLength: 2,
             showAllValues: true,
-            defaultValue: '{{$referredData}}',
+            defaultValue: @json($referredDataLabel),
             autoselect: false,
             showNoOptionsFound: false,
             dropdownArrow: () => '',

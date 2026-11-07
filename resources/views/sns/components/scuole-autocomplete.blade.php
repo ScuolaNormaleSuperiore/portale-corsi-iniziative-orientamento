@@ -2,8 +2,7 @@
     <div class="col-12 col-md-6 mt-5">
         <div class="select-wrapper">
             <label for="scuolaAutocomplete">La tua scuola</label>
-            <select class="form-control" id="scuolaAutocomplete" title="Scegli una scuola">
-            </select>
+            <div id="scuolaAutocomplete-container"></div>
             <input type="hidden" value="" name="scuola_id" id="scuola_id"/>
         </div>
     </div>
@@ -56,7 +55,10 @@
 </div>
 
 <script type="text/javascript">
-    document.addEventListener('DOMContentLoaded', function () {
+    window.addEventListener('load', function () {
+        if (typeof bootstrap === 'undefined' || !bootstrap.SelectAutocomplete) {
+            return;
+        }
 
         let status;
 
@@ -153,11 +155,13 @@
         }
 
         // And finally we can set up our accessible autocomplete
-        const element = document.getElementById("scuolaAutocomplete")
-        const id = 'scuolaAutocomplete'
-        new bootstrap.SelectAutocomplete(element, {
-
-            name: 'scuolaAutocomplete',
+        const container = document.getElementById('scuolaAutocomplete-container');
+        if (!container || container.dataset.scuolaAutocompleteInit) {
+            return;
+        }
+        container.dataset.scuolaAutocompleteInit = '1';
+        new bootstrap.SelectAutocomplete(container, {
+            id: 'scuolaAutocomplete',
             confirmOnBlur: false,
             minLength: 2,
             showAllValues: true,
