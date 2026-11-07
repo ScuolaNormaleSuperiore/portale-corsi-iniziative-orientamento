@@ -231,7 +231,7 @@
             }
 
             validate
-                .addField('#scuola_id', [
+                .addField('#register_scuola_id', [
                     {
                         rule: 'required',
                         errorMessage: 'Questo campo è richiesto'
