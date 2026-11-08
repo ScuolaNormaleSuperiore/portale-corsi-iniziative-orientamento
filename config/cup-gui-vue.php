@@ -34,8 +34,8 @@ return [
         ],
         'production' => [ // crea il file env per vite .env.production
             "VITE_APP_USE_API" => 1,
-            "VITE_APP_DINAMIC_CONF" => "/data/dynamic-conf.json",
-            "VITE_APP_DYNAMIC_ENV" => "/data/dynamic-conf.json",
+            //"VITE_APP_DINAMIC_CONF" => "/data/dynamic-conf.json",
+            //"VITE_APP_DYNAMIC_ENV" => "/data/dynamic-conf.json",
             "VITE_API_MENU" => "/api/app-menu",
             "VITE_MODE" => "prod",
             "VITE_APP_DEV_MENU" => 0,
