@@ -1410,3 +1410,35 @@ article.it-card .it-card-body .it-card-text,
     padding-right: 0;
   }
 }
+
+/* Pagina accesso (layout_2026 accesso.html) */
+.page-content .it-card.access-card {
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+.page-content .it-card.access-card .it-card-title {
+  font-size: 20px;
+  line-height: 24px;
+  font-weight: 600;
+  color: var(--sns-primary);
+  margin: 0 0 1rem;
+  padding: 0;
+}
+
+.page-content .it-card.access-card .it-card-body {
+  padding: 0;
+}
+
+.page-content .it-card.access-card .it-card-body h3 {
+  font-size: 32px;
+  line-height: 40px;
+  font-weight: 600;
+  margin: 0 0 1rem;
+}
+
+.page-content .it-card.access-card .it-card-body hr {
+  margin: 1.5rem 0;
+  border-color: var(--sns-line);
+}
