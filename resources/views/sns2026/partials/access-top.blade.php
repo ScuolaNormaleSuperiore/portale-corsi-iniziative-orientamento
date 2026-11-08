@@ -31,6 +31,18 @@
                                         </a>
                                     </li>
                                 @endif
+                                @if (in_array($ruolo ?? '', ['Studente', 'Scuola'], true))
+                                    <li>
+                                        <a class="dropdown-item list-item" href="{{ route('candidature') }}">
+                                            <span class="rounded-icon">
+                                                <svg class="icon icon-primary" aria-hidden="true">
+                                                    <use href="{{ Theme::url('svg/sprites.svg') }}#it-file"></use>
+                                                </svg>
+                                            </span>
+                                            <span>Gestisci candidature</span>
+                                        </a>
+                                    </li>
+                                @endif
                                 <li>
                                     <a class="dropdown-item list-item" href="/logout">
                                         <span class="rounded-icon">
