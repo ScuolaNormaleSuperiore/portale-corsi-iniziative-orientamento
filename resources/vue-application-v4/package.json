@@ -21,7 +21,6 @@
         "connect": "^3.7.0",
         "cupparis-primevue": "file:./cupparis-primevue",
         "esprima": "^4.0.1",
-        "file-system": "^2.2.2",
         "jquery": "^3.5.1",
         "mitt": "^3.0.1",
         "moment": "^2.29.4",
