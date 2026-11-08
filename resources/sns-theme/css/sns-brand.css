@@ -1411,6 +1411,213 @@ article.it-card .it-card-body .it-card-text,
   }
 }
 
+/* Area personale — elenco iniziative con azioni candidatura */
+.candidatura-iniziativa-item {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: 1px solid var(--sns-line, #d9e5e8);
+  border-radius: 4px;
+  background: #fff;
+  overflow: visible;
+  box-shadow: 0 2px 4px rgba(0, 90, 115, 0.08);
+}
+
+.candidatura-iniziativa-item__layout {
+  display: flex;
+  align-items: stretch;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.candidatura-iniziativa-item__card {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.candidature-iniziative-list .candidatura-iniziativa-item__card .it-card.activity-card {
+  height: 100%;
+  border: 0 !important;
+  border-radius: 0;
+  box-shadow: none !important;
+}
+
+.activity-card-scuola-footer {
+  width: 100%;
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1px solid var(--sns-line, #d9e5e8);
+  font-size: 15px;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.candidatura-iniziativa-item__actions {
+  flex: 0 0 220px;
+  max-width: 38%;
+  border-left: 1px solid var(--sns-line, #d9e5e8);
+  padding: 12px 16px 16px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  overflow: visible;
+}
+
+.candidatura-actions-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: 100%;
+}
+
+.candidatura-action-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-bottom: 1.25rem;
+}
+
+.candidatura-iniziativa-item__actions .cancella-candidatura-form {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.25rem;
+  margin-bottom: 0;
+}
+
+.candidatura-iniziativa-item__actions .delete-candidatura.candidatura-action-remove {
+  width: 66.666%;
+  max-width: 100%;
+  transition:
+    color 0.15s ease-in-out,
+    background-color 0.15s ease-in-out,
+    border-color 0.15s ease-in-out,
+    box-shadow 0.15s ease-in-out;
+}
+
+.candidatura-iniziativa-item__actions .delete-candidatura.candidatura-action-remove:hover,
+.candidatura-iniziativa-item__actions .delete-candidatura.candidatura-action-remove:focus-visible {
+  color: #fff;
+  background-color: var(--bs-danger, #cc334d);
+  border-color: var(--bs-danger, #cc334d);
+  box-shadow: 0 2px 4px rgba(204, 51, 77, 0.25);
+}
+
+.candidatura-iniziativa-item__actions .delete-candidatura.candidatura-action-remove:hover .icon.icon-danger,
+.candidatura-iniziativa-item__actions .delete-candidatura.candidatura-action-remove:focus-visible .icon.icon-danger,
+.candidatura-iniziativa-item__actions .delete-candidatura.candidatura-action-remove:hover .icon.icon-danger use,
+.candidatura-iniziativa-item__actions .delete-candidatura.candidatura-action-remove:focus-visible .icon.icon-danger use {
+  fill: #fff;
+  color: #fff;
+}
+
+.candidatura-iniziativa-item__actions .candidatura-action-new {
+  margin-top: 0.5rem;
+  transition:
+    color 0.15s ease-in-out,
+    background-color 0.15s ease-in-out,
+    border-color 0.15s ease-in-out,
+    box-shadow 0.15s ease-in-out;
+}
+
+.candidatura-iniziativa-item__actions .candidatura-action-new:hover,
+.candidatura-iniziativa-item__actions .candidatura-action-new:focus-visible {
+  color: #fff;
+  background-color: var(--bs-success, #008055);
+  border-color: var(--bs-success, #008055);
+  box-shadow: 0 2px 4px rgba(0, 128, 85, 0.25);
+}
+
+.candidatura-iniziativa-item__actions .btn {
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+
+.candidatura-iniziativa-item__actions .candidatura-action-btn {
+  position: relative;
+  overflow: visible;
+  margin-top: 0.35rem;
+}
+
+.candidatura-action-badge {
+  position: absolute;
+  top: -0.55rem;
+  right: -0.45rem;
+  left: auto;
+  margin: 0;
+  line-height: 1;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.candidatura-action-badge .badge {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  padding: 0.2em 0.55em;
+  box-shadow: 0 0 0 2px #fff;
+}
+
+.candidature-iniziative-grid > [class*="col-"] {
+  display: flex;
+}
+
+@media (max-width: 1199.98px) {
+  .candidatura-iniziativa-item__layout {
+    flex-direction: column;
+  }
+
+  .candidatura-iniziativa-item__actions {
+    flex: none;
+    max-width: none;
+    width: 100%;
+    border-left: 0;
+    border-top: 1px solid var(--sns-line, #d9e5e8);
+  }
+
+  .candidatura-actions-stack {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 1rem 1.5rem;
+  }
+
+  .candidatura-action-item {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    margin-bottom: 0;
+    flex: 0 1 auto;
+  }
+
+  .candidatura-iniziativa-item__actions .candidatura-action-btn,
+  .candidatura-iniziativa-item__actions .candidatura-action-new {
+    width: auto !important;
+    min-width: 11.5rem;
+    flex: 0 1 auto;
+  }
+
+  .candidatura-iniziativa-item__actions .cancella-candidatura-form {
+    justify-content: flex-start;
+    margin-top: 0;
+    width: auto;
+    flex: 0 0 auto;
+  }
+
+  .candidatura-iniziativa-item__actions .delete-candidatura.candidatura-action-remove {
+    width: auto;
+    min-width: 7.5rem;
+  }
+
+  .candidatura-iniziativa-item__actions .candidatura-action-new {
+    margin-top: 0;
+    flex: 1 0 100%;
+    width: 100% !important;
+    min-width: 0;
+  }
+}
+
 /* Pagina accesso (layout_2026 accesso.html) */
 .page-content .it-card.access-card {
   border: 0;

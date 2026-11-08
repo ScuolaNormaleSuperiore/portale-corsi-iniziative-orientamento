@@ -37,12 +37,22 @@
     }
 @endphp
 
+@php
+    $wrapInColumn = $wrapInColumn ?? true;
+    $columnClass = $columnClass ?? 'col-12 col-md-6 col-lg-4';
+    $scuolaCandidatureStats = $scuolaCandidatureStats ?? null;
+    $bare = $bare ?? false;
+    $cardSurfaceClass = $bare ? '' : 'rounded shadow-sm border';
+@endphp
+
+@if ($wrapInColumn)
 <div
-    class="col-12 col-md-6 col-lg-4 home-iniziativa-item"
+    class="{{ $columnClass }} home-iniziativa-item"
     data-categorie="{{ $iniziativa->categorie->pluck('id')->implode(',') }}"
     data-aperte="{{ $candidatureAperte ? '1' : '0' }}"
 >
-    <article class="it-card it-card-image it-card-height-full rounded shadow-sm border activity-card">
+@endif
+    <article class="it-card it-card-image it-card-height-full {{ $cardSurfaceClass }} activity-card">
         <h3 class="it-card-title">
             @if ($url)
                 <a href="{{ $url }}">{{ $iniziativa->titolo }}</a>
@@ -77,7 +87,7 @@
                 <p class="it-card-text activity-card-excerpt">{{ $abstract }}</p>
             @endif
         </div>
-        @if ($availability || $url)
+        @if ($availability || $url || $scuolaCandidatureStats)
             <footer class="it-card-footer activity-card-footer">
                 @if ($availability)
                     <div @class(['activity-availability', 'availability-' . $availability['state']])>
@@ -98,7 +108,21 @@
                         </svg>
                     </a>
                 @endif
+                @if ($scuolaCandidatureStats)
+                    <div class="activity-card-scuola-footer">
+                        <p class="mb-0">
+                            Candidature effettuate dalla scuola:
+                            <strong>{{ $scuolaCandidatureStats['count'] }}</strong>
+                        </p>
+                        <p class="mb-0">
+                            Candidature ancora disponibili per la scuola:
+                            <strong>{{ $scuolaCandidatureStats['disponibili'] }}</strong>
+                        </p>
+                    </div>
+                @endif
             </footer>
         @endif
     </article>
+@if ($wrapInColumn)
 </div>
+@endif
