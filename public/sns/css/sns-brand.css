@@ -3338,6 +3338,59 @@ article.it-card .it-card-body .it-card-text,
   }
 }
 
+/* Fascia candidature area personale (header, tutte le risoluzioni) */
+.candidature-access-bar-wrap {
+  background-color: #f4fafb;
+  border-bottom: 1px solid #d9e5e8;
+}
+
+.candidature-access-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem 1.25rem;
+  min-height: 44px;
+  padding: 0.5rem 0;
+}
+
+.candidature-access-bar-message {
+  margin: 0;
+  font-size: 15px;
+  line-height: 22px;
+  color: #425666;
+  text-align: right;
+}
+
+.candidature-access-bar .btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+@media (min-width: 576px) {
+  .candidature-access-bar .btn {
+    padding: 6px 14px;
+    font-size: 14px;
+    line-height: 20px;
+    min-height: 0;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .candidature-access-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .candidature-access-bar-message {
+    text-align: right;
+  }
+
+  .candidature-access-bar .btn {
+    width: 100%;
+  }
+}
+
 /* Pagina accesso (layout_2026 accesso.html) */
 .page-content .it-card.access-card {
   border: 0;

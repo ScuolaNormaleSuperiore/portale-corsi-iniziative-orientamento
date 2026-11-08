@@ -16,7 +16,6 @@
             </section>
         @endif
 
-
         @include('sns2026.partials.home-hero', ['copertina' => $copertina])
 
 

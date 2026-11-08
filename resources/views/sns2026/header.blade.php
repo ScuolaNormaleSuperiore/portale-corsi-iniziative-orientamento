@@ -4,6 +4,7 @@
 <header class="it-header-wrapper" id="header">
     @include('sns2026.header-slim')
     @include('sns2026.header-center')
+    @include('sns2026.partials.candidature-access-banner')
     @include('sns2026.header-navbar')
 </header>
 
