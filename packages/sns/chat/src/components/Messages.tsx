@@ -30,7 +30,7 @@ const Messages = ({ visibleHeight }: { visibleHeight: number | null }) => {
       className={clsx(
         'flex flex-col gap-2 lg:gap-4 w-full overflow-y-auto overflow-x-hidden messages-container pr-2 md:pr-4',
         {
-          'pr-0 md:pr-0 pt-3': isFloating,
+          'pr-0 md:pr-0 pt-3 pb-24': isFloating,
         },
       )}
       id="messages-container"

@@ -103,7 +103,7 @@ const ChatArea: FC<{
     >
       {isFloating && (
         <div className="sns-bot-link">
-          In alternativa, <a href="parla-con-noi.html">vai alla pagina “Parla con noi”</a>
+          In alternativa, <a href="/chat">vai alla pagina “Parla con noi”</a>
         </div>
       )}
       <div className="flex relative items-center container mx-auto max-w-screen-xl">
