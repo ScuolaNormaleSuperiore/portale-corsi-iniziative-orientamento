@@ -18,8 +18,8 @@ const FloatingMessage = ({ message }: { message: MessageType }) => {
   return (
     <section
       className={clsx('mb-2 flex gap-3 md:gap-4 items-center w-full', {
-        'ps-12 pe-4': isUserMessage,
-        'ps-4 pe-12': !isUserMessage,
+        'ps-12': isUserMessage,
+        'ps-3 pe-9': !isUserMessage,
       })}
       tabIndex={0}
       aria-labelledby={`message-${role}-${message.id}`}
@@ -33,7 +33,7 @@ const FloatingMessage = ({ message }: { message: MessageType }) => {
           'bg-white border-l-[#b8d9e2] border-l-4 border-[#d9e5e8] border-t border-r border-b': !isUserMessage,
         })}
       >
-        <div className="message-content flex items-center p-2 text-xs">
+        <div className="message-content flex items-center px-2 py-1.5 text-xs">
           {error && (
             <div className="w-10 mx-2">
               <Exclamation />
@@ -43,7 +43,7 @@ const FloatingMessage = ({ message }: { message: MessageType }) => {
             components={{
               p: ({ children }) => (
                 <p
-                  className={clsx('p-2', {
+                  className={clsx('p-2 text-[16px] leading-6', {
                     'text-red-700': error,
                   })}
                 >

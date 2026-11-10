@@ -95,7 +95,8 @@ const developmentRootAttributes: RootAttributes = {
   pageChatTitle: 'Parla con noi',
   questionsTitle: 'Prova a farmi queste domande...',
   firstAnswer:
-    'Benvenute e benvenuti al chatbot informativo dei Corsi di Orientamento della Scuola Normale Superiore! Siamo felici di fornirvi assistenza e informazioni per supportarvi nelle vostre scelte di studio e nel vostro percorso di orientamento. Qui potrete parlare con un sistema automatico progettato per rispondere alle vostre domande in modo rapido e pratico.',
+    // 'Benvenute e benvenuti al chatbot informativo dei Corsi di Orientamento della Scuola Normale Superiore! Siamo felici di fornirvi assistenza e informazioni per supportarvi nelle vostre scelte di studio e nel vostro percorso di orientamento. Qui potrete parlare con un sistema automatico progettato per rispondere alle vostre domande in modo rapido e pratico.',
+    'Ciao e benvenuto/a nel servizio informativo dei Corsi di Orientamento della Scuola Normale Superiore. Come posso aiutarti?',
   info: {
     items: [
       {

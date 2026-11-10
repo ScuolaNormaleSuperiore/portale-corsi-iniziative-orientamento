@@ -811,7 +811,7 @@ class FEController extends Controller
     }
 
     private function getChatConfig() {
-        $firstAnswer = 'Ciao e benvenuti e benvenute nel chatbot informativo dei Corsi di Orientamento della Scuola Normale Superiore! Sono qui per darti una mano con tutte le informazioni di cui hai bisogno per orientarti nelle tue scelte di studio. Fai pure le tue domande, e cercherò di risponderti in modo veloce e chiaro.';
+        $firstAnswer = 'Ciao e benvenuto/a nel servizio informativo dei Corsi di Orientamento della Scuola Normale Superiore. Come posso aiutarti?';
         try {
             $chatManifest     = file_get_contents(public_path('chat/manifest.json'));
             $chatManifestJSON = json_decode($chatManifest, true);
