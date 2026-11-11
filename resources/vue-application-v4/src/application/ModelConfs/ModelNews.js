@@ -255,7 +255,7 @@ export default () => {
                     ],
                     fieldsConfig : {
                         "contenuto_it" : {
-                            type : 'w-editor',
+                            type : 'w-tiptap',
                             layout : {
                                 colClass: 'col-span-12',
                             }

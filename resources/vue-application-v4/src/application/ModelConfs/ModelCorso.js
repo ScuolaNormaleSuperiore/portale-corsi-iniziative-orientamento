@@ -179,7 +179,7 @@ export default () => {
                 type : "w-input",
 			},
 			'descrizione' : {
-                type : "w-editor",
+                type : "w-tiptap",
                 htmlAttributes: {},
 				layout : {
 					colClass: 'col-span-12',

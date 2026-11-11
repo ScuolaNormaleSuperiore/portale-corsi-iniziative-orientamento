@@ -78,7 +78,7 @@ export default () => {
                 htmlAttributes: {},
 			},
 			'testo_it' : {
-                type : "w-editor",
+                type : "w-tiptap",
                 label: '',
                 layout: {
                     colClass: 'col-span-12'

@@ -154,7 +154,7 @@ export default () => {
                 type: "w-input",
             },
             'descrizione_it': {
-                type: "w-editor",
+                type: "w-tiptap",
                 layout: {
                     colClass: 'col-span-12'
                 }

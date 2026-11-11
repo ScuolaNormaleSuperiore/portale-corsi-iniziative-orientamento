@@ -184,7 +184,7 @@ export default () => {
                 inputType: 'number',
             },
 			'descrizione' : {
-                type : "w-editor",
+                type : "w-tiptap",
                 htmlAttributes: {},
                 layout: {
                     colClass: "col-span-12"

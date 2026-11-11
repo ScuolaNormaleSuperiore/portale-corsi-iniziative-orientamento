@@ -63,7 +63,7 @@ export default () => {
                     layout: { colClass: 'col-span-12' },
                 },
                 intro_it: {
-                    type: 'w-editor',
+                    type: 'w-tiptap',
                     label: 'Testo introduttivo',
                     divider: 'before',
                     dividerClass: 'text-primary-700 my-5',
@@ -176,7 +176,7 @@ export default () => {
                             },
                             eyebrow_it: { type: 'w-input', label: 'Eyebrow' },
                             titolo_it: { type: 'w-input', label: 'Titolo' },
-                            testo_it: { type: 'w-editor', label: 'Testo',
+                            testo_it: { type: 'w-tiptap', label: 'Testo',
                                 layout: { colClass: 'col-span-12' },
                             },
                             link_testo: { type: 'w-input', label: 'Testo link',

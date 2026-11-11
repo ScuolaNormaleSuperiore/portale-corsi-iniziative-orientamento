@@ -186,7 +186,7 @@ export default () => {
                 //domainValuesOrder : [],
             },
             'descrizione_it': {
-                type: 'w-editor',
+                type: 'w-tiptap',
                 layout: {
                     colClass: 'col-span-12',
                 }
