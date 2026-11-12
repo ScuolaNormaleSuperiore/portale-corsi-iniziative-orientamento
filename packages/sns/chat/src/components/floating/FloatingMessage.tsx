@@ -17,10 +17,7 @@ const FloatingMessage = ({ message }: { message: MessageType }) => {
 
   return (
     <section
-      className={clsx('mb-2 flex gap-3 md:gap-4 items-center w-full', {
-        // 'ps-12': isUserMessage,
-        // 'ps-3 pe-9': !isUserMessage,
-      })}
+      className="mb-2 flex gap-3 md:gap-4 items-center w-full"
       tabIndex={0}
       aria-labelledby={`message-${role}-${message.id}`}
     >
