@@ -73,25 +73,6 @@ const FloatingModal: FC<{ children: ReactNode; open: boolean; onClose: () => voi
     >
       {children}
     </div>
-    {/* <div className="sns-bot-link">
-      In alternativa, <a href="parla-con-noi.html">vai alla pagina “Parla con noi”</a>
-    </div>
-    <div className="sns-bot-foot">
-      <input
-        className="form-control"
-        type="text"
-        id="snsBotInput"
-        aria-label="Scrivi un messaggio"
-        placeholder="Scrivi un messaggio…"
-        autoComplete="off"
-        data-focus-mouse="false"
-      />
-      <button className="btn btn-primary" id="snsBotSend" aria-label="Invia">
-        <svg className="icon" aria-hidden="true">
-          <use href="#it-arrow-right"></use>
-        </svg>
-      </button>
-    </div> */}
   </div>
 );
 
