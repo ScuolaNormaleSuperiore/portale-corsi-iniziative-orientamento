@@ -70,8 +70,8 @@ const Input: React.FC = () => {
       <textarea
         id="chat-input"
         ref={textAreaRef}
-        className={clsx('w-full resize-none overflow-x-hidden min-h-10 caret-primary max-h-40 border border-gray', {
-          'px-4 py-2 ': !isFloating,
+        className={clsx('w-full resize-none overflow-x-hidden caret-primary max-h-40 border border-gray', {
+          'px-4 py-3 min-h-14': !isFloating,
           'p-2': isFloating,
         })}
         value={currentUserMessage}
