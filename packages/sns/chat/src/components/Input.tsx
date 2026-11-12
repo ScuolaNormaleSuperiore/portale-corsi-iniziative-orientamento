@@ -72,7 +72,7 @@ const Input: React.FC = () => {
         ref={textAreaRef}
         className={clsx('w-full resize-none overflow-x-hidden caret-primary max-h-40 border border-gray', {
           'px-4 py-3 min-h-14': !isFloating,
-          'p-2': isFloating,
+          'p-2 min-h-10': isFloating,
         })}
         value={currentUserMessage}
         onChange={handleSetCurrentMessage}
