@@ -1,4 +1,4 @@
-import { FC, ReactNode, useEffect, useState } from 'react';
+import { FC, ReactNode, useEffect, useRef, useState } from 'react';
 import '@rootStyles/design-tokens-italia.css';
 import '@rootStyles/bootstrap-italia.min.css';
 import './FloatingWidget.css';
@@ -87,6 +87,7 @@ export const FloatingWidget: FC<{ children: ReactNode }> = ({ children }) => {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const [nudgeIsOpen, setNudgeIsOpen] = useState(false);
+  const triggerRef = useRef<HTMLButtonElement>(null);
 
   const handleNudgeClose = () => {
     localStorage.setItem(NUDGE_STORAGE_KEY, '1');
@@ -96,6 +97,16 @@ export const FloatingWidget: FC<{ children: ReactNode }> = ({ children }) => {
   const handleNudgeClick = () => {
     setNudgeIsOpen(false);
     setOpen(true);
+  };
+
+  const handleModalClose = () => {
+    setOpen(false);
+
+    setTimeout(() => {
+      triggerRef.current?.focus({
+        focusVisible: true,
+      });
+    });
   };
 
   useEffect(() => {
@@ -122,10 +133,11 @@ export const FloatingWidget: FC<{ children: ReactNode }> = ({ children }) => {
   return (
     <>
       <FloatingSymbols />
-      <FloatingModal open={open} onClose={() => setOpen(false)}>
+      <FloatingModal open={open} onClose={handleModalClose}>
         {children}
       </FloatingModal>
       <button
+        ref={triggerRef}
         className={clsx('btn btn-primary assistant-launch d-flex gap-2 items-center fixed bottom-0 right-0 m-4', {
           invisible: open,
         })}
