@@ -1,7 +1,8 @@
-import { FC, ReactNode, useState } from 'react';
+import { FC, ReactNode, useEffect, useState } from 'react';
 import '@rootStyles/design-tokens-italia.css';
 import '@rootStyles/bootstrap-italia.min.css';
 import './FloatingWidget.css';
+import FloatingNudge from './FloatingNudge';
 
 const FloatingSymbols: FC = () => (
   <>
@@ -93,8 +94,33 @@ const FloatingModal: FC<{ children: ReactNode; open: boolean; onClose: () => voi
   </div>
 );
 
+const NUDGE_STORAGE_KEY = 'snsBotNudge';
+
 export const FloatingWidget: FC<{ children: ReactNode }> = ({ children }) => {
   const [open, setOpen] = useState(false);
+  const [nudgeIsOpen, setNudgeIsOpen] = useState(false);
+
+  useEffect(() => {
+    if (localStorage.getItem(NUDGE_STORAGE_KEY)) return;
+    setTimeout(() => {
+      setNudgeIsOpen(true);
+    }, 2000);
+
+    setTimeout(() => {
+      setNudgeIsOpen(false);
+    }, 11000);
+  }, []);
+
+  const handleNudgeClose = () => {
+    localStorage.setItem(NUDGE_STORAGE_KEY, '1');
+    setNudgeIsOpen(false);
+  };
+
+  const handleNudgeClick = () => {
+    setNudgeIsOpen(false);
+    setOpen(true);
+  };
+
   return (
     <>
       <FloatingSymbols />
@@ -113,6 +139,7 @@ export const FloatingWidget: FC<{ children: ReactNode }> = ({ children }) => {
         <FloatingIcon />
         <span>Hai una domanda?</span>
       </button>
+      <FloatingNudge isOpen={nudgeIsOpen} onClose={handleNudgeClose} onNudgeClick={handleNudgeClick} />
     </>
   );
 };
