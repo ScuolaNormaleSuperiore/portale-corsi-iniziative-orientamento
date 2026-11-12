@@ -18,8 +18,8 @@ const FloatingMessage = ({ message }: { message: MessageType }) => {
   return (
     <section
       className={clsx('mb-2 flex gap-3 md:gap-4 items-center w-full', {
-        'ps-12': isUserMessage,
-        'ps-3 pe-9': !isUserMessage,
+        // 'ps-12': isUserMessage,
+        // 'ps-3 pe-9': !isUserMessage,
       })}
       tabIndex={0}
       aria-labelledby={`message-${role}-${message.id}`}
@@ -27,13 +27,14 @@ const FloatingMessage = ({ message }: { message: MessageType }) => {
       <span id={`message-${role}-${message.id}`} className="sr-only">
         {`${isUserMessage ? t('chat.user.sr') : t('chat.assistant.sr')} ${new Date(message.date).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}: ${plainMessageContent.slice(0, 150)}${plainMessageContent.length > 150 ? '...' : ''}`}
       </span>
-      <div
-        className={clsx('flex flex-col w-full overflow-hidden rounded-md ', {
-          'bg-primary text-white': isUserMessage,
-          'bg-white border-l-[#b8d9e2] border-l-4 border-[#d9e5e8] border-t border-r border-b': !isUserMessage,
-        })}
-      >
-        <div className="message-content flex items-center px-2 py-1.5 text-xs">
+      <div className={clsx('flex flex-col w-full overflow-hidden')}>
+        <div
+          className={clsx('message-content flex items-center px-2 py-1.5 text-xs rounded-md ', {
+            'ms-12 bg-primary text-white': isUserMessage,
+            'ms-3 me-9 bg-white border-l-[#b8d9e2] border-l-4 border-[#d9e5e8] border-t border-r border-b':
+              !isUserMessage,
+          })}
+        >
           {error && (
             <div className="w-10 mx-2">
               <Exclamation />
