@@ -140,7 +140,7 @@ const developmentRootAttributes: RootAttributes = {
       },
     ],
   },
-  isFloating: false,
+  isFloating: true,
   // faqs: {
   // 	title: 'Qualche argomento di cui posso parlarti:',
   // 	questions: [

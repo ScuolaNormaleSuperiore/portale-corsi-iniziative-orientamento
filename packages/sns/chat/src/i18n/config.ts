@@ -57,6 +57,19 @@ i18n.use(initReactI18next).init({
           },
           sr: 'Collassa o espandi la sidebar dei contatti',
         },
+        floating: {
+          link: ['In alternativa', 'vai alla pagina “Parla con noi'],
+          trigger: { label: 'Apri l’assistente orientamento', text: 'Hai una domanda?' },
+          nudge: {
+            close: 'Chiudi',
+            heading: "Ciao! Sono l'assistente OrientaMenti",
+            description: 'Posso aiutarti con corsi, scadenze e candidature. Scrivimi quando vuoi.',
+          },
+          modal: {
+            title: 'Assistente Orientamento',
+            subtitle: 'Di solito risponde subito',
+          },
+        },
       },
     },
     en: {
@@ -106,6 +119,19 @@ i18n.use(initReactI18next).init({
             },
           },
           sr: 'Collapse or expand the contacts sidebar',
+        },
+        floating: {
+          link: ['Alternatively', 'go to the “Talk to us” page'],
+          trigger: { label: 'Open the orientation assistant', text: 'Do you have a question?' },
+          nudge: {
+            close: 'Close',
+            heading: "Hi! I'm the OrientaMenti assistant",
+            description: 'I can help you with courses, deadlines and applications. Message me anytime.',
+          },
+          modal: {
+            title: 'Orientation Assistant',
+            subtitle: 'Usually replies immediately',
+          },
         },
       },
     },

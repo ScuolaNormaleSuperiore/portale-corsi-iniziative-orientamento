@@ -15,6 +15,7 @@ import clsx from 'clsx';
 import './App.css';
 import { FloatingWidget } from '@components/floating/FloatingWidget';
 import FloatingSend from '@components/floating/FloatingSend';
+import FloatingPageLink from '@components/floating/FloatingPageLink';
 
 const DevHeader: FC = () => (
   <>
@@ -101,11 +102,7 @@ const ChatArea: FC<{
         'px-3 py-3 md:px-12 md:py-6': !isFloating,
       })}
     >
-      {isFloating && (
-        <div className="sns-bot-link">
-          In alternativa, <a href="/chat">vai alla pagina “Parla con noi”</a>
-        </div>
-      )}
+      {isFloating && <FloatingPageLink />}
       <div className="flex relative items-center container mx-auto max-w-screen-xl">
         <Input />
         {!isFloating && <Send />}

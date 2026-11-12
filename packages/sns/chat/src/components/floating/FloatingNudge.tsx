@@ -1,11 +1,13 @@
 import clsx from 'clsx';
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 
 const FloatingNudge: React.FC<{ isOpen: boolean; onClose: () => void; onNudgeClick: () => void }> = ({
   isOpen,
   onClose,
   onNudgeClick,
 }) => {
+  const { t } = useTranslation();
   return (
     <div
       className={clsx('sns-bot-nudge', {
@@ -15,7 +17,7 @@ const FloatingNudge: React.FC<{ isOpen: boolean; onClose: () => void; onNudgeCli
     >
       <button
         className="x"
-        aria-label="Chiudi"
+        aria-label={t('floating.nudge.close')}
         onClick={(ev) => {
           ev.preventDefault();
           ev.stopPropagation();
@@ -24,8 +26,8 @@ const FloatingNudge: React.FC<{ isOpen: boolean; onClose: () => void; onNudgeCli
       >
         &times;
       </button>
-      <b>Ciao! Sono l&apos;assistente OrientaMenti</b>
-      <p>Posso aiutarti con corsi, scadenze e candidature. Scrivimi quando vuoi.</p>
+      <b>{t('floating.nudge.heading')}</b>
+      <p>{t('floating.nudge.description')}</p>
     </div>
   );
 };

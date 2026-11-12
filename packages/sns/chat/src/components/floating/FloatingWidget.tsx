@@ -4,6 +4,7 @@ import '@rootStyles/bootstrap-italia.min.css';
 import './FloatingWidget.css';
 import FloatingNudge from './FloatingNudge';
 import clsx from 'clsx';
+import { useTranslation } from 'react-i18next';
 
 const FloatingSymbols: FC = () => (
   <>
@@ -36,49 +37,54 @@ const FloatingModal: FC<{ children: ReactNode; open: boolean; onClose: () => voi
   children,
   open,
   onClose,
-}) => (
-  <div
-    className={`sns-bot-panel ${open && 'open'}`}
-    id="snsBotPanel"
-    role="region"
-    aria-label="Assistente Orientamento"
-  >
-    <div className="sns-bot-head">
-      <span className="avatar">
-        <svg className="icon" aria-hidden="true">
-          <use href="#it-comment"></use>
-        </svg>
-      </span>
-      <div className="t">
-        <div className="n">Assistente Orientamento</div>
-        <div className="s">
-          <span className="d"></span> Di solito risponde subito
-        </div>
-      </div>
-      <button className="close" aria-label="Chiudi" data-focus-mouse="false" onClick={onClose}>
-        <svg className="icon" aria-hidden="true">
-          <use href="#it-close-big"></use>
-        </svg>
-      </button>
-    </div>
+}) => {
+  const { t } = useTranslation();
+
+  return (
     <div
-      className="sns-bot-body"
-      id="snsBotBody"
-      tabIndex={0}
-      role="log"
-      aria-live="polite"
-      aria-relevant="additions"
-      aria-label="Conversazione"
-      data-focus-mouse="false"
+      className={`sns-bot-panel ${open && 'open'}`}
+      id="snsBotPanel"
+      role="region"
+      aria-label={t('floating.modal.title')}
     >
-      {children}
+      <div className="sns-bot-head">
+        <span className="avatar">
+          <svg className="icon" aria-hidden="true">
+            <use href="#it-comment"></use>
+          </svg>
+        </span>
+        <div className="t">
+          <div className="n">{t('floating.modal.title')}</div>
+          <div className="s">
+            <span className="d"></span> {t('floating.modal.subtitle')}
+          </div>
+        </div>
+        <button className="close" aria-label="Chiudi" data-focus-mouse="false" onClick={onClose}>
+          <svg className="icon" aria-hidden="true">
+            <use href="#it-close-big"></use>
+          </svg>
+        </button>
+      </div>
+      <div
+        className="sns-bot-body"
+        id="snsBotBody"
+        tabIndex={0}
+        role="log"
+        aria-live="polite"
+        aria-relevant="additions"
+        aria-label="Conversazione"
+        data-focus-mouse="false"
+      >
+        {children}
+      </div>
     </div>
-  </div>
-);
+  );
+};
 
 const NUDGE_STORAGE_KEY = 'snsBotNudge';
 
 export const FloatingWidget: FC<{ children: ReactNode }> = ({ children }) => {
+  const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const [nudgeIsOpen, setNudgeIsOpen] = useState(false);
 
@@ -126,12 +132,12 @@ export const FloatingWidget: FC<{ children: ReactNode }> = ({ children }) => {
         data-open-chatbot=""
         aria-controls="snsBotPanel"
         aria-expanded={!!open}
-        aria-label="Apri l’assistente orientamento"
+        aria-label={t('floating.trigger.label')}
         data-focus-mouse={!!open}
         onClick={() => setOpen(true)}
       >
         <FloatingIcon />
-        <span>Hai una domanda?</span>
+        <span>{t('floating.trigger.text')}</span>
       </button>
       <FloatingNudge isOpen={nudgeIsOpen} onClose={handleNudgeClose} onNudgeClick={handleNudgeClick} />
     </>
