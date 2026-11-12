@@ -3,6 +3,7 @@ import '@rootStyles/design-tokens-italia.css';
 import '@rootStyles/bootstrap-italia.min.css';
 import './FloatingWidget.css';
 import FloatingNudge from './FloatingNudge';
+import clsx from 'clsx';
 
 const FloatingSymbols: FC = () => (
   <>
@@ -100,6 +101,16 @@ export const FloatingWidget: FC<{ children: ReactNode }> = ({ children }) => {
   const [open, setOpen] = useState(false);
   const [nudgeIsOpen, setNudgeIsOpen] = useState(false);
 
+  const handleNudgeClose = () => {
+    localStorage.setItem(NUDGE_STORAGE_KEY, '1');
+    setNudgeIsOpen(false);
+  };
+
+  const handleNudgeClick = () => {
+    setNudgeIsOpen(false);
+    setOpen(true);
+  };
+
   useEffect(() => {
     if (localStorage.getItem(NUDGE_STORAGE_KEY)) return;
     setTimeout(() => {
@@ -111,15 +122,15 @@ export const FloatingWidget: FC<{ children: ReactNode }> = ({ children }) => {
     }, 11000);
   }, []);
 
-  const handleNudgeClose = () => {
-    localStorage.setItem(NUDGE_STORAGE_KEY, '1');
-    setNudgeIsOpen(false);
-  };
-
-  const handleNudgeClick = () => {
-    setNudgeIsOpen(false);
-    setOpen(true);
-  };
+  useEffect(() => {
+    const close = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setOpen(false);
+      }
+    };
+    window.addEventListener('keydown', close);
+    return () => window.removeEventListener('keydown', close);
+  }, []);
 
   return (
     <>
@@ -128,7 +139,9 @@ export const FloatingWidget: FC<{ children: ReactNode }> = ({ children }) => {
         {children}
       </FloatingModal>
       <button
-        className="btn btn-primary assistant-launch d-flex gap-2 items-center fixed bottom-0 right-0 m-4"
+        className={clsx('btn btn-primary assistant-launch d-flex gap-2 items-center fixed bottom-0 right-0 m-4', {
+          invisible: open,
+        })}
         data-open-chatbot=""
         aria-controls="snsBotPanel"
         aria-expanded={!!open}
