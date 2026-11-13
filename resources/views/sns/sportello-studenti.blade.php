@@ -28,6 +28,10 @@
                 </div>
             @endif
         </div>
+
+        @include('sns2026.partials.floating-chat', [
+            'config' => $chatConfig
+        ])
     </div>
 
 @stop

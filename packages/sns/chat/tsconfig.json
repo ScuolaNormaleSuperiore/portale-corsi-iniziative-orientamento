@@ -26,7 +26,8 @@
 			"@utils/*": ["utils/*"],
 			"@atoms/*": ["atoms/*"],
 			"@store/*": ["store/*"],
-			"@assets/*": ["assets/*"]
+			"@assets/*": ["assets/*"],
+			"@rootStyles/*": ["../../../../public/sns/css/*"]
 		}
 	},
 	"include": ["src"],

@@ -263,13 +263,15 @@ class FEController extends Controller
             }
         }
 
+        $chatConfig = $this->getChatConfig();
+
         $breadcrumbs = [
             'Home'                             => '/',
             'Sportello da studente a studente' => '#',
         ];
         $headTitle = 'Sportello da studente a studente';
 
-        return view('sportello-studenti', compact('descrizione', 'classiCards', 'breadcrumbs', 'headTitle'));
+        return view('sportello-studenti', compact('descrizione', 'classiCards', 'breadcrumbs', 'headTitle', 'chatConfig'));
     }
 
     public function orientamento(Request $request)
@@ -811,5 +813,26 @@ class FEController extends Controller
             'chatTitle'              => $chatTitle,
             'headTitle'              => "Parla con noi",
         ]);
+    }
+
+    private function getChatConfig() {
+        $firstAnswer = 'Ciao e benvenuto/a nel servizio informativo dei Corsi di Orientamento della Scuola Normale Superiore. Come posso aiutarti?';
+        try {
+            $chatManifest     = file_get_contents(public_path('chat/manifest.json'));
+            $chatManifestJSON = json_decode($chatManifest, true);
+            $JSAssets         = $chatManifestJSON['entries']['index']['initial']['js'] ?? [];
+            $CSSAssets        = $chatManifestJSON['entries']['index']['initial']['css'] ?? [];
+        } catch (\Throwable $th) {
+            $JSAssets  = [];
+            $CSSAssets = [];
+        }
+
+        return [
+            'firstAnswer' => $firstAnswer,
+            'assets' => [
+                'js' => $JSAssets,
+                'css' => $CSSAssets,
+            ]
+        ];
     }
 }
