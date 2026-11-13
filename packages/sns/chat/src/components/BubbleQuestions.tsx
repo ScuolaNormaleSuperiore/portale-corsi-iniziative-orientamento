@@ -40,14 +40,6 @@ const BubbleQuestions: React.FC = () => {
 
     if (QUESTIONS_API_ENDPOINT) {
       fetchQuestions();
-    } else {
-      setQuestions(
-        [
-          'Quali sono gli obiettivi dei corsi di orientamento?',
-          'Come e quando posso candidarmi ai corsi residenziali?',
-          'Come funziona lo Sportello da studente a studente?',
-        ].map((text, i) => ({ id: `question-${i}`, text })),
-      );
     }
   }, []);
 
