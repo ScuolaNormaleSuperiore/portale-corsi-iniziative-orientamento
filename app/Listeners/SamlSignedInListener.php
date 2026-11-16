@@ -155,17 +155,24 @@ class SamlSignedInListener
         if (!Auth::user()->hasVerifiedEmail()) {
             Log::info('Mail non verificata??');
 
-            Session::flash('redirect_url', route('verification.notice'));
+            $this->flashIntendedRedirect(route('verification.notice'));
             return;
         }
 
         if (auth_is_admin()) {
-            Session::flash('redirect_url', '/dashboard');
+            $this->flashIntendedRedirect('/dashboard');
             return;
         }
         Log::info('Redirect...');
 
-        Session::flash('redirect_url', RouteServiceProvider::CANDIDATURE);
-        return;
+        $this->flashIntendedRedirect(RouteServiceProvider::CANDIDATURE);
+    }
+
+    /**
+     * Stesso comportamento di redirect()->intended($default) nel login classico.
+     */
+    protected function flashIntendedRedirect(string $default): void
+    {
+        Session::flash('redirect_url', Session::pull('url.intended', $default));
     }
 }
