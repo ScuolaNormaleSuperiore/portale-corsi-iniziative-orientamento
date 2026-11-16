@@ -50,6 +50,7 @@ class PaginaLaNormaleTableSeeder extends Seeder
             'Hero' => 'hero.jpg',
             'Sezione 1' => 'vivere.jpg',
             'Sezione 2' => 'ricerca.jpg',
+            'Sezione 3' => 'missione.jpg',
         ];
 
         if ($saved) {
@@ -103,6 +104,16 @@ class PaginaLaNormaleTableSeeder extends Seeder
                     'link' => '/orientamento',
                     'layout' => PaginaLaNormaleSezione::LAYOUT_IMAGE_TEXT,
                     'ordine' => 2,
+                ],
+                [
+                    'codice' => 'Sezione 3',
+                    'eyebrow_it' => 'Terza Missione',
+                    'titolo_it' => 'Terza Missione',
+                    'testo_it' => '...',
+//                    'link_testo' => 'Scopri le attività di orientamento',
+//                    'link' => '/orientamento',
+                    'layout' => PaginaLaNormaleSezione::LAYOUT_TEXT_IMAGE,
+                    'ordine' => 3,
                 ],
             ]);
         }

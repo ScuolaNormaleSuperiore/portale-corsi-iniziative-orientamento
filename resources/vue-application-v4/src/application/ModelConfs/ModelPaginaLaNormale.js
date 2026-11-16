@@ -152,7 +152,7 @@ export default () => {
                     dividerContentClass: 'font-bold border-1 p-2',
                     dividerContent: 'Sezioni con immagine',
                     removeItems: false,
-                    limit: 2,
+                    limit: 3,
                     limitMessage: '',
                     hasmanyConf: {
                         langContext: 'pagina_la_normale.fields.sezioni',
@@ -224,7 +224,7 @@ export default () => {
                     dividerClass: 'text-primary-700 my-5',
                     dividerContentClass: 'font-bold border-1 p-2',
                     dividerContent: 'Immagini (hero e sezioni)',
-                    limit: 3,
+                    limit: 4,
                     removeItems: false,
                     limitMessage: '',
                     hasmanyConf: {

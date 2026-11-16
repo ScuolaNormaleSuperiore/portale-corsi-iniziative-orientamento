@@ -68,6 +68,9 @@
                 @include('sns2026.partials.sezione-feature', compact('sezione', 'pagina'))
             @endforeach
 
+            @foreach ($pagina->sezioni()->where('codice','Sezione 3')->get() as $sezione)
+                @include('sns2026.partials.sezione-feature', compact('sezione', 'pagina'))
+            @endforeach
 
             <section class="section section-tinted">
                     <div class="container">
