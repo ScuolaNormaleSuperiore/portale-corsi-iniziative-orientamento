@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Models\Impostazioni;
 use App\Models\Orario;
 use App\Models\Pagina;
 use App\Models\PaginaOrientamento;
@@ -152,6 +153,7 @@ class AppServiceProvider extends ServiceProvider
             }
 
             $view->with('orientamentoFooterArray', $orientamentoFooterArray);
+            $view->with('impostazioni', Impostazioni::current());
             $view->with('orariOperatoriLabels', Orario::getOrariSettimanaLabels('operatori'));
                     $view->with('validBt',Session::get('sanctum_token'));
                     $view->with('basicAuth',base64_encode(env('VITE_HTTP_BASIC_AUTH')));

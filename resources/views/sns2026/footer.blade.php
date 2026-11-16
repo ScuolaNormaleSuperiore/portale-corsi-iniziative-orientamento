@@ -1,8 +1,16 @@
 {{-- Footer layout 2026: newsletter, partner, footer BI. --}}
+@php
+    $mediaPolicyUrl = filled($impostazioni->media_policy_url ?? null)
+        ? $impostazioni->media_policy_url
+        : '/pagina/media-policy';
+    $mediaPolicyIsExternal = filled($impostazioni->media_policy_url ?? null);
+@endphp
 @if (! request()->routeIs('newsletter'))
     @include('sns2026.partials.footer-newsletter-band')
 @endif
-@include('sns2026.partials.footer-partners')
+@if ($impostazioni->fascia_partner_attiva ?? true)
+    @include('sns2026.partials.footer-partners')
+@endif
 
 <footer class="it-footer sns-footer" id="footer">
     <div class="it-footer-main">
@@ -86,7 +94,11 @@
         <div class="container">
             <ul class="it-footer-small-prints-list list-inline mb-0 d-flex flex-column flex-md-row">
                 <li class="list-inline-item">
-                    <a href="/pagina/media-policy" title="Media Policy">Media policy</a>
+                    <a
+                        href="{{ $mediaPolicyUrl }}"
+                        title="Media Policy"
+                        @if ($mediaPolicyIsExternal) target="_blank" rel="noopener noreferrer" @endif
+                    >Media policy</a>
                 </li>
                 <li class="list-inline-item">
                     <a href="/pagina/privacy-policy" title="Privacy Policy">Privacy policy</a>

@@ -6,6 +6,12 @@ return [
             'id' => [],
             'news_attive' => [],
             'eventi_attivi' => [],
+            'hero_overlay_opacity' => [],
+            'hero_la_normale_overlay_opacity' => [],
+            'brand_titolo' => [],
+            'brand_tagline' => [],
+            'fascia_partner_attiva' => [],
+            'media_policy_url' => [],
         ],
     ],
     'search' => [
@@ -25,6 +31,7 @@ return [
         'fields' => [
             'news_attive' => [],
             'eventi_attivi' => [],
+            'fascia_partner_attiva' => [],
             'id' => [],
         ],
         'relations' => [],
@@ -43,6 +50,20 @@ return [
                 'nulloption' => false,
                 'default' => 1,
             ],
+            'hero_overlay_opacity' => [
+                'default' => 45,
+            ],
+            'hero_la_normale_overlay_opacity' => [
+                'default' => 68,
+            ],
+            'brand_titolo' => [],
+            'brand_tagline' => [],
+            'fascia_partner_attiva' => [
+                'options' => 'boolean',
+                'nulloption' => false,
+                'default' => 1,
+            ],
+            'media_policy_url' => [],
         ],
         'relations' => [],
         'params' => [],

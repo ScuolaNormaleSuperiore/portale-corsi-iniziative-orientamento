@@ -1253,8 +1253,9 @@ article.it-card .it-card-body .it-card-text,
   letter-spacing: -0.02em;
 }
 
+.home-hero.it-hero-wrapper.it-overlay.it-dark .img-responsive-wrapper::after,
 .school-page-hero .it-hero-wrapper.it-overlay.it-dark .img-responsive-wrapper::after {
-  background: rgba(23, 50, 77, 0.68);
+  background: rgba(23, 50, 77, var(--sns-hero-overlay-opacity, 0.45));
 }
 
 .school-page-hero .img-responsive-wrapper img {

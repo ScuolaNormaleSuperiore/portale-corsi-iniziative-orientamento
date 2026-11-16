@@ -846,8 +846,9 @@ body a:any-link:hover .icon {
   max-width: 720px;
 }
 
-.hero-with-caption.it-hero-wrapper.it-overlay.it-dark .img-responsive-wrapper::after {
-  background: rgba(23, 50, 77, 0.68);
+.home-hero.it-hero-wrapper.it-overlay.it-dark .img-responsive-wrapper::after,
+.school-page-hero .it-hero-wrapper.it-overlay.it-dark .img-responsive-wrapper::after {
+  background: rgba(23, 50, 77, var(--sns-hero-overlay-opacity, 0.45));
 }
 
 .hero-with-caption .hero-credit-section {
@@ -1635,10 +1636,6 @@ article.it-card .it-card-body .it-card-text,
   line-height: 64px;
   margin: 0;
   letter-spacing: -0.02em;
-}
-
-.school-page-hero .it-hero-wrapper.it-overlay.it-dark .img-responsive-wrapper::after {
-  background: rgba(23, 50, 77, 0.68);
 }
 
 .school-page-hero .img-responsive-wrapper img {

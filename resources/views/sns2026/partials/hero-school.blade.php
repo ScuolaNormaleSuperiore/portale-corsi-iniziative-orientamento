@@ -4,10 +4,15 @@
 --}}
 @php
     $breadcrumbItems = $breadcrumbItems ?? ['La Normale'];
+    $heroOverlayPercent = max(0, min(100, (int) ($impostazioni->hero_la_normale_overlay_opacity ?? 68)));
+    $heroOverlayOpacity = $heroOverlayPercent / 100;
 @endphp
 
 <header class="school-page-hero">
-    <section class="it-hero-wrapper it-dark it-overlay">
+    <section
+        class="it-hero-wrapper it-dark it-overlay"
+        style="--sns-hero-overlay-opacity: {{ $heroOverlayOpacity }}"
+    >
         <div class="img-responsive-wrapper">
             <div class="img-responsive">
                 <div class="img-wrapper">

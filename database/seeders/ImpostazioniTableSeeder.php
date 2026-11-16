@@ -14,6 +14,12 @@ class ImpostazioniTableSeeder extends Seeder
         $impostazioni->fill([
             'news_attive' => 1,
             'eventi_attivi' => 1,
+            'hero_overlay_opacity' => 45,
+            'hero_la_normale_overlay_opacity' => 68,
+            'brand_titolo' => null,
+            'brand_tagline' => null,
+            'fascia_partner_attiva' => 1,
+            'media_policy_url' => null,
         ])->save();
     }
 }

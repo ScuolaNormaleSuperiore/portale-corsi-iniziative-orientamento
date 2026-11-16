@@ -14,12 +14,18 @@
     $hasCaption = filled($heroCaption);
     $hasHeroActions = ($heroCtaPrimaryText && $heroCtaPrimaryLink)
         || ($heroCtaSecondaryText && $heroCtaSecondaryLink);
+
+    $heroOverlayPercent = max(0, min(100, (int) ($impostazioni->hero_overlay_opacity ?? 45)));
+    $heroOverlayOpacity = $heroOverlayPercent / 100;
 @endphp
 
-<section @class([
-    'it-hero-wrapper it-dark it-overlay',
-    'hero-with-caption' => $hasCaption,
-])>
+<section
+    @class([
+        'it-hero-wrapper it-dark it-overlay home-hero',
+        'hero-with-caption' => $hasCaption,
+    ])
+    style="--sns-hero-overlay-opacity: {{ $heroOverlayOpacity }}"
+>
     <div class="img-responsive-wrapper">
         <div class="img-responsive">
             <div class="img-wrapper">

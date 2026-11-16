@@ -21,6 +21,9 @@ class Impostazioni extends Breeze
     protected $casts = [
         'news_attive' => 'boolean',
         'eventi_attivi' => 'boolean',
+        'fascia_partner_attiva' => 'boolean',
+        'hero_overlay_opacity' => 'integer',
+        'hero_la_normale_overlay_opacity' => 'integer',
     ];
 
     public static $relationsData = [];
@@ -45,6 +48,12 @@ class Impostazioni extends Breeze
                 'id' => 1,
                 'news_attive' => 1,
                 'eventi_attivi' => 1,
+                'hero_overlay_opacity' => 45,
+                'hero_la_normale_overlay_opacity' => 68,
+                'brand_titolo' => null,
+                'brand_tagline' => null,
+                'fascia_partner_attiva' => 1,
+                'media_policy_url' => null,
                 'created_at' => $now,
                 'updated_at' => $now,
             ]);
