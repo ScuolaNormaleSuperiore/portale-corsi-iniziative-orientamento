@@ -18,7 +18,7 @@
         ]
     ];
 ?>
-<div id="chat-container">
+<div id="chat-container" style="position: fixed; z-index: 6;">
     <div class="d-none" id="chat" data-is-floating="true" data-first-answer="{{ $config['firstAnswer'] }}"></div>
     <div id="chat-loader"
         style="width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; background-color: white; position: absolute; top: 0; left: 0; z-index: 10;">
