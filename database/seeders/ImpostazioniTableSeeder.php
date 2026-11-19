@@ -20,6 +20,7 @@ class ImpostazioniTableSeeder extends Seeder
             'brand_tagline' => null,
             'fascia_partner_attiva' => 1,
             'media_policy_url' => null,
+            'logo' => null,
         ])->save();
     }
 }

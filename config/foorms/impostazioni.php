@@ -12,6 +12,7 @@ return [
             'brand_tagline' => [],
             'fascia_partner_attiva' => [],
             'media_policy_url' => [],
+            'logo' => [],
         ],
     ],
     'search' => [
@@ -38,6 +39,20 @@ return [
         'params' => [],
     ],
     'edit' => [
+        'actions' => [
+            'uploadfile' => [
+                'allowed_fields' => [
+                    'logo',
+                ],
+                'fields' => [
+                    'logo' => [
+                        'resource_type' => 'logo',
+                        'max_size' => '2000',
+                        'exts' => 'png,svg',
+                    ],
+                ],
+            ],
+        ],
         'fields' => [
             'id' => [],
             'news_attive' => [
@@ -64,6 +79,9 @@ return [
                 'default' => 1,
             ],
             'media_policy_url' => [],
+            'logo' => [
+                'save' => false,
+            ],
         ],
         'relations' => [],
         'params' => [],

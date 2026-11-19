@@ -12,7 +12,7 @@
     <a href="/">
         <img
             class="sns-logo"
-            src="{{ Theme::url('assets/logo_sns.png') }}"
+            src="{{ $impostazioni->getLogoUrl() }}"
             width="148"
             height="90"
             alt="Scuola Normale Superiore"

@@ -27,6 +27,7 @@ export default () => {
             actions: ['action-save', 'action-save-back', 'action-back'],
             fields: [
                 'id',
+                'logo',
                 'brand_titolo',
                 'brand_tagline',
                 'hero_overlay_opacity',
@@ -62,6 +63,22 @@ export default () => {
                     inputType: 'number',
                     label: 'Opacità overlay hero La Normale (%)',
                     help: 'Valore 0–100 per la pagina La Normale. Consigliato: 45–70 a seconda della foto.',
+                    layout: { colClass: 'col-span-12 md:col-span-6' },
+                },
+                logo: {
+                    type: 'w-upload-ajax',
+                    label: 'Logo portale',
+                    help: 'PNG o SVG, dimensioni consigliate 148×90 px. Se vuoto, resta il logo predefinito.',
+                    extensions: ['png', 'svg'],
+                    maxFileSize: '2M',
+                    ajaxFields: {
+                        field: 'logo',
+                        resource_type: 'logo',
+                    },
+                    modelName: 'impostazioni',
+                    previewConf: {
+                        iconSize: 'fa-3x',
+                    },
                     layout: { colClass: 'col-span-12 md:col-span-6' },
                 },
                 brand_titolo: {

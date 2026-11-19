@@ -10,8 +10,22 @@ namespace App\Services;
 
 use Illuminate\Support\Str;
 
-class UploadService  extends \Gecche\Cupparis\App\Services\UploadService
+class UploadService extends \Gecche\Cupparis\App\Services\UploadService
 {
+    protected function setUploadValidationRulesLogo($maxFileSize, $exts = null)
+    {
+        $allowedExts = $exts ?: 'png,svg';
+        $rules = [
+            'max:'.$maxFileSize,
+            'mimes:'.$allowedExts,
+        ];
+        $this->validationRules['logo'] = [
+            'file' => implode('|', $rules),
+        ];
+    }
 
-
+    public function getUrlLogo($tempFileName)
+    {
+        return '/downloadtemp/'.$tempFileName;
+    }
 }
