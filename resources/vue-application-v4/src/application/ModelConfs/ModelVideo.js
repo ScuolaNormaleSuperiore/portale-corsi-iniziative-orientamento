@@ -162,6 +162,7 @@ export default () => {
             'ordine',
             'homepage',
 
+            'fotos',
         ],
         fieldsConfig: {
             'attivo': {
@@ -191,8 +192,44 @@ export default () => {
                     colClass: 'col-span-12',
                 }
 
-            }
-
+            },
+            fotos : {
+                type :'w-hasmany',
+                hasmanyConf : {
+                    langContext : 'fotos.fields',
+                    fields : [
+                        'id','nome','resource','status'
+                    ],
+                    fieldsConfig : {
+                        resource : {
+                            type : 'w-upload-ajax',
+                            extensions : ['jpg','png'],
+                            //extensions : ['csv','xls'],
+                            maxFileSize : '2M',
+                            ajaxFields : {
+                                field : 'fotos|resource',
+                                resource_type : 'foto'
+                            },
+                            modelName : 'corso',
+                            previewConf:{
+                                iconSize:'fa-3x'
+                            },
+                            label: 'File',
+                        },
+                        status : {
+                            type: 'w-hidden',
+                        },
+                        id: {
+                            type: 'w-hidden',
+                        },
+                        nome : {
+                            type: 'w-input',
+                            label: 'Alt text'
+                        }
+                    }
+                },
+                limit: 1
+            },
         }
 
     },

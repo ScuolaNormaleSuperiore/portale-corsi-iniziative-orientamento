@@ -185,6 +185,12 @@ return [
                 "fields" => [
                     "nome_it" => [],
                 ]
+            ],
+            'fotos' => [
+                'fields' => [
+                    'id' => [],
+                    'resource' => [],
+                ]
             ]
         ],
         'params' => [
@@ -192,6 +198,25 @@ return [
         ],
     ],
     'edit' => [
+        'actions' => [
+            'uploadfile' => [
+                'allowed_fields' => [
+                    'fotos|resource',
+                ],
+                'fields' => [
+                    'fotos|resource' => [
+                        'resource_type' => 'foto',
+                        //'max_size' => '4M',
+                        'exts' => 'jpg,png',
+                    ],
+//                'thumb_url_file' => [
+//                    'resource_type' => 'foto',
+//                    //'max_size' => '4M',
+//                    'exts' => 'png,jpg',
+//                ],
+                ],
+            ],
+        ],
         'fields' => [
             "id" => [
 
@@ -242,7 +267,23 @@ return [
                 "savetype" => [
 
                 ]
-            ]
+            ],
+
+            "fotos" => [
+                "fields" => [
+                    'id' => [],
+                    'nome' => [],
+                    'descrizione' => [],
+                    'resource' => [],
+                    'ordine' => [],
+                ],
+                'orderKey' => 'ordine',
+
+                'beforeNewCallbackMethods' => ['setFieldsFromResource'],
+                'beforeUpdateCallbackMethods' => ['setFieldsFromResource'],
+                'afterNewCallbackMethods' => ['filesOps'],
+                'afterUpdateCallbackMethods' => ['filesOps'],
+            ],
         ],
         'params' => [
 

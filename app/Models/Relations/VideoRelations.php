@@ -13,6 +13,11 @@ trait VideoRelations
 
     }
 
+    public function fotos() {
+
+        return $this->morphMany('App\Models\Foto', 'mediable', null, null, null);
+
+    }
 
 
 }
