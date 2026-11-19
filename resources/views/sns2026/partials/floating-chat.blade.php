@@ -1,3 +1,23 @@
+<?php 
+    $firstAnswer = 'Ciao e benvenuto/a nel servizio informativo dei Corsi di Orientamento della Scuola Normale Superiore. Come posso aiutarti?';
+    try {
+        $chatManifest     = file_get_contents(public_path('chat/manifest.json'));
+        $chatManifestJSON = json_decode($chatManifest, true);
+        $JSAssets         = $chatManifestJSON['entries']['index']['initial']['js'] ?? [];
+        $CSSAssets        = $chatManifestJSON['entries']['index']['initial']['css'] ?? [];
+    } catch (\Throwable $th) {
+        $JSAssets  = [];
+        $CSSAssets = [];
+    }
+
+    $config = [
+        'firstAnswer' => $firstAnswer,
+        'assets' => [
+            'js' => $JSAssets,
+            'css' => $CSSAssets,
+        ]
+    ];
+?>
 <div id="chat-container">
     <div class="d-none" id="chat" data-is-floating="true" data-first-answer="{{ $config['firstAnswer'] }}"></div>
     <div id="chat-loader"
@@ -7,7 +27,6 @@
         </div>
     </div>
 </div>
-@section('extra-scripts')
 @foreach ($config['assets']['js'] as $asset)
 <script src="{{ $asset }}" defer></script>
 @endforeach
@@ -71,4 +90,3 @@
         }
     }
 </style>
-@endsection
