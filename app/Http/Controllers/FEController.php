@@ -33,6 +33,7 @@ use Illuminate\Support\Str;
 
 class FEController extends Controller
 {
+    private const VIDEO_SHOWCASE_LIMIT = 4;
     /**
      * Create a new controller instance.
      *
@@ -132,12 +133,9 @@ class FEController extends Controller
                 ->first()
             : null;
 
-        $video = Video::with('categoria')
-            ->where('attivo', 1)
-            ->where('homepage', 1)
-            ->orderBy('ordine', 'ASC')
-            ->limit(3)
-            ->get();
+        $videoShowcase = $this->getHomepageVideoShowcase();
+        $videoFeatured = $videoShowcase['featured'];
+        $videoPreviews = $videoShowcase['previews'];
 
         $copertina = Copertina::with('fotos')->find(1);
 
@@ -151,7 +149,8 @@ class FEController extends Controller
             'eventi',
             'eventoSpeciale',
             'avvisi',
-            'video',
+            'videoFeatured',
+            'videoPreviews',
             'feeds',
             'copertina',
             'homeIniziative',
@@ -603,15 +602,9 @@ class FEController extends Controller
         $filter = $request->get('q') ?: $request->get('filter');
         $categoriaSelected = $request->get('categoria') ?: $request->get('video-categoria');
 
-        $showcaseVideos = Video::with('categoria')
-            ->where('attivo', 1)
-            ->where('homepage', 1)
-            ->orderBy('ordine')
-            ->limit(4)
-            ->get();
-
-        $featured = $showcaseVideos->first();
-        $previews = $showcaseVideos->slice(1, 3)->values();
+        $videoShowcase = $this->getHomepageVideoShowcase();
+        $featured = $videoShowcase['featured'];
+        $previews = $videoShowcase['previews'];
 
         $items = $this->getArchivioItems($request, $filter, Video::class);
 
@@ -813,6 +806,22 @@ class FEController extends Controller
             'chatTitle'              => $chatTitle,
             'headTitle'              => "Parla con noi",
         ]);
+    }
+
+    /** @return array{featured: ?\App\Models\Video, previews: \Illuminate\Support\Collection} */
+    private function getHomepageVideoShowcase(): array
+    {
+        $showcaseVideos = Video::with('categoria')
+            ->where('attivo', 1)
+            ->where('homepage', 1)
+            ->orderBy('ordine', 'ASC')
+            ->limit(self::VIDEO_SHOWCASE_LIMIT)
+            ->get();
+
+        return [
+            'featured' => $showcaseVideos->first(),
+            'previews' => $showcaseVideos->slice(1, self::VIDEO_SHOWCASE_LIMIT - 1)->values(),
+        ];
     }
 
     private function getChatConfig() {

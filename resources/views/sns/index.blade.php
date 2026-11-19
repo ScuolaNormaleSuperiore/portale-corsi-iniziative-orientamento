@@ -70,7 +70,7 @@
 
 
         {{-- Video --}}
-        @if ($video->count() > 0)
+        @if ($videoFeatured)
             <section class="section section-tinted" id="video">
                 <div class="container">
                     <div class="section-head">
@@ -86,14 +86,10 @@
                             </svg>
                         </a>
                     </div>
-                    <div class="home-video-grid">
-                        @foreach ($video as $index => $singleVideo)
-                            @include('sns2026.partials.video-card', [
-                                'video' => $singleVideo,
-                                'featured' => $index === 0,
-                            ])
-                        @endforeach
-                    </div>
+                    @include('sns2026.partials.video-showcase-grid', [
+                        'featured' => $videoFeatured,
+                        'previews' => $videoPreviews,
+                    ])
                 </div>
             </section>
         @endif
