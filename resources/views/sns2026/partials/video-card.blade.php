@@ -10,7 +10,11 @@
             'vimeo' => 'https://vimeo.com/' . $video->video_id,
             default => 'https://www.youtube.com/watch?v=' . $video->video_id,
         };
-        $thumb = 'https://img.youtube.com/vi/' . $video->video_id . '/hqdefault.jpg';
+        $platformThumb = match ($video->tipo) {
+            'vimeo' => 'https://vumbnail.com/' . $video->video_id . '.jpg',
+            default => 'https://img.youtube.com/vi/' . $video->video_id . '/hqdefault.jpg',
+        };
+        $thumb = $video->fotos->first()?->getUrl() ?: $platformThumb;
         $external = true;
         $isYoutube = $video->tipo !== 'vimeo';
     } else {

@@ -408,7 +408,7 @@ class FEController extends Controller
 
         switch ($className) {
             case Video::class:
-                $items->with('categoria')->orderBy('titolo_it', 'ASC');
+                $items->with(['categoria', 'fotos'])->orderBy('titolo_it', 'ASC');
                 if ($filter) {
                     $items->where(function ($q) use ($filter) {
                         return $q->where('titolo_it', 'LIKE', '%' . $filter . '%')
@@ -811,7 +811,7 @@ class FEController extends Controller
     /** @return array{featured: ?\App\Models\Video, previews: \Illuminate\Support\Collection} */
     private function getHomepageVideoShowcase(): array
     {
-        $showcaseVideos = Video::with('categoria')
+        $showcaseVideos = Video::with(['categoria', 'fotos'])
             ->where('attivo', 1)
             ->where('homepage', 1)
             ->orderBy('ordine', 'ASC')

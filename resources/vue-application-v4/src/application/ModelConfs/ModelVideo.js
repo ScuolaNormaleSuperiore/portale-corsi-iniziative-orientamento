@@ -44,6 +44,7 @@ export default () => {
         ],
         fields: [
             'picture',
+            'fotos',
             'titolo_it',
             'autore',
             'categoria',
@@ -55,6 +56,10 @@ export default () => {
         ],
         fieldsConfig: {
 
+            'fotos' : {
+				type: "w-images",
+                containerStyleClass : 'min-width:100px;max-width: 120px',
+			},
             'picture': {
                 type: "w-custom",
                 ready() {
@@ -73,6 +78,7 @@ export default () => {
                         // "<img class='w-full' src='/api" + CrudHelpers.addBearerTokenToUrl(url) + "'/>" +
                         "</div>";
                 },
+                label: "Copertina da Youtube"
             },
             'titolo_it': {
                 type: "w-text",
@@ -222,9 +228,12 @@ export default () => {
                         id: {
                             type: 'w-hidden',
                         },
+                        // nome : {
+                        //     type: 'w-input',
+                        //     label: 'Alt text'
+                        // }
                         nome : {
-                            type: 'w-input',
-                            label: 'Alt text'
+                            type: 'w-hidden',
                         }
                     }
                 },
