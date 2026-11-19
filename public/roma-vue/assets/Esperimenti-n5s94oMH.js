@@ -1,0 +1,1 @@
+import{_ as s,q as t,b as n,o,c as r,d as a}from"./index-Cc3y44J2.js";const c=t.EsperimentiPage,i={name:"Esperimenti",components:{EsperimentiPage:c},data(){return{}}},p={class:"grid grid-cols-1"};function m(_,d,l,E,f,g){const e=n("EsperimentiPage");return o(),r("div",p,[a(e)])}const P=s(i,[["render",m]]);export{P as default};
