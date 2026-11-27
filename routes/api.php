@@ -45,7 +45,7 @@ Route::group([
 ], function () {
 
 
-    Route::get('downloadrelation/{model}/{pk}/{relation?}', [DownloadController::class, 'downloadRelation']);
+    //Route::get('downloadrelation/{model}/{pk}/{relation?}', [DownloadController::class, 'downloadRelation']);
 
 
     Route::put('/candidatura/edit/{candidatura}/{step?}', [\App\Http\Controllers\CandidatureController::class, 'updateAuto'])->name('candidatura.update-auto');

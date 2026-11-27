@@ -331,7 +331,7 @@ class FEController extends Controller
             ->get();
 
         $corsi = Corso::where('attivo', 1)
-            ->where('homepage', 1)
+            //->where('homepage', 1)
             ->orderBy('titolo', 'ASC')
             ->get();
 
