@@ -319,39 +319,30 @@ class FEController extends Controller
 
     public function infoCorso(Request $request, Corso $corso)
     {
+        $corso->load([
+            'fotos',
+            'attachments',
+            'provincia',
+            'iniziativa' => fn ($q) => $q->with(['categorie', 'corsi']),
+        ]);
 
-//        if (!$corso->homepage) {
-//            return redirect(RouteServiceProvider::HOME);
-//        }
-        $iniziative = Iniziativa::with('corsi')
-            ->where('attivo', 1)
-            ->whereDate('data_apertura', '<=', date('Y-m-d'))
-            ->whereDate('data_chiusura', '>=', date('Y-m-d'))
-            ->orderBy('data_apertura', 'ASC')
-            ->get();
+        $iniziativa = $corso->iniziativa;
 
-        $corsi = Corso::where('attivo', 1)
-            //->where('homepage', 1)
-            ->orderBy('titolo', 'ASC')
-            ->get();
-
-        $descrizione = SezioneLayout::where('codice', 'info-corsi-intro')->firstOrNew();
-        $pagine      = PaginaInfo::where('attivo', 1)->orderBy('ordine', 'ASC')->orderBy('titolo_it', 'ASC')->get();
-
-        $navleft     = [
+        $navleft = [
             'allegati' => $corso->attachments,
         ];
-        $navleftInfo = [
-            'pagine' => $pagine->pluck('slug_it', 'id')->all(),
-        ];
-        $breadcrumbs = [];
-        $breadcrumbs['Home'] = '/';
-        if ($pagine->count() > 0) {
+
+        $breadcrumbs = ['Home' => '/'];
+        if ($iniziativa) {
+            $breadcrumbs[$iniziativa->titolo] = route('dettaglio-iniziativa', $iniziativa);
+        } else {
             $breadcrumbs['Info corsi'] = '/info-corsi';
         }
         $breadcrumbs[$corso->titolo] = '#';
-        $headTitle = "Info corso " . $corso->titolo;
-        return view('info-corso', compact('descrizione', 'navleftInfo', 'pagine', 'breadcrumbs', 'corso', 'navleft', 'iniziative', 'corsi','headTitle'));
+
+        $headTitle = $corso->titolo;
+
+        return view('info-corso', compact('breadcrumbs', 'corso', 'iniziativa', 'navleft', 'headTitle'));
     }
 
     public function sportelloStudentiClasse(Request $request, Classe $classe)

@@ -11,19 +11,6 @@
         $picture = $corsoImmagine?->picture ?? '/imagecache/orig/0';
         $pictureAlt = $corsoImmagine?->picture_alt ?? $iniziativa->titolo;
 
-        $modalita = $iniziativa->categorie->pluck('nome')->implode(', ');
-
-        $luoghi = $iniziativa->corsi
-            ->pluck('luogo')
-            ->filter(fn ($luogo) => filled($luogo))
-            ->unique()
-            ->values();
-        $dove = $luoghi->isNotEmpty() ? $luoghi->implode(', ') : 'non specificato';
-
-        $termineCandidature = $iniziativa->data_chiusura
-            ? \Carbon\Carbon::parse($iniziativa->data_chiusura)->locale('it_IT')->translatedFormat('j F Y')
-            : null;
-
         $candidature = null;
         if ($iniziativa->data_apertura && $iniziativa->data_chiusura) {
             $now = now()->startOfDay();
@@ -63,24 +50,7 @@
 
         <div class="container page-content">
             <div class="fact-panel iniziativa-fact-panel">
-                <div class="iniziativa-facts">
-                    <div class="iniziativa-fact">
-                        <p class="iniziativa-fact-label">Destinatari</p>
-                        <p class="iniziativa-fact-value">{{ $iniziativa->destinatari ?: '—' }}</p>
-                    </div>
-                    <div class="iniziativa-fact">
-                        <p class="iniziativa-fact-label">Modalità</p>
-                        <p class="iniziativa-fact-value">{{ $modalita ?: '—' }}</p>
-                    </div>
-                    <div class="iniziativa-fact">
-                        <p class="iniziativa-fact-label">Dove</p>
-                        <p class="iniziativa-fact-value">{{ $dove }}</p>
-                    </div>
-                    <div class="iniziativa-fact">
-                        <p class="iniziativa-fact-label">Termine candidature</p>
-                        <p class="iniziativa-fact-value">{{ $termineCandidature ?: '—' }}</p>
-                    </div>
-                </div>
+                @include('sns2026.partials.iniziativa-facts-grid', ['iniziativa' => $iniziativa])
             </div>
 
             <div class="row g-3 g-lg-4 detail-layout">

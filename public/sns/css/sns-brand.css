@@ -2681,6 +2681,90 @@ article.it-card .it-card-body .it-card-text,
   margin-bottom: 2rem;
 }
 
+.corso-iniziativa-fact-panel {
+  margin-top: 2.5rem;
+  margin-bottom: 0;
+}
+
+.corso-iniziativa-context {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--sns-line, #d9e5e8);
+}
+
+.corso-iniziativa-context-text {
+  font-size: 17px;
+  line-height: 28px;
+  color: var(--sns-text, #17323c);
+}
+
+.corso-iniziativa-context-text a {
+  font-weight: 700;
+  color: var(--sns-primary, #005a73);
+  text-decoration: none;
+}
+
+.corso-iniziativa-context-text a:hover {
+  text-decoration: underline;
+}
+
+.corso-iniziativa-context-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.corso-detail-meta {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 12px;
+  margin-bottom: 2rem;
+}
+
+.corso-detail-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  border-radius: 4px;
+  font-size: 17px;
+  line-height: 26px;
+  font-weight: 600;
+}
+
+.corso-detail-meta-item .icon {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  fill: currentColor;
+}
+
+.corso-detail-meta-item--date {
+  color: #005a73;
+  background: #e8f3f6;
+  border: 1px solid #cfe4ea;
+}
+
+.corso-detail-meta-item--location {
+  color: #2f6b45;
+  background: #edf5ee;
+  border: 1px solid #d4e8d8;
+}
+
+#informazioni-corso {
+  scroll-margin-top: 2rem;
+}
+
+.detail-layout > .corso-detail-main {
+  min-width: 0;
+}
+
 .iniziativa-facts {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
