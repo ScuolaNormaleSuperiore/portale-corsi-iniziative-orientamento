@@ -2605,6 +2605,7 @@ article.it-card .it-card-body .it-card-text,
 }
 
 #informazioni-generali,
+#iniziativa-corsi,
 .it-card.corso-card {
   scroll-margin-top: 2rem;
 }
@@ -2793,250 +2794,19 @@ article.it-card .it-card-body .it-card-text,
   text-decoration: underline;
 }
 
-/* Card corso (dettaglio iniziativa, full width) */
+/* Card corso (dettaglio iniziativa, griglia come activity-card) */
 .iniziativa-corsi-list {
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
   margin-top: 2.5rem;
 }
 
-.it-card.corso-card {
-  display: block;
-  width: 100%;
-  overflow: hidden;
-}
-
-.corso-card-layout {
-  display: flex;
-  flex-direction: column;
-}
-
-.corso-card-image {
-  order: -1;
-  margin: 0;
-  padding: 0;
-  overflow: hidden;
-}
-
-.corso-card-image img {
-  display: block;
-  width: 100%;
-  height: 220px;
-  margin: 0;
-  padding: 0;
-  object-fit: cover;
-}
-
-.corso-card-main {
-  min-width: 0;
-  padding: 24px;
-}
-
-.corso-card-layout:not(:has(.corso-card-attachments)) .corso-card-main {
-  padding-bottom: 24px;
-}
-
-.corso-card-layout:has(.corso-card-attachments) .corso-card-main {
-  padding-bottom: 0;
-}
-
-.corso-card-title {
-  margin: 0 0 16px;
-  font-size: 24px;
-  line-height: 32px;
-  font-weight: 700;
-  color: var(--sns-primary, #005a73);
-}
-
-.corso-card-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 16px;
-}
-
-.it-card.corso-card .corso-card-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
-  height: auto;
-  min-height: 32px;
-  padding: 6px 12px;
-  margin: 0;
-}
-
-.it-card.corso-card .corso-card-chip--date {
-  background: #e8f3f6;
-  border: 1px solid #cfe4ea;
-}
-
-.it-card.corso-card .corso-card-chip--date .chip-label {
+.it-card.corso-card.activity-card .corso-card-course-info--date,
+.it-card.corso-card.activity-card .corso-card-course-info--date span {
   color: #005a73;
 }
 
-.it-card.corso-card .corso-card-chip--date .icon {
-  fill: #005a73;
-}
-
-.it-card.corso-card .corso-card-chip--location {
-  background: #edf5ee;
-  border: 1px solid #d4e8d8;
-}
-
-.it-card.corso-card .corso-card-chip--location .chip-label {
+.it-card.corso-card.activity-card .corso-card-course-info--location,
+.it-card.corso-card.activity-card .corso-card-course-info--location span {
   color: #2f6b45;
-}
-
-.it-card.corso-card .corso-card-chip--location .icon {
-  fill: #2f6b45;
-}
-
-.it-card.corso-card .corso-card-chip .chip-label {
-  height: auto;
-  line-height: 20px;
-  font-size: 14px;
-  transform: none;
-  white-space: normal;
-}
-
-.it-card.corso-card .corso-card-chip .icon {
-  flex-shrink: 0;
-}
-
-.corso-card-description-panel {
-  --corso-description-collapsed-height: 480px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.corso-card-description-panel .corso-card-description {
-  align-self: stretch;
-}
-
-.corso-card-description {
-  font-size: 16px;
-  line-height: 24px;
-  color: #394b54;
-}
-
-.corso-card-description.is-collapsed {
-  max-height: var(--corso-description-collapsed-height);
-  overflow: hidden;
-  position: relative;
-}
-
-.corso-card-description.is-collapsed::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 72px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #fff 88%);
-  pointer-events: none;
-}
-
-.corso-card-description p:last-child {
-  margin-bottom: 0;
-}
-
-.corso-card-description-toggle {
-  margin-top: 32px;
-  padding: 0;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.corso-card-description-toggle:hover {
-  text-decoration: underline;
-}
-
-.corso-card-description-toggle [data-label-expand],
-.corso-card-description-toggle [data-label-collapse] {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.corso-card-sidebar {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  min-width: 0;
-}
-
-.corso-card-attachments {
-  margin-top: 0;
-  padding: 0;
-  min-width: 0;
-}
-
-.corso-card-attachments-title {
-  margin: 0 0 12px;
-  font-size: 18px;
-  line-height: 28px;
-  font-weight: 700;
-  color: var(--sns-text, #17323c);
-}
-
-.corso-card-utility-list li {
-  padding: 12px 0;
-}
-
-.corso-card-utility-list a {
-  font-size: 17px;
-}
-
-@media (max-width: 991px) {
-  .corso-card-sidebar {
-    display: contents;
-  }
-
-  .corso-card-attachments {
-    padding: 0 24px 24px;
-    border-top: 1px solid var(--sns-line, #d9e5e8);
-    padding-top: 24px;
-  }
-}
-
-@media (min-width: 992px) {
-  .corso-card-layout--with-sidebar {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 280px);
-    gap: 32px;
-    padding: 24px;
-    align-items: start;
-  }
-
-  .corso-card-layout--with-sidebar .corso-card-main {
-    padding: 0;
-  }
-
-  .corso-card-layout--with-sidebar .corso-card-image {
-    order: unset;
-    padding: 10px;
-    background: #fff;
-    border: 1px solid var(--sns-line, #d9e5e8);
-    box-shadow: 0 2px 10px rgba(23, 50, 60, 0.08);
-  }
-
-  .corso-card-layout--with-sidebar .corso-card-image img {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-  }
-
-  .corso-card-layout--with-sidebar:not(:has(.corso-card-image)) .corso-card-sidebar {
-    border-left: 3px solid var(--sns-line, #d9e5e8);
-    padding-left: 24px;
-  }
 }
 
 @media (max-width: 991px) {

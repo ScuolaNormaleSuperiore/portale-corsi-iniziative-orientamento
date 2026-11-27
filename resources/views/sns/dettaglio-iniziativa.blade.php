@@ -118,9 +118,12 @@
                     </article>
 
                     @if ($iniziativa->corsi->isNotEmpty())
-                        <div class="iniziativa-corsi-list">
+                        <div id="iniziativa-corsi" class="row g-3 g-lg-4 iniziativa-corsi-list">
                             @foreach ($iniziativa->corsi as $corso)
-                                @include('sns2026.partials.corso-card', ['corso' => $corso])
+                                @include('sns2026.partials.corso-card', [
+                                    'corso' => $corso,
+                                    'iniziativa' => $iniziativa,
+                                ])
                             @endforeach
                         </div>
                     @endif
