@@ -99,7 +99,23 @@
                     @endif
                 </div>
             </div>
+
         </div>
+
+        @if ($iniziativeCorrelate->isNotEmpty())
+            <div class="iniziative-correlate-band">
+                <div class="container page-content">
+                    <section class="iniziative-correlate-section" aria-labelledby="iniziative-correlate-heading">
+                        <h2 id="iniziative-correlate-heading" class="iniziative-correlate-title">Attività correlate</h2>
+                        <div class="row g-3 g-lg-4 activity-grid iniziative-correlate-grid">
+                            @foreach ($iniziativeCorrelate as $correlata)
+                                @include('sns2026.partials.iniziativa-card', ['iniziativa' => $correlata])
+                            @endforeach
+                        </div>
+                    </section>
+                </div>
+            </div>
+        @endif
     </div>
 
 @stop

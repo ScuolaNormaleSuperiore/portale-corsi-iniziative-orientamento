@@ -542,6 +542,8 @@ class FEController extends Controller
                 ->with(['fotos', 'attachments', 'provincia']),
         ]);
 
+        $iniziativeCorrelate = $this->getIniziativeCorrelate($iniziativa);
+
         $breadcrumbs = [
             'Home'                      => '/',
             'Attività di orientamento'  => '/archivio-iniziative',
@@ -550,7 +552,32 @@ class FEController extends Controller
         $headTitle = $iniziativa->titolo;
         $pageLead = null;
 
-        return view('dettaglio-iniziativa', compact('iniziativa', 'breadcrumbs', 'headTitle', 'pageLead'));
+        return view('dettaglio-iniziativa', compact('iniziativa', 'iniziativeCorrelate', 'breadcrumbs', 'headTitle', 'pageLead'));
+    }
+
+    protected function getIniziativeCorrelate(Iniziativa $iniziativa, int $limit = 3)
+    {
+        $categoryIds = $iniziativa->categorie->pluck('id')->filter()->values();
+
+        if ($categoryIds->isEmpty()) {
+            return collect();
+        }
+
+        return Iniziativa::query()
+            ->where('attivo', 1)
+            ->where('id', '!=', $iniziativa->getKey())
+            ->whereHas('categorie', fn ($q) => $q->whereIn('categorie_iniziative.id', $categoryIds))
+            ->with([
+                'categorie',
+                'corsi' => fn ($q) => $q->where('attivo', 1)->with('fotos'),
+            ])
+            ->withCount([
+                'categorie as categorie_match_count' => fn ($q) => $q->whereIn('categorie_iniziative.id', $categoryIds),
+            ])
+            ->orderByDesc('categorie_match_count')
+            ->orderByDesc('data_apertura')
+            ->limit($limit)
+            ->get();
     }
 
     public

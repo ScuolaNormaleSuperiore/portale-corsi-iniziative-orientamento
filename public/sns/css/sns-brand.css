@@ -2883,6 +2883,30 @@ article.it-card .it-card-body .it-card-text,
   margin-top: 2.5rem;
 }
 
+.iniziative-correlate-band {
+  margin-top: 4rem;
+  padding: 2.5rem 0 3rem;
+  background: var(--sns-surface, #f4fafb);
+  border-top: 1px solid var(--sns-line, #d9e5e8);
+}
+
+.iniziative-correlate-section {
+  margin: 0;
+  padding: 0;
+}
+
+.iniziative-correlate-title {
+  margin: 0 0 1.75rem;
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 700;
+  color: var(--sns-text, #17323c);
+}
+
+.iniziative-correlate-grid {
+  margin-bottom: 0;
+}
+
 .it-card.corso-card.activity-card .corso-card-course-info--date,
 .it-card.corso-card.activity-card .corso-card-course-info--date span {
   color: #005a73;
