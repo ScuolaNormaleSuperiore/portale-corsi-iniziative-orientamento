@@ -12,8 +12,8 @@
 	<title>Cupparis Application</title>
 <!--	<link id="theme-css" rel="stylesheet" type="text/css" href="/theme/theme-blue.css">-->
 <!--	<link id="layout-css" rel="stylesheet" type="text/css" href="/layout/css/layout-blue.css">-->
-  <script type="module" crossorigin src="/roma-vue/assets/index-Cc3y44J2.js"></script>
-  <link rel="stylesheet" crossorigin href="/roma-vue/assets/index-DXtKXv2B.css">
+  <script type="module" crossorigin src="/roma-vue/assets/index-DV8zLuDX.js"></script>
+  <link rel="stylesheet" crossorigin href="/roma-vue/assets/index-BKi6wYbW.css">
 </head>
 </head>
 
