@@ -242,12 +242,14 @@ export default () => {
                 dividerClass: 'text-primary-700 my-5',
                 dividerContentClass: 'font-bold border-1 p-2',
                 dividerContent: 'Le sezioni della pagina',
+                sortable: true,
+                orderKey: 'ordine',
                 hasmanyConf : {
                     // name : 'sezioni',
                     // modelName: 'sezione_contenuto',
                     langContext : 'sezione_contenuto.fields',
                     fields : [
-                        'id','nome_it','contenuto_it','status'
+                        'id','nome_it','contenuto_it','status', 'ordine',
                     ],
                     fieldsConfig : {
                         "contenuto_it" : {
@@ -260,6 +262,9 @@ export default () => {
                             type: 'w-hidden',
                         },
                         id: {
+                            type: 'w-hidden',
+                        },
+                        ordine: {
                             type: 'w-hidden',
                         },
                     }

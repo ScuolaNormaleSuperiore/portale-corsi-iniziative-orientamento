@@ -238,6 +238,8 @@ export default () => {
             sezioni : {
                 label: '',
                 type :'w-hasmany',
+                sortable: true,
+                orderKey: 'ordine',
                 divider: 'before',
                 dividerClass: 'text-primary-700 my-5',
                 dividerContentClass: 'font-bold border-1 p-2',
@@ -246,10 +248,12 @@ export default () => {
                 hasmanyConf : {
                     // name : 'sezioni',
                     // modelName: 'sezione_contenuto',
+                    orderKey: 'ordine',
                     langContext : 'sezione_contenuto.fields',
                     fields : [
                         'id','nome_it',
                         'contenuto_it',
+                        'ordine',
                         'status',
                     ],
                     fieldsConfig : {
@@ -258,6 +262,9 @@ export default () => {
                             layout : {
                                 colClass: 'col-span-12',
                             }
+                        },
+                        ordine: {
+                            type: 'w-hidden',
                         },
                         status: {
                             type: 'w-hidden',

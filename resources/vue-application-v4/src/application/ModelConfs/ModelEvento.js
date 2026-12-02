@@ -355,6 +355,8 @@ export default () => {
                 dividerClass: 'text-primary-700 my-5',
                 dividerContentClass: 'font-bold border-1 p-2',
                 dividerContent: 'Le sezioni dell\'evento',
+                sortable: true,
+                orderKey: 'ordine',
                 hasmanyConf : {
                     // name : 'sezioni',
                     // modelName: 'sezione_contenuto',
@@ -373,6 +375,9 @@ export default () => {
                             type: 'w-hidden',
                         },
                         id: {
+                            type: 'w-hidden',
+                        },
+                        ordine: {
                             type: 'w-hidden',
                         },
                     }
