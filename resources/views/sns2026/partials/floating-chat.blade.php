@@ -1,7 +1,7 @@
 <?php 
     $firstAnswer = 'Ciao e benvenuto/a nel servizio informativo dei Corsi di Orientamento della Scuola Normale Superiore. Come posso aiutarti?';
     try {
-        $chatManifest     = file_get_contents(public_path('chat/manifest.json'));
+        $chatManifest     = file_get_contents(public_path('chat-app/manifest.json'));
         $chatManifestJSON = json_decode($chatManifest, true);
         $JSAssets         = $chatManifestJSON['entries']['index']['initial']['js'] ?? [];
         $CSSAssets        = $chatManifestJSON['entries']['index']['initial']['css'] ?? [];

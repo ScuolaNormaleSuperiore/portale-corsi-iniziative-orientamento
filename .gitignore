@@ -3,6 +3,7 @@
 /public/storage
 /public/vueapp
 /public/chat/*
+/public/chat-app/*
 
 /storage/*.key
 /vendor

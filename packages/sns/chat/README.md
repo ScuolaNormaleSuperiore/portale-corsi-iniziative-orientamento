@@ -20,7 +20,10 @@ bun install
 cp .env.example .env
 ```
 
-set PUBLIC_CHAT_API_ENDPOINT to your chat api endpoint
+set PUBLIC_CHAT_API_ENDPOINT to your chat api endpoint.
+
+Keep PUBLIC_QUESTIONS_API_ENDPOINT defined even if empty: if the variable is
+missing at build time the widget crashes on load.
 
 ## 3 - Get Started
 
@@ -33,5 +36,8 @@ bun dev
 Build the app for production:
 
 ```bash
-bun build
+NODE_ENV=production bun run build
 ```
+
+The build is written to `public/chat-app` (gitignored), not `public/chat`:
+a `public/chat` folder would shadow the Laravel `/chat` route (403).
