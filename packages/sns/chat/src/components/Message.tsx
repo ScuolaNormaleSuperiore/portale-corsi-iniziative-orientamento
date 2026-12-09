@@ -28,7 +28,11 @@ const Message = ({ message }: { message: MessageType }) => {
         {`${isUserMessage ? t('chat.user.sr') : t('chat.assistant.sr')} ${new Date(message.date).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}: ${plainMessageContent.slice(0, 150)}${plainMessageContent.length > 150 ? '...' : ''}`}
       </span>
       {!error && <Avatar role={role} />}
-      {error && <Exclamation />}
+      {error && (
+        <div className="w-11 h-11 min-w-11 min-h-11 flex items-center justify-center">
+          <Exclamation />
+        </div>
+      )}
       <div className="flex flex-col w-full overflow-hidden">
         <div
           className={clsx('message-content rounded-md p-2', {

@@ -19,5 +19,8 @@
         @stack('page-modals')
         @include('sns.includes.scripts')
         @yield('extra-scripts')
+        @if(!Route::is('chat') )
+            @include('sns2026.partials.floating-chat')
+        @endif
     </body>
 </html>
