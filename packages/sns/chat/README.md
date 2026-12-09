@@ -39,5 +39,12 @@ Build the app for production:
 NODE_ENV=production bun run build
 ```
 
+Without bun (Node 22, see .nvmrc):
+
+```bash
+npm ci
+NODE_ENV=production npm run build
+```
+
 The build is written to `public/chat-app` (gitignored), not `public/chat`:
 a `public/chat` folder would shadow the Laravel `/chat` route (403).
