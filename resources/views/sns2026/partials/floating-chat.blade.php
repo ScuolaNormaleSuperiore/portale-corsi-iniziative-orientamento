@@ -30,8 +30,10 @@
 @foreach ($config['assets']['js'] as $asset)
 <script src="{{ $asset }}" defer></script>
 @endforeach
+{{-- Il CSS della chat serve solo nello shadow DOM del widget (lo carica utils/shadow.ts dall'href):
+     come stylesheet della pagina riapplicherebbe Bootstrap Italia e il reset di Tailwind sopra sns-brand.css. --}}
 @foreach ($config['assets']['css'] as $asset)
-<link data-chat-styles rel="stylesheet" href="{{ $asset }}">
+<link data-chat-styles rel="preload" as="style" href="{{ $asset }}">
 @endforeach
 <script>
     document.addEventListener('DOMContentLoaded', () => {
