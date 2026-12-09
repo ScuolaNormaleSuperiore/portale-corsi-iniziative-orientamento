@@ -1,6 +1,7 @@
 @extends('sns.layouts.app')
 @section('content-body')
 <h1 class="visually-hidden">{{ $pageTitle }}</h1>
+<div class="container">
 <div id="chat-container">
     <div class="d-none" id="chat" data-page-chat-title="{{ $chatTitle }}" data-user-avatar="{{ $userAvatar }}"
         data-faqs="{{ $faqs->toJson() }}" data-first-answer="{{ $firstAnswer }}"
@@ -11,6 +12,7 @@
             <span class="visually-hidden">Loading...</span>
         </div>
     </div>
+</div>
 </div>
 @endsection
 @section('extra-scripts')

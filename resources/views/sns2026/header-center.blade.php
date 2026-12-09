@@ -5,7 +5,9 @@
                 <div class="it-header-center-content-wrapper">
                     @include('sns2026.partials.brand')
                     <div class="it-right-zone">
-                        @include('sns2026.partials.social-links', ['socialVariant' => 'header'])
+                        @if (! empty($socials))
+                            @include('sns2026.partials.social-links', ['socialVariant' => 'header'])
+                        @endif
                     </div>
                 </div>
             </div>

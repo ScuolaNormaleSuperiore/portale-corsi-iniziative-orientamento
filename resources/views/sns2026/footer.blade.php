@@ -73,10 +73,12 @@
                     </div>
 
                     <div class="col-lg-6 col-md-6 pb-2 d-flex flex-column justify-content-center gap-3">
-                        <div>
-                            <h2 class="h4">Segui la Scuola Normale su</h2>
-                            @include('sns2026.partials.footer-social')
-                        </div>
+                        @if (! empty($socials))
+                            <div>
+                                <h2 class="h4">Segui la Scuola Normale su</h2>
+                                @include('sns2026.partials.footer-social')
+                            </div>
+                        @endif
                         <div id="footer-newsletter" class="sns-footer-newsletter-cta">
                             <div>
                                 <h2 class="h4 mb-2">Newsletter</h2>

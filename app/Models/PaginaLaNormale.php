@@ -71,11 +71,11 @@ class PaginaLaNormale extends Breeze
         return $foto?->getUrl('orig');
     }
 
-    public function getFotoAlt(string $ruolo, string $fallback = ''): string
+    public function getFotoAlt(string $ruolo, ?string $fallback = ''): string
     {
         $foto = $this->fotos->firstWhere('nome', $ruolo);
 //        $foto = $this->fotos->first();
 
-        return $foto?->nome ?: $fallback;
+        return $foto?->nome ?: ($fallback ?? '');
     }
 }

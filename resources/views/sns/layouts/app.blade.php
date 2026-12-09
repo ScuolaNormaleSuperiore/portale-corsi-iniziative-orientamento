@@ -16,6 +16,7 @@
         </main>
 
         @include('sns2026.footer')
+        @stack('page-modals')
         @include('sns.includes.scripts')
         @yield('extra-scripts')
     </body>
