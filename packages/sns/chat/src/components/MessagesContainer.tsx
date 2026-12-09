@@ -21,7 +21,10 @@ const MessagesContainer = () => {
     }
   };
 
+  // Solo nel widget flottante l'altezza dipende dalla finestra; nella pagina /chat l'area
+  // riempie il riquadro di altezza fissa (ricalcolarla a ogni scroll la faceva cambiare).
   useEffect(() => {
+    if (!isFloating) return;
     updateHeight();
     window.addEventListener('resize', updateHeight);
     window.addEventListener('scroll', updateHeight);
@@ -30,7 +33,7 @@ const MessagesContainer = () => {
       window.removeEventListener('resize', updateHeight);
       window.removeEventListener('scroll', updateHeight);
     };
-  }, []);
+  }, [isFloating]);
 
   return (
     <>
@@ -39,8 +42,9 @@ const MessagesContainer = () => {
       </div>
       <section
         ref={parentRef}
-        className={clsx('flex flex-col w-full pb-2 lg:pb-4 lg:h-[525px] lg:min-h-96 h-[350px] min-h-64 flex-grow', {
-          'px-3 md:px-12': !isFloating,
+        className={clsx('flex flex-col w-full pb-2 lg:pb-4', {
+          'lg:h-[525px] lg:min-h-96 h-[350px] min-h-64 flex-grow': isFloating,
+          'flex-1 min-h-0 px-[16px] md:pl-[28px] md:pr-[16px]': !isFloating,
           'px-0 md:px-0': isFloating,
         })}
         tabIndex={0}
@@ -52,7 +56,7 @@ const MessagesContainer = () => {
         <span id="chat-heading" className="sr-only">
           {t('chat.heading.sr')}
         </span>
-        <Messages visibleHeight={visibleHeight} />
+        <Messages visibleHeight={isFloating ? visibleHeight : null} />
       </section>
     </>
   );

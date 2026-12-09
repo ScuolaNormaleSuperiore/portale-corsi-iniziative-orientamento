@@ -11,7 +11,7 @@ import DefaultAssistantAvatar from '@assets/images/assistant-avatar.svg';
 const Avatar: React.FC<AvatarProps> = ({ role = 'assistant' }) => {
   return (
     <div
-      className={clsx('overflow-hidden w-11 h-11 min-w-11 min-h-11 rounded-md bg-[#f4fafb] self-start sticky top-0')}
+      className={clsx('overflow-hidden w-8 h-8 min-w-8 min-h-8 md:w-10 md:h-10 md:min-w-10 md:min-h-10 rounded bg-[#e8f3f6] self-start sticky top-0')}
     >
       <div className="relative w-full h-full">
         {role === 'user' && <UserAvatar />}

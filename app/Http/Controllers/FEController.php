@@ -762,51 +762,52 @@ class FEController extends Controller
         ];
         $questionsTitle = 'Prova a farmi queste domande...';
         $pageTitle              = 'Parla con noi';
-        $chatTitle = 'Chiedi al nostro chatbot!';
+        $chatTitle = 'Chiedi al nostro assistente';
+        $chatLead = 'Ti diamo una mano con informazioni su corsi, scadenze, candidature e sullo Sportello da studente a studente. Fai pure le tue domande: cercheremo di risponderti in modo veloce e chiaro.';
         $info = [
             'items' => [
                 [
                     'bsIcon' => 'info-circle',
                     'title' => 'Parla con noi',
-                    'text' => 'Se preferite interagire con un operatore o operatrice o avete esigenze specifiche, vi invitiamo a contattarci direttamente ai seguenti recapiti, durante gli orari di ufficio:',
+                    'text' => "Se preferisci interagire con un operatore o un'operatrice, o hai esigenze specifiche, contattaci direttamente ai seguenti recapiti durante gli orari di ufficio.",
                 ],
                 [
                     'bsIcon' => 'clock',
                     'title' => 'Orari ufficio',
                     'list' => [
                         [
-                            'key' => 'Lunedì - Venerdì:',
-                            'value' => '09:30 - 12:30',
+                            'key' => 'Lunedì – Giovedì',
+                            'value' => '09:30 – 12:30 · 14:30 – 16:30',
                         ],
                         [
-                            'key' => 'Lunedì, Martedì, Mercoledì, Giovedì:',
-                            'value' => '14:30 - 16:30',
+                            'key' => 'Venerdì',
+                            'value' => '09:30 – 12:30',
                         ],
                     ],
                 ],
                 [
-                    'bsIcon' => 'ear',
+                    'bsIcon' => 'telephone',
                     'title' => 'Scrivi o chiama',
                     'list' => [
                         [
-                            'key' => 'Email:',
+                            'key' => 'Email',
                             'value' => 'orientamento@sns.it',
                             'valueType' => 'email',
                         ],
                         [
-                            'key' => 'Telefono:',
+                            'key' => 'Telefono',
                             'value' => '+39 050 50 9307 / 9670 / 9057 / 9493',
                         ],
                         [
-                            'key' => 'Cellulare:',
+                            'key' => 'Cellulare',
                             'value' => '+39 331 6990724 / +39 347 1092201',
                         ],
                     ],
-                    'text' => 'Siamo a vostra disposizione per qualsiasi ulteriore informazione! Vi auguriamo una piacevole esperienza di consultazione e un buon percorso di orientamento presso la Scuola Normale Superiore.',
+                    'text' => 'Siamo a disposizione per qualsiasi informazione. Ti auguriamo un buon percorso di orientamento presso la Scuola Normale Superiore.',
                 ],
             ],
         ];
-        $firstAnswer = 'Ciao e benvenuti e benvenute nel chatbot informativo dei Corsi di Orientamento della Scuola Normale Superiore! Sono qui per darti una mano con tutte le informazioni di cui hai bisogno per orientarti nelle tue scelte di studio. Fai pure le tue domande, e cercherò di risponderti in modo veloce e chiaro.';
+        $firstAnswer = 'Ciao e benvenuto/a nel servizio informativo dei Corsi di Orientamento della Scuola Normale Superiore. Come posso aiutarti?';
 
         return view('sns.chat', [
             'assets'                 => [
@@ -820,6 +821,7 @@ class FEController extends Controller
             'questionsTitle'         => $questionsTitle,
             'info'                   => collect($info),
             'chatTitle'              => $chatTitle,
+            'chatLead'               => $chatLead,
             'headTitle'              => "Parla con noi",
         ]);
     }

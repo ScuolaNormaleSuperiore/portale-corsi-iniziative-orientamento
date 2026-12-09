@@ -1,9 +1,14 @@
 @extends('sns.layouts.app')
 @section('content-body')
-<h1 class="visually-hidden">{{ $pageTitle }}</h1>
-<div class="container my-4 my-lg-5">
+@include('sns2026.partials.page-banner', [
+    'title' => $pageTitle,
+    'kicker' => 'Per saperne di più',
+    'breadcrumbs' => ['Home' => url('/'), $pageTitle => '#'],
+])
+<div class="container page-content">
 <div id="chat-container">
-    <div class="d-none" id="chat" data-page-chat-title="{{ $chatTitle }}" data-user-avatar="{{ $userAvatar }}"
+    <div class="d-none" id="chat" data-page-chat-title="{{ $chatTitle }}" data-page-chat-lead="{{ $chatLead }}"
+        data-user-avatar="{{ $userAvatar }}"
         data-faqs="{{ $faqs->toJson() }}" data-first-answer="{{ $firstAnswer }}"
         data-questions-title="{{ $questionsTitle }}" data-info="{{ $info->toJson() }}"></div>
     <div id="chat-loader"
@@ -69,14 +74,15 @@
 
     #chat-container {
         outline: none !important;
-        border-bottom: 1px solid #dee2e6 !important;
-        border-top: 1px solid #dee2e6 !important;
-        height: 524px;
+        border: 1px solid #d9e5e8;
+        border-radius: 4px;
+        overflow: hidden;
+        height: 640px;
         width: 100%;
         position: relative;
 
-        @media (width > 768px) {
-            height: 727px;
+        @media (width > 992px) {
+            height: 900px;
         }
     }
 </style>

@@ -19,10 +19,10 @@ const Send: React.FC = () => {
     <button
       onClick={handleSendMessage}
       disabled={!currentUserMessage?.trim() || isMessageLoading}
-      className="ms-2 bg-primary text-white text-sm disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 min-h-14 px-4 flex items-center justify-center hover:bg-primary-hover self-end rounded-md relative -left-px"
+      className="ms-[12px] bg-primary text-white disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 h-14 min-h-14 px-[16px] md:px-[24px] gap-[12px] flex shrink-0 items-center justify-center hover:bg-primary-hover self-end rounded"
       aria-label={t('chat.send')}
     >
-      <span className="grow me-2 text-lg font-semibold">{t('chat.send')}</span>
+      <span className="text-base font-semibold">{t('chat.send')}</span>
       <span className="w-5 h-5 stroke-white">
         <svg viewBox="0 0 24 24">
           <path d="m13.9 5.4-.7.7 5.3 5.4H3v1h15.5l-5.3 5.4.7.7 6.6-6.6-6.6-6.6z"></path>

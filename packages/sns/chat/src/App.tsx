@@ -34,9 +34,9 @@ const DevFooter: FC = () => (
 const LeftColumn: FC<{ isCollapsed: boolean; onToggle: () => void }> = ({ isCollapsed, onToggle }) => (
   <div
     className={clsx(
-      'bg-primary-lighter border-r border-subtle hidden overflow-y-auto lg:flex flex-col py-8 scrollbar-thin scrollbar-thumb-primary scrollbar-track-primary-lighter',
+      'relative bg-[#e8f3f6] hidden overflow-y-auto lg:flex flex-col py-8 scrollbar-thin scrollbar-thumb-[#b8d9e2] scrollbar-track-transparent',
       {
-        'px-6': !isCollapsed,
+        'px-8': !isCollapsed,
       },
     )}
     id="chat-contacts-sidebar"
@@ -51,7 +51,7 @@ const LeftColumn: FC<{ isCollapsed: boolean; onToggle: () => void }> = ({ isColl
       }}
     >
       <ButtonToggleColumn
-        className="hidden lg:flex self-end"
+        className={clsx('hidden lg:flex', { 'absolute top-2 right-2': !isCollapsed })}
         handler={onToggle}
         ariaControlId="chat-contacts-sidebar"
       />
@@ -69,15 +69,16 @@ const ChatArea: FC<{
   <div
     className={clsx('flex flex-col relative', {
       'grow overflow-hidden': isFloating,
+      'h-full min-h-0 overflow-hidden': !isFloating,
     })}
   >
     <div
-      className={clsx('flex flex-col gap-3 lg:gap-6 container mx-auto max-w-screen-xl flex-grow', {
+      className={clsx('flex flex-col gap-6 lg:gap-7 container mx-auto max-w-screen-xl flex-grow min-h-0', {
         'p-0': isFloating,
       })}
     >
       {!isFloating && (
-        <div className="px-3 pt-5 md:px-12 md:pt-10 gap-4 flex flex-col">
+        <div className="px-[16px] pt-[24px] md:px-[28px] md:pt-[40px] gap-[16px] flex flex-col">
           {hasInfo && (
             <>
               <ButtonToggleColumn
@@ -97,9 +98,9 @@ const ChatArea: FC<{
       <MessagesContainer />
     </div>
     <div
-      className={clsx('bg-primary-lighter sticky bottom-0', {
-        'bg-white pb-3': isFloating,
-        'px-3 py-3 md:px-12 md:py-6': !isFloating,
+      className={clsx('bg-white sticky bottom-0', {
+        'pb-3': isFloating,
+        'px-[16px] pt-[16px] pb-[24px] md:px-[28px] md:pb-[40px]': !isFloating,
       })}
     >
       {isFloating && <FloatingPageLink />}
@@ -135,7 +136,7 @@ const App: FC = () => {
           <section
             className={clsx('w-full h-full text-black', {
               'lg:grid-cols-[50px_1fr]': isLeftColumnCollapsed && hasInfo,
-              'grid auto-cols-[1fr] lg:grid-cols-[30%_1fr] grid-rows-[1fr]': hasInfo,
+              'grid auto-cols-[1fr] lg:grid-cols-[1fr_2fr] grid-rows-[minmax(0,1fr)]': hasInfo,
             })}
           >
             {hasInfo && <LeftColumn isCollapsed={isLeftColumnCollapsed} onToggle={toggleLeftColumn} />}

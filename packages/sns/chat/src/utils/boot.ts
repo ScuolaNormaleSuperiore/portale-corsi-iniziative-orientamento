@@ -11,6 +11,7 @@ export const boot = ({ rootElement }: { rootElement: HTMLElement }) => {
   let firstAnswer: string;
   let userAvatar: string;
   let pageChatTitle: string;
+  let pageChatLead = '';
   let questionsTitle: string;
   let isFloating: boolean;
   if (isDevelopment) {
@@ -28,6 +29,7 @@ export const boot = ({ rootElement }: { rootElement: HTMLElement }) => {
     questionsTitle = rootElement.getAttribute('data-questions-title') || '';
     userAvatar = rootElement.getAttribute('data-user-avatar') || '';
     pageChatTitle = rootElement.getAttribute('data-page-chat-title') || '';
+    pageChatLead = rootElement.getAttribute('data-page-chat-lead') || '';
     isFloating = !!rootElement.getAttribute('data-is-floating');
   }
 
@@ -66,6 +68,7 @@ export const boot = ({ rootElement }: { rootElement: HTMLElement }) => {
     // 		})) || [],
     // },
     pageChatTitle,
+    pageChatLead,
     firstAnswer,
     questionsTitle,
     isFloating: isFloating,

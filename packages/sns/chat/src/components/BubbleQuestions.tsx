@@ -58,11 +58,13 @@ const BubbleQuestions: React.FC = () => {
           className="flex flex-col gap-2"
         >
           {!isFloating && (
-            <h3 className="md:text-lg font-semibold mt-4 mb-2">{questionsTitle || t('questions.title')}</h3>
+            <h3 className="text-base md:text-lg font-bold mb-[12px]">{questionsTitle || t('questions.title')}</h3>
           )}
 
           <motion.ul
-            className={clsx('list-none gap-2 flex flex-col pl-0', {
+            className={clsx('list-none flex flex-col pl-0', {
+              'gap-[12px]': !isFloating,
+              'gap-2': isFloating,
               'mt-3 ps-3': isFloating,
             })}
           >
@@ -77,10 +79,10 @@ const BubbleQuestions: React.FC = () => {
               >
                 <button
                   className={clsx(
-                    'group flex items-center px-3 md:px-6 py-2 bg-[#FFFFFF] hover:bg-primary text-[rgb(0,90,115)] hover:text-white text-start rounded-md font-semibold border border-primary transition-colors duration-200  disabled:opacity-50 disabled:cursor-not-allowed focus:bg-primary focus:text-white w-full',
+                    'group flex items-center gap-[16px] bg-[#FFFFFF] hover:bg-primary text-[rgb(0,90,115)] hover:text-white text-start rounded-md font-semibold border border-primary transition-colors duration-200  disabled:opacity-50 disabled:cursor-not-allowed focus:bg-primary focus:text-white w-full',
                     {
-                      'md:text-lg': !isFloating,
-                      'text-[16px] leading-6': isFloating,
+                      'px-[12px] py-[12px] md:px-[20px] md:py-[14px] text-[16px] leading-6 rounded': !isFloating,
+                      'px-3 md:px-6 py-2 text-[16px] leading-6': isFloating,
                     },
                   )}
                   onClick={() => {
@@ -91,7 +93,7 @@ const BubbleQuestions: React.FC = () => {
                 >
                   <span className="grow">{question.text}</span>
                   {!isFloating && (
-                    <span className="w-5 h-5 group-hover:stroke-white stroke-primary">
+                    <span className="w-6 h-6 shrink-0 group-hover:stroke-white stroke-primary">
                       <svg viewBox="0 0 24 24">
                         <path d="m13.9 5.4-.7.7 5.3 5.4H3v1h15.5l-5.3 5.4.7.7 6.6-6.6-6.6-6.6z"></path>
                       </svg>

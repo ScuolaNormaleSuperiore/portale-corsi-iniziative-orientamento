@@ -12,6 +12,7 @@ export const rootAttributesAtom = atom<RootAttributes>({
   },
   questionsTitle: '',
   pageChatTitle: '',
+  pageChatLead: '',
   firstAnswer: '',
   isFloating: false,
 });

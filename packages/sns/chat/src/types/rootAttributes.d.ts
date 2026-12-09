@@ -5,6 +5,7 @@ export type RootAttributes = {
   faqs: Faqs;
   info: Info;
   pageChatTitle: string;
+  pageChatLead?: string;
   firstAnswer: string;
   questionsTitle: string;
   isFloating: boolean;
