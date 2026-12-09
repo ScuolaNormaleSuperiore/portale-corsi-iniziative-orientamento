@@ -58,7 +58,7 @@ i18n.use(initReactI18next).init({
           sr: 'Collassa o espandi la sidebar dei contatti',
         },
         floating: {
-          link: ['In alternativa', 'vai alla pagina “Parla con noi'],
+          link: ['In alternativa', 'vai alla pagina “Parla con noi”'],
           trigger: { label: 'Apri l’assistente orientamento', text: 'Hai una domanda?' },
           nudge: {
             close: 'Chiudi',

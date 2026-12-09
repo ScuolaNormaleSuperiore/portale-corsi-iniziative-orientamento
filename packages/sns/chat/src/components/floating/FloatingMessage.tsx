@@ -37,6 +37,7 @@ const FloatingMessage = ({ message }: { message: MessageType }) => {
               <Exclamation />
             </div>
           )}
+          <div className="min-w-0 flex-1">
           <Markdown
             components={{
               p: ({ children }) => (
@@ -57,6 +58,7 @@ const FloatingMessage = ({ message }: { message: MessageType }) => {
           >
             {content}
           </Markdown>
+          </div>
         </div>
         {isFirstMessage && <BubbleQuestions />}
         {isAssistantLoading && <MessageLoader />}
