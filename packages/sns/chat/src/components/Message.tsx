@@ -15,6 +15,7 @@ const Message = ({ message }: { message: MessageType }) => {
   const { t } = useTranslation();
   const isUserMessage = role === 'user';
   const isAssistantLoading = role === 'assistant' && isLoading;
+  const isWaitingFirstToken = isAssistantLoading && !content && !error;
 
   return (
     <section
@@ -37,10 +38,14 @@ const Message = ({ message }: { message: MessageType }) => {
       <div className="flex flex-col w-full overflow-hidden">
         <div
           className={clsx('message-content rounded px-[12px] py-[12px] md:px-[20px] md:py-[16px]', {
+            'self-start': isWaitingFirstToken,
             'bg-primary text-white': isUserMessage,
             'bg-[#f4fafb] border border-[#d9e5e8] border-l-[3px] border-l-[#b8d9e2]': !isUserMessage,
           })}
         >
+          {isWaitingFirstToken ? (
+            <MessageLoader />
+          ) : (
           <Markdown
             components={{
               p: ({ children }) => (
@@ -61,12 +66,13 @@ const Message = ({ message }: { message: MessageType }) => {
           >
             {content}
           </Markdown>
+          )}
         </div>
-        {isAssistantLoading && <MessageLoader />}
+        {isAssistantLoading && !isWaitingFirstToken && <MessageLoader />}
       </div>
       </div>
       {isFirstMessage && (
-        <div className="mt-[24px] md:mt-[28px]">
+        <div className="mt-[24px] md:mt-[28px] empty:hidden">
           <BubbleQuestions />
         </div>
       )}
