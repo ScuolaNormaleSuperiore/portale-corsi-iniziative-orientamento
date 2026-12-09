@@ -28,6 +28,16 @@ return [
     ],
     'list' => [
         'basic_query_fields' => ['id'],
+        'actions' => [
+            'set' => [
+                'allowed_fields' => [
+                    'news_attive',
+                    'eventi_attivi',
+                    'fascia_partner_attiva',
+                    'social_attivi',
+                ],
+            ],
+        ],
         'dependencies' => [
             'search' => 'search',
         ],

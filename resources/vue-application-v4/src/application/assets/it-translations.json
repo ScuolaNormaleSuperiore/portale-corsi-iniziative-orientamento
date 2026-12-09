@@ -1099,5 +1099,11 @@
     "impostazioni.fields.brand_tagline.label": "Brand tagline",
     "impostazioni.fields.fascia_partner_attiva.label": "Fascia partner attiva",
     "impostazioni.fields.media_policy_url.label": "Media policy url",
-    "impostazioni.fields.logo.label": "Logo"
+    "impostazioni.fields.logo.label": "Logo",
+    "impostazioni.fields.social_attivi.label": "Social attivi",
+    "impostazioni.fields.social_instagram_url.label": "URL Instagram",
+    "impostazioni.fields.social_bluesky_url.label": "URL Bluesky",
+    "impostazioni.fields.social_linkedin_url.label": "URL LinkedIn",
+    "impostazioni.fields.social_facebook_url.label": "URL Facebook",
+    "impostazioni.fields.social_youtube_url.label": "URL YouTube"
 }
