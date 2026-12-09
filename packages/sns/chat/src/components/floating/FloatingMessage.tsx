@@ -14,6 +14,7 @@ const FloatingMessage = ({ message }: { message: MessageType }) => {
   const { t } = useTranslation();
   const isUserMessage = role === 'user';
   const isAssistantLoading = role === 'assistant' && isLoading;
+  const isWaitingFirstToken = isAssistantLoading && !content && !error;
 
   return (
     <section
@@ -26,7 +27,9 @@ const FloatingMessage = ({ message }: { message: MessageType }) => {
       </span>
       <div className={clsx('flex flex-col w-full overflow-hidden')}>
         <div
-          className={clsx('message-content flex items-center px-2 py-1.5 text-xs rounded-md ', {
+          className={clsx('message-content flex items-center text-xs rounded-md ', {
+            'px-2 py-1.5': !isWaitingFirstToken,
+            'self-start px-4 py-3': isWaitingFirstToken,
             'ms-12 bg-primary text-white': isUserMessage,
             'ms-3 me-9 bg-white border-l-[#b8d9e2] border-l-4 border-[#d9e5e8] border-t border-r border-b':
               !isUserMessage,
@@ -37,6 +40,9 @@ const FloatingMessage = ({ message }: { message: MessageType }) => {
               <Exclamation />
             </div>
           )}
+          {isWaitingFirstToken ? (
+            <MessageLoader />
+          ) : (
           <div className="min-w-0 flex-1">
           <Markdown
             components={{
@@ -59,9 +65,14 @@ const FloatingMessage = ({ message }: { message: MessageType }) => {
             {content}
           </Markdown>
           </div>
+          )}
         </div>
         {isFirstMessage && <BubbleQuestions />}
-        {isAssistantLoading && <MessageLoader />}
+        {isAssistantLoading && !isWaitingFirstToken && (
+          <div className="ms-4">
+            <MessageLoader />
+          </div>
+        )}
       </div>
     </section>
   );
