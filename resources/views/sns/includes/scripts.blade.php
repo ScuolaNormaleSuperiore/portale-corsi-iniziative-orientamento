@@ -214,4 +214,21 @@
 </script>
 <!-- End Matomo Code -->
 
+<script>
+    // Bootstrap Italia blocca lo scroll delle modali con body position:fixed e alla chiusura
+    // ripristina la posizione con window.scrollTo: con scroll-behavior smooth su <html>
+    // la pagina ripartiva dall'alto con un'animazione (effetto "rimbalzo").
+    (function () {
+        var root = document.documentElement;
+        document.addEventListener('hide.bs.modal', function () {
+            root.style.scrollBehavior = 'auto';
+        });
+        document.addEventListener('hidden.bs.modal', function () {
+            setTimeout(function () {
+                root.style.scrollBehavior = '';
+            }, 0);
+        });
+    })();
+</script>
+
 @yield('extra-scripts')

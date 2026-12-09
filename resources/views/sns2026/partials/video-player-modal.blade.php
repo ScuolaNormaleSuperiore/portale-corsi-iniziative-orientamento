@@ -110,7 +110,7 @@
 
         modalEl.addEventListener('hidden.bs.modal', function () {
             if (lastTrigger) {
-                lastTrigger.focus();
+                lastTrigger.focus({ preventScroll: true });
             }
         });
     })();
