@@ -72,6 +72,25 @@ export const initializeShadowRoot = async (
 /**
  * Carica gli stili dal documento principale nello shadow root
  */
+/**
+ * Le regole @font-face dentro uno shadow root non vengono applicate: il font delle
+ * Bootstrap Icons va dichiarato nel documento. Si copia solo quella regola, così il
+ * resto del CSS della chat non tocca la pagina che la ospita.
+ */
+const exposeIconFontFaces = (cssText: string, href: string): void => {
+	if (document.head.querySelector(`style[data-chat-fonts="${href}"]`)) return;
+
+	const fontFaces = (cssText.match(/@font-face\s*\{[^}]*\}/g) || []).filter(
+		(rule) => rule.includes('bootstrap-icons'),
+	);
+	if (fontFaces.length === 0) return;
+
+	const style = document.createElement('style');
+	style.textContent = fontFaces.join('\n');
+	style.setAttribute('data-chat-fonts', href);
+	document.head.appendChild(style);
+};
+
 const loadStyles = async (
 	shadowRoot: ShadowRoot,
 	styleSelector: string,
@@ -103,6 +122,7 @@ const loadStyles = async (
 				style.textContent = cssText;
 				style.setAttribute('data-href', href);
 				shadowRoot.appendChild(style);
+				exposeIconFontFaces(cssText, href);
 			} catch (error) {
 				console.error(
 					`Errore nel caricamento dello stile da ${link.getAttribute('href')}:`,

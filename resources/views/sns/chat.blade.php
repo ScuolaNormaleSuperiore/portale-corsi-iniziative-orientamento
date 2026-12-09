@@ -1,7 +1,7 @@
 @extends('sns.layouts.app')
 @section('content-body')
 <h1 class="visually-hidden">{{ $pageTitle }}</h1>
-<div class="container">
+<div class="container my-4 my-lg-5">
 <div id="chat-container">
     <div class="d-none" id="chat" data-page-chat-title="{{ $chatTitle }}" data-user-avatar="{{ $userAvatar }}"
         data-faqs="{{ $faqs->toJson() }}" data-first-answer="{{ $firstAnswer }}"
@@ -20,7 +20,8 @@
 <script src="{{ $asset }}" defer></script>
 @endforeach
 @foreach ($assets['css'] as $asset)
-<link data-chat-styles rel="stylesheet" href="{{ $asset }}">
+{{-- Stili solo per lo shadow DOM della chat: vedi utils/shadow.ts e partials/floating-chat --}}
+<link data-chat-styles rel="preload" as="style" href="{{ $asset }}">
 @endforeach
 <script>
     document.addEventListener('DOMContentLoaded', () => {
