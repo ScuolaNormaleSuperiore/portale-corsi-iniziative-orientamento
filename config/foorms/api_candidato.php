@@ -121,6 +121,15 @@ return [
             "gen2_titolo_studio_id" => [
                 'options' => 'model:TitoloStudio',
             ],
+            "frat1_titolo_studio_id" => [
+                'options' => 'model:TitoloStudio',
+            ],
+            "frat2_titolo_studio_id" => [
+                'options' => 'model:TitoloStudio',
+            ],
+            "frat3_titolo_studio_id" => [
+                'options' => 'model:TitoloStudio',
+            ],
             "gen1_professione_id" => [
                 'options' => 'model:Professione',
             ],
@@ -137,56 +146,56 @@ return [
 
             ],
             "olimpiadi_matematica" => [
-                'options' => 'enum:App\\Enums\\OlimpiadiMatematica',
+                'options' => 'enum:'.\App\Enums\OlimpiadiMatematica::class,
                 'nulloption' => false,
                 'default' => 'nessuna_partecipazione',
             ],
             "olimpiadi_fisica" => [
-                'options' => 'enum:App\\Enums\\OlimpiadiFisica',
+                'options' => 'enum:'.\App\Enums\OlimpiadiFisica::class,
                 'nulloption' => false,
                 'default' => 'nessuna_partecipazione',
             ],
 
             'olimpiadi_matematica_squadre' => [
-                'options' => 'enum:App\\Enums\\OlimpiadiMatematicaSquadre',
+                'options' => 'enum:'.\App\Enums\OlimpiadiMatematicaSquadre::class,
                 'nulloption' => false,
                 'default' => 'nessuna_partecipazione',
             ],
             'olimpiadi_matematica_squadre_femminili' => [
-                'options' => 'enum:App\\Enums\\OlimpiadiMatematicaSquadreFemminili',
+                'options' => 'enum:'.\App\Enums\OlimpiadiMatematicaSquadreFemminili::class,
                 'nulloption' => false,
                 'default' => 'nessuna_partecipazione',
             ],
             'olimpiadi_fisica_squadre_miste' => [
-                'options' => 'enum:App\\Enums\\OlimpiadiFisicaSquadreMiste',
+                'options' => 'enum:'.\App\Enums\OlimpiadiFisicaSquadreMiste::class,
                 'nulloption' => false,
                 'default' => 'nessuna_partecipazione',
             ],
             'olimpiadi_scienze_naturali' => [
-                'options' => 'enum:App\\Enums\\OlimpiadiScienzeNaturali',
+                'options' => 'enum:'.\App\Enums\OlimpiadiScienzeNaturali::class,
                 'nulloption' => false,
                 'default' => 'nessuna_partecipazione',
             ],
             'giochi_chimica' => [
-                'options' => 'enum:App\\Enums\\GiochiChimica',
+                'options' => 'enum:'.\App\Enums\GiochiChimica::class,
                 'nulloption' => false,
                 'default' => 'nessuna_partecipazione',
             ],
             'olimpiadi_informatica' => [
-                'options' => 'enum:App\\Enums\\OlimpiadiInformatica',
+                'options' => 'enum:'.\App\Enums\OlimpiadiInformatica::class,
                 'nulloption' => false,
                 'default' => 'nessuna_partecipazione',
             ],
             'stages' => [
-                'options' => 'enum:App\\Enums\\Stages',
+                'options' => 'enum:'.\App\Enums\Stages::class,
                 'nulloption' => false,
             ],
             'gare_internazionali' => [
-                'options' => 'enum:App\\Enums\\GareInternazionali',
+                'options' => 'enum:'.\App\Enums\GareInternazionali::class,
                 'nulloption' => false,
             ],
             'gare_umanistiche' => [
-                'options' => 'enum:App\\Enums\\GareUmanistiche',
+                'options' => 'enum:'.\App\Enums\GareUmanistiche::class,
                 'nulloption' => false,
             ],
             "partecipazione_concorsi" => [
@@ -238,7 +247,7 @@ return [
 
             ],
             "status" => [
-                "options" => 'enum:App\\Enums\\CandidatoStatuses',
+                "options" => 'enum:'.\App\Enums\CandidatoStatuses::class,
             ],
             "conferma" => [
 
@@ -346,6 +355,7 @@ return [
     ],
     'list' => [
         'model' => 'candidato',
+        'basic_query_fields' => ['cognome', 'nome', 'codice_fiscale'],
         'actions' => [
         ],
         'allowed_actions' => [
@@ -373,7 +383,7 @@ return [
 
             ],
             "status" => [
-                "options" => 'enum:App\\Enums\\CandidatoStatuses',
+                "options" => 'enum:'.\App\Enums\CandidatoStatuses::class,
             ],
             "tipo_text" => [
 
@@ -479,7 +489,7 @@ return [
 
             ],
             "status" => [
-                "options" => 'enum:App\\Enums\\CandidatoStatuses',
+                "options" => 'enum:'.\App\Enums\CandidatoStatuses::class,
             ],
             "data_nascita" => [
 

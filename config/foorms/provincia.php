@@ -94,7 +94,7 @@ return [
     ],
     'list' => [
 
-        'basic_query_fields' => ['nome'],
+        'basic_query_fields' => ['nome','sigla'],
         'dependencies' => [
             'search' => 'search',
         ],

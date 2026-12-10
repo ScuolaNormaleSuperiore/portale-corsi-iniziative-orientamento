@@ -16,6 +16,8 @@ return new class extends Migration {
 		Schema::create('{{$migrationTable}}', function(Blueprint $table)
 		{
             {{$migrationCampi}}
+            {{$timestamps}}
+            {{$ownerships}}
 		});
 	}
 

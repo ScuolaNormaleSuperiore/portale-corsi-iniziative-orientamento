@@ -1,6 +1,6 @@
 <?php
 
-return array (
+return [
   'name' => 'username',
   'id' => 'id',
   'codice' => 'codice',
@@ -58,6 +58,9 @@ return array (
   'classe' => 'classe',
   'gen1_titolo_studio_id' => 'Titolo studio genitore 1 ',
   'gen2_titolo_studio_id' => 'Titolo studio genitore 2',
+  'frat1_titolo_studio_id' => 'Titolo studio fratello/sorella maggiore 1',
+  'frat2_titolo_studio_id' => 'Titolo studio fratello/sorella maggiore 2',
+  'frat3_titolo_studio_id' => 'Titolo studio fratello/sorella maggiore 3',
   'gen1_professione_id' => 'Professione genitore 1',
   'gen2_professione_id' => 'Professione genitore 2',
   'gen1_professione_altro' => 'Professione genitore 1 (altro)',
@@ -99,7 +102,7 @@ return array (
   'scuola' => 'Scuola',
   'testo_it' => 'testo it',
   'video_id' => 'Youtube ID',
-  'categoria_id' => 'categoria id',
+  'categoria_id' => 'categoria',
   'token' => 'token',
   'created_at' => 'created at',
   'approvata' => 'approvata',
@@ -129,4 +132,10 @@ return array (
   'max_candidature_scuola' => 'Max candidature x scuola',
   'domanda' => 'domanda',
   'risposta' => 'risposta',
-);
+  'has_candidature' => 'Candidature dal sito',
+  'giorno' => 'giorno',
+  'orario1_inizio' => 'orario 1 (inizio)',
+  'orario2_inizio' => 'orario 2 (inizio)',
+    'orario1_fine' => 'orario 1 (fine)',
+    'orario2_fine' => 'orario 2 (fine)',
+];

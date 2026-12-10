@@ -11,10 +11,6 @@
         },
         {
             "type": "vcs",
-            "url": "http://github.com/gecche/laravel-theme"
-        },
-        {
-            "type": "vcs",
             "url": "http://github.com/gecche/laravel-breeze"
         },
         {
@@ -47,15 +43,19 @@
         },
         {
             "type": "vcs",
+            "url": "http://github.com/gecche/laravel-cupparis-datafile-json"
+        },
+        {
+            "type": "vcs",
             "url": "http://github.com/gecche/laravel-cupparis-appvars"
         },
         {
             "type": "vcs",
-            "url": "http://github.com/gecche/laravel-cupparis-model-skeleton"
+            "url": "http://github.com/gecche/laravel-cupparis-app"
         },
         {
             "type": "vcs",
-            "url": "http://github.com/gecche/laravel-cupparis-app"
+            "url": "http://github.com/gecche/laravel-cupparis-model-skeleton"
         },
         {
             "type": "vcs",
@@ -64,37 +64,45 @@
         {
             "type": "vcs",
             "url": "http://github.com/gecche/cup-geo-module"
+        },
+        {
+            "type" : "vcs",
+            "url": "http://github.com/marley71/cup-gui-vue"
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/workvivo/feeds"
         }
     ],
     "require": {
-        "php": "^8.1",
-        "24slides/laravel-saml2": "^2.4",
-        "barryvdh/laravel-ide-helper": "^2.13",
+        "barryvdh/laravel-ide-helper": "^3.7",
         "barryvdh/laravel-snappy": "^1.0",
+        "gecche/laravel-cupparis-app": "v13.x-dev",
+        "gecche/laravel-cupparis-appvars": "^13.0",
+        "guzzlehttp/guzzle": "^7.10",
+        "joshbrw/laravel-module-installer": "^2.0",
+        "laravel/framework": "^13.0",
+        "laravel/sanctum": "^4.3",
+        "laravel/tinker": "^v3.0",
+        "marley71/cup-gui-vue": "4.x-dev",
+        "nwidart/laravel-modules": "^13.0",
+        "gecche/laravel-fsm-model": "^2.0",
+        "scaler-tech/laravel-saml2": "^2.7",
         "cweagans/composer-patches": "^2.0",
         "endroid/qr-code": "^4.5",
-        "gecche/laravel-cupparis-app": "v10.x-dev",
-        "gecche/laravel-cupparis-appvars": "^10.0",
-        "gecche/laravel-cupparis-model-skeleton": "v10.x-dev",
-        "gecche/laravel-fsm-model": "^2.0",
-        "guzzlehttp/guzzle": "^7.2",
-        "hofmannsven/laravel-brevo": "^1.2",
-        "joshbrw/laravel-module-installer": "^2.0",
-        "laravel/framework": "^10.0",
-        "laravel/sanctum": "^3.2",
-        "laravel/tinker": "^2.8",
-        "maatwebsite/excel": "^3.1",
-        "nwidart/laravel-modules": "^10.0",
+        "hofmannsven/laravel-brevo": "^2",
+        "maatwebsite/excel": "^3.1.69",
         "spatie/laravel-sluggable": "^3.6",
-        "willvincent/feeds": "^2.6"
+        "willvincent/feeds": "^2.7"
     },
     "require-dev": {
-        "fakerphp/faker": "^1.9.1",
-        "laravel/breeze": "^1.20",
-        "laravel/sail": "^1.21",
-        "mockery/mockery": "^1.5.1",
-        "nunomaduro/collision": "^7.0",
-        "phpunit/phpunit": "^10.0",
+        "fakerphp/faker": "^1.24",
+        "laravel/pail": "^1.2.6",
+        "laravel/pint": "^1.29",
+        "laravel/sail": "^1.55",
+        "mockery/mockery": "^1.6",
+        "nunomaduro/collision": "^8.9",
+        "phpunit/phpunit": "^12.0",
         "spatie/laravel-ignition": "^2.0"
     },
     "autoload": {
@@ -131,11 +139,6 @@
     "extra": {
         "laravel": {
             "dont-discover": []
-        },
-        "composer-patches": {
-            "patch-levels": {
-                "onelogin/php-saml": "-p1"
-            }
         }
     },
     "config": {
@@ -144,7 +147,8 @@
         "sort-packages": true,
         "allow-plugins": {
             "cweagans/composer-patches": true,
-            "joshbrw/laravel-module-installer": true
+            "joshbrw/laravel-module-installer": true,
+            "wikimedia/composer-merge-plugin": true
         }
     },
     "minimum-stability": "dev",

@@ -81,6 +81,7 @@ return [
     ],
     'list' => [
 
+        'basic_query_fields' => ['domanda'],
         'dependencies' => [
             'search' => 'search',
         ],

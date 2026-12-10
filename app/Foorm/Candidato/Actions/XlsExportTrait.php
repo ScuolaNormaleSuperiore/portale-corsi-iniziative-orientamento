@@ -89,6 +89,9 @@ trait XlsExportTrait
             'Email',
             'Titolo di studio del padre',
             'Titolo di studio della madre',
+            'Titolo studio fratello/sorella maggiore 1',
+            'Titolo studio fratello/sorella maggiore 2',
+            'Titolo studio fratello/sorella maggiore 3',
 
             'Professione del padre',
             'Professione del padre (altro)',
@@ -326,6 +329,20 @@ trait XlsExportTrait
     }
 
     protected function getCsvFieldGen2TitoloStudioId($value)
+    {
+        return $this->getFromArray($value, $this->titoliStudio);
+    }
+
+    protected function getCsvFieldFrat1TitoloStudioId($value)
+    {
+        return $this->getFromArray($value, $this->titoliStudio);
+    }
+
+    protected function getCsvFieldFrat2TitoloStudioId($value)
+    {
+        return $this->getFromArray($value, $this->titoliStudio);
+    }
+    protected function getCsvFieldFrat3TitoloStudioId($value)
     {
         return $this->getFromArray($value, $this->titoliStudio);
     }

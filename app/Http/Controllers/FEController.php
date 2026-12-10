@@ -3,15 +3,18 @@
 namespace App\Http\Controllers;
 
 use App\Models\Avviso;
+use App\Models\CategoriaIniziativa;
 use App\Models\Classe;
 use App\Models\Copertina;
 use App\Models\Corso;
 use App\Models\Evento;
+use App\Models\Impostazioni;
 use App\Models\Iniziativa;
 use App\Models\MateriaOrientamento;
 use App\Models\News;
 use App\Models\Pagina;
 use App\Models\PaginaInfo;
+use App\Models\PaginaLaNormale;
 use App\Models\PaginaOrientamento;
 use App\Models\SezioneLayout;
 use App\Models\StudenteOrientamento;
@@ -30,6 +33,7 @@ use Illuminate\Support\Str;
 
 class FEController extends Controller
 {
+    private const VIDEO_SHOWCASE_LIMIT = 4;
     /**
      * Create a new controller instance.
      *
@@ -99,16 +103,17 @@ class FEController extends Controller
             //->limit(6)
             ->get();
 
-        $news = News::where('attivo', 1)
-            ->whereNotNull('evidenza')
-            ->orderBy('evidenza', 'ASC')
-            ->limit(4)
-            ->get();
+        $impostazioni = Impostazioni::current();
 
-        $corsi = Corso::where('attivo', 1)
-            ->where('homepage', 1)
-            ->orderBy('titolo', 'ASC')
-            ->get();
+        $news = $impostazioni->news_attive
+            ? News::where('attivo', 1)
+                ->whereNotNull('evidenza')
+                ->orderBy('evidenza', 'ASC')
+                ->limit(4)
+                ->get()
+            : collect();
+
+        $homeIniziative = $this->getHomeIniziativeData();
 
         $feeds = $this->getFeeds();
 
@@ -116,21 +121,27 @@ class FEController extends Controller
 
         $newsBasse = $news->where('evidenza', '>', 1)->all();
 
-        $eventi         = Evento::where('attivo', 1)
-            ->whereIn('evidenza', [1, 2, 3])
-            ->orderBy('evidenza', 'ASC')
-            ->get();
-        $eventoSpeciale = Evento::where('attivo', 1)
-            ->where('evidenza', 9)
-            ->first();
+        $eventi = $impostazioni->eventi_attivi
+            ? Evento::where('attivo', 1)
+                ->whereIn('evidenza', [1, 2, 3])
+                ->orderBy('evidenza', 'ASC')
+                ->get()
+            : collect();
+        $eventoSpeciale = $impostazioni->eventi_attivi
+            ? Evento::where('attivo', 1)
+                ->where('evidenza', 9)
+                ->first()
+            : null;
 
-        $video = Video::where('attivo', 1)
-            ->where('homepage', 1)
-            ->orderBy('ordine', 'ASC')
-            ->limit(3)
-            ->get();
+        $videoShowcase = $this->getHomepageVideoShowcase();
+        $videoFeatured = $videoShowcase['featured'];
+        $videoPreviews = $videoShowcase['previews'];
 
-        $copertina = Copertina::find(1);
+        $copertina = Copertina::with('fotos')->find(1);
+
+        $paginaLaNormale = PaginaLaNormale::with(['fotos', 'statistiche'])->find(1);
+
+        $tutorAttivi = StudenteOrientamento::where('attivo', 1)->count();
 
         return view('index', compact(
             'pagine',
@@ -138,11 +149,45 @@ class FEController extends Controller
             'eventi',
             'eventoSpeciale',
             'avvisi',
-            'video',
+            'videoFeatured',
+            'videoPreviews',
             'feeds',
             'copertina',
-            'corsi'
+            'homeIniziative',
+            'impostazioni',
+            'paginaLaNormale',
+            'tutorAttivi'
         ));
+    }
+
+    protected function getHomeIniziativeData(): array
+    {
+        $with = [
+            'categorie',
+            'corsi' => fn ($q) => $q->where('attivo', 1)->with('fotos'),
+        ];
+
+        $iniziative = Iniziativa::with($with)
+            ->where('attivo', 1)
+            ->orderBy('data_chiusura', 'ASC')
+            ->orderBy('titolo', 'ASC')
+            ->get();
+
+        $categorie = CategoriaIniziativa::orderBy('nome')->get();
+        $conteggiCategorie = $categorie->mapWithKeys(
+            fn ($categoria) => [
+                $categoria->id => $iniziative
+                    ->filter(fn ($item) => $item->categorie->contains('id', $categoria->id))
+                    ->count(),
+            ]
+        );
+
+        return [
+            'iniziative' => $iniziative,
+            'categorie' => $categorie,
+            'conteggiCategorie' => $conteggiCategorie,
+            'conteggioTotale' => $iniziative->count(),
+        ];
     }
 
     public function paginaOrientamento(Request $request, PaginaOrientamento $pagina)
@@ -159,6 +204,23 @@ class FEController extends Controller
         ];
         $headTitle = $pagina->titolo_it;
         return view('pagina-orientamento', compact('pagina', 'navleft', 'breadcrumbs','headTitle'));
+    }
+
+    public function paginaLaNormale(Request $request)
+    {
+
+        $paginaLaNormale = PaginaLaNormale::find(1);
+
+//        $navleft     = [
+//            'sezioni'  => $pagina->sezioni,
+//            'allegati' => $pagina->attachments,
+//        ];
+        $breadcrumbs = [
+            'Home'             => '/',
+            $paginaLaNormale->titolo_it => '#',
+        ];
+        $headTitle = $paginaLaNormale->titolo_it;
+        return view('pagina-la-normale', compact('paginaLaNormale',  'breadcrumbs','headTitle'));
     }
 
     public function pagina(Request $request, Pagina $pagina)
@@ -180,18 +242,33 @@ class FEController extends Controller
     {
 
         $descrizione = SezioneLayout::where('codice', 'sportello-studenti-intro')->firstOrNew();
-        $classi      = Classe::all();
+        $paginaLaNormale = PaginaLaNormale::with('aree')->find(1);
+        $areeByTitle = $paginaLaNormale?->aree->keyBy('titolo_it') ?? collect();
+
+        $classiCards = [];
         $studentiTotali = StudenteOrientamento::where('attivo', 1)->count();
-        if ($studentiTotali == 0) {
-            $classi = [];
+        if ($studentiTotali > 0) {
+            foreach (Classe::orderBy('nome_it')->get() as $classe) {
+                $tutorCount = StudenteOrientamento::where('attivo', 1)
+                    ->whereHas('materia', fn ($q) => $q->where('classe_id', $classe->id))
+                    ->count();
+
+                $classiCards[] = [
+                    'title' => $classe->nome_it,
+                    'text' => $areeByTitle->get($classe->nome_it)?->testo_it,
+                    'url' => '/sportello-studenti/' . $classe->slug_it,
+                    'tutors' => $tutorCount,
+                ];
+            }
         }
+
         $breadcrumbs = [
             'Home'                             => '/',
             'Sportello da studente a studente' => '#',
         ];
         $headTitle = 'Sportello da studente a studente';
 
-        return view('sportello-studenti', compact('descrizione', 'classi', 'breadcrumbs','headTitle'));
+        return view('sportello-studenti', compact('descrizione', 'classiCards', 'breadcrumbs', 'headTitle'));
     }
 
     public function orientamento(Request $request)
@@ -240,58 +317,75 @@ class FEController extends Controller
 
     public function infoCorso(Request $request, Corso $corso)
     {
+        $corso->load([
+            'fotos',
+            'attachments',
+            'provincia',
+            'iniziativa' => fn ($q) => $q->with(['categorie', 'corsi']),
+        ]);
 
-        if (!$corso->homepage) {
-            return redirect(RouteServiceProvider::HOME);
-        }
-        $iniziative = Iniziativa::with('corsi')
-            ->where('attivo', 1)
-            ->whereDate('data_apertura', '<=', date('Y-m-d'))
-            ->whereDate('data_chiusura', '>=', date('Y-m-d'))
-            ->orderBy('data_apertura', 'ASC')
-            ->get();
+        $iniziativa = $corso->iniziativa;
 
-        $corsi = Corso::where('attivo', 1)
-            ->where('homepage', 1)
-            ->orderBy('titolo', 'ASC')
-            ->get();
-
-        $descrizione = SezioneLayout::where('codice', 'info-corsi-intro')->firstOrNew();
-        $pagine      = PaginaInfo::where('attivo', 1)->orderBy('ordine', 'ASC')->orderBy('titolo_it', 'ASC')->get();
-
-        $navleft     = [
+        $navleft = [
             'allegati' => $corso->attachments,
         ];
-        $navleftInfo = [
-            'pagine' => $pagine->pluck('slug_it', 'id')->all(),
-        ];
-        $breadcrumbs = [];
-        $breadcrumbs['Home'] = '/';
-        if ($pagine->count() > 0) {
+
+        $breadcrumbs = ['Home' => '/'];
+        if ($iniziativa) {
+            $breadcrumbs[$iniziativa->titolo] = route('dettaglio-iniziativa', $iniziativa);
+        } else {
             $breadcrumbs['Info corsi'] = '/info-corsi';
         }
         $breadcrumbs[$corso->titolo] = '#';
-        $headTitle = "Info corso " . $corso->titolo;
-        return view('info-corso', compact('descrizione', 'navleftInfo', 'pagine', 'breadcrumbs', 'corso', 'navleft', 'iniziative', 'corsi','headTitle'));
+
+        $headTitle = $corso->titolo;
+
+        return view('info-corso', compact('breadcrumbs', 'corso', 'iniziativa', 'navleft', 'headTitle'));
     }
 
     public function sportelloStudentiClasse(Request $request, Classe $classe)
     {
+        $query = trim((string) $request->input('q', ''));
 
-        $studenti = StudenteOrientamento::whereHas('materia', function ($q) use ($classe) {
-            return $q->where('classe_id', $classe->id);
-        })
-            ->where('attivo', 1)
+        $studentiQuery = StudenteOrientamento::with(['materia', 'fotos'])
+            ->whereHas('materia', function ($q) use ($classe) {
+                return $q->where('classe_id', $classe->id);
+            })
+            ->where('attivo', 1);
+
+        if ($query !== '') {
+            $studentiQuery->where(function ($builder) use ($query) {
+                $builder->where('nome', 'like', '%' . $query . '%')
+                    ->orWhere('cognome', 'like', '%' . $query . '%')
+                    ->orWhereHas('materia', fn ($q) => $q->where('nome_it', 'like', '%' . $query . '%'));
+            });
+        }
+
+        $studenti = $studentiQuery
+            ->orderBy('cognome')
+            ->orderBy('nome')
             ->get();
 
-        $classi      = Classe::all();
+        $paginaLaNormale = PaginaLaNormale::with('aree')->find(1);
+        $areaDescription = $paginaLaNormale?->aree->firstWhere('titolo_it', $classe->nome_it)?->testo_it;
+        $tutorsLead = 'Contatta liberamente una studentessa o uno studente disponibile: ti risponderà via email o potrà fissare un appuntamento online per parlare a voce. Nessuna prenotazione obbligatoria.';
+        $pageLead = trim(($areaDescription ? $areaDescription . ' ' : '') . $tutorsLead);
+
         $breadcrumbs = [
             'Home'                             => '/',
             'Sportello da studente a studente' => '/sportello-studenti',
             'Tutor ' . $classe->nome_it => '/sportello-studenti/' . $classe->id,
         ];
-        $headTitle = 'Tutor ' . $classe->nome_it . ' - ' . 'Sportello da studente a studente';
-        return view('sportello-studenti-classe', compact('studenti', 'breadcrumbs','headTitle'));
+        $headTitle = 'Tutor ' . $classe->nome_it . ' - Sportello da studente a studente';
+
+        return view('sportello-studenti-classe', compact(
+            'studenti',
+            'classe',
+            'query',
+            'pageLead',
+            'breadcrumbs',
+            'headTitle'
+        ));
     }
 
 
@@ -303,17 +397,30 @@ class FEController extends Controller
 
         switch ($className) {
             case Video::class:
-                $items->orderBy('titolo_it', 'DESC');
+                $items->with(['categoria', 'fotos'])->orderBy('titolo_it', 'ASC');
                 if ($filter) {
                     $items->where(function ($q) use ($filter) {
                         return $q->where('titolo_it', 'LIKE', '%' . $filter . '%')
                             ->orWhere('descrizione_it', 'LIKE', '%' . $filter . '%');
                     });
                 }
-                $categoriaSelected = intval($request->get('video-categoria'));
-                Log::info("CAT::::" . $categoriaSelected);
+                $categoriaSelected = intval($request->get('categoria') ?: $request->get('video-categoria'));
                 if ($categoriaSelected > 0) {
                     $items->where('materia_id', $categoriaSelected);
+                }
+                break;
+            case Evento::class:
+                $items->with('fotos')->orderBy('data', 'ASC')->orderBy('titolo_it', 'ASC');
+
+                $mese = $request->get('mese');
+                if ($mese && preg_match('/^\d{4}-\d{2}$/', $mese)) {
+                    [$year, $month] = explode('-', $mese);
+                    $items->whereYear('data', $year)->whereMonth('data', $month);
+                }
+
+                $periodo = $request->get('periodo', 'tutti');
+                if ($periodo === 'futuri') {
+                    $items->where('data', '>=', Carbon::today()->toDateString());
                 }
                 break;
             default:
@@ -349,21 +456,155 @@ class FEController extends Controller
         return view('archivio-news', compact('items', 'filter', 'breadcrumbs','headTitle'));
     }
 
+    protected function getEventiMesiConEventi(): array
+    {
+        $mesi = Evento::where('attivo', 1)
+            ->whereNotNull('data')
+            ->selectRaw("DATE_FORMAT(data, '%Y-%m') as mese")
+            ->distinct()
+            ->orderBy('mese')
+            ->pluck('mese');
+
+        $options = ['' => 'Tutti i mesi'];
+        foreach ($mesi as $mese) {
+            $date = Carbon::createFromFormat('Y-m', $mese)->locale('it_IT');
+            $options[$mese] = ucfirst($date->translatedFormat('F Y'));
+        }
+
+        return $options;
+    }
+
+    public function archivioIniziative(Request $request)
+    {
+        $descrizione = SezioneLayout::where('codice', 'info-corsi-intro')->firstOrNew();
+        $query = trim((string) $request->get('q', ''));
+        $categoriaSelected = (int) $request->get('categoria', 0);
+        $ordine = $request->get('ordine', 'data_chiusura');
+
+        $itemsQuery = Iniziativa::with([
+            'categorie',
+            'corsi' => fn ($q) => $q->where('attivo', 1)->with('fotos'),
+        ])->where('attivo', 1);
+
+        if ($query !== '') {
+            $itemsQuery->where(function ($builder) use ($query) {
+                $builder->where('titolo', 'like', '%' . $query . '%')
+                    ->orWhere('descrizione', 'like', '%' . $query . '%');
+            });
+        }
+
+        if ($categoriaSelected > 0) {
+            $itemsQuery->whereHas('categorie', fn ($q) => $q->where('categorie_iniziative.id', $categoriaSelected));
+        }
+
+        if ($ordine === 'titolo') {
+            $itemsQuery->orderBy('titolo', 'ASC');
+        } else {
+            $itemsQuery->orderBy('data_chiusura', 'ASC')->orderBy('titolo', 'ASC');
+        }
+
+        $items = $itemsQuery->paginate(Config::get('sns.per-page'))->withQueryString();
+
+        $categorie = CategoriaIniziativa::orderBy('nome')->pluck('nome', 'id');
+
+        $breadcrumbs = [
+            'Home'      => '/',
+            'Attività'  => '#',
+        ];
+        $headTitle = 'Attività di orientamento';
+        $pageLead = null;
+
+        return view('archivio-iniziative', compact(
+            'items',
+            'query',
+            'categoriaSelected',
+            'ordine',
+            'categorie',
+            'descrizione',
+            'breadcrumbs',
+            'headTitle',
+            'pageLead'
+        ));
+    }
+
+    public function dettaglioIniziativa(Request $request, Iniziativa $iniziativa)
+    {
+        if (!$iniziativa->attivo) {
+            return redirect(RouteServiceProvider::HOME);
+        }
+
+        $iniziativa->load([
+            'categorie',
+            'corsi' => fn ($q) => $q->where('attivo', 1)
+                ->orderBy('data_inizio')
+                ->with(['fotos', 'attachments', 'provincia']),
+        ]);
+
+        $iniziativeCorrelate = $this->getIniziativeCorrelate($iniziativa);
+
+        $breadcrumbs = [
+            'Home'                      => '/',
+            'Attività di orientamento'  => '/archivio-iniziative',
+            $iniziativa->titolo        => '#',
+        ];
+        $headTitle = $iniziativa->titolo;
+        $pageLead = null;
+
+        return view('dettaglio-iniziativa', compact('iniziativa', 'iniziativeCorrelate', 'breadcrumbs', 'headTitle', 'pageLead'));
+    }
+
+    protected function getIniziativeCorrelate(Iniziativa $iniziativa, int $limit = 3)
+    {
+        $categoryIds = $iniziativa->categorie->pluck('id')->filter()->values();
+
+        if ($categoryIds->isEmpty()) {
+            return collect();
+        }
+
+        return Iniziativa::query()
+            ->where('attivo', 1)
+            ->where('id', '!=', $iniziativa->getKey())
+            ->whereHas('categorie', fn ($q) => $q->whereIn('categorie_iniziative.id', $categoryIds))
+            ->with([
+                'categorie',
+                'corsi' => fn ($q) => $q->where('attivo', 1)->with('fotos'),
+            ])
+            ->withCount([
+                'categorie as categorie_match_count' => fn ($q) => $q->whereIn('categorie_iniziative.id', $categoryIds),
+            ])
+            ->orderByDesc('categorie_match_count')
+            ->orderByDesc('data_apertura')
+            ->limit($limit)
+            ->get();
+    }
+
     public
     function archivioEventi(
         Request $request,
     ) {
 
-        $filter = $request->get('filter');
+        $meseSelected = $request->get('mese', '');
+        $periodoSelected = $request->get('periodo', 'tutti');
 
-        $items = $this->getArchivioItems($request, $filter, Evento::class);
+        $items = $this->getArchivioItems($request, null, Evento::class);
+        $mesi = $this->getEventiMesiConEventi();
 
         $breadcrumbs = [
             'Home'   => '/',
             'Eventi' => '#',
         ];
-        $headTitle = "Eventi";
-        return view('archivio-eventi', compact('items', 'filter', 'breadcrumbs','headTitle'));
+        $headTitle = 'Eventi in calendario';
+        $pageLead = 'Appuntamenti aperti al pubblico, open day e incontri organizzati dalla Scuola Normale.';
+
+        return view('archivio-eventi', compact(
+            'items',
+            'breadcrumbs',
+            'headTitle',
+            'pageLead',
+            'mesi',
+            'meseSelected',
+            'periodoSelected'
+        ));
     }
 
 
@@ -374,21 +615,37 @@ class FEController extends Controller
 
         $descrizione = SezioneLayout::where('codice', 'video-intro')->firstOrNew();
 
-        $filter            = $request->get('filter');
-        $categoriaSelected = $request->get('video-categoria');
+        $filter = $request->get('q') ?: $request->get('filter');
+        $categoriaSelected = $request->get('categoria') ?: $request->get('video-categoria');
+
+        $videoShowcase = $this->getHomepageVideoShowcase();
+        $featured = $videoShowcase['featured'];
+        $previews = $videoShowcase['previews'];
 
         $items = $this->getArchivioItems($request, $filter, Video::class);
 
         $categorie = (new MateriaOrientamento())->getForSelectList();
 
-        //        $items = $this->getArchivioItems($request,$filter,Video::class);
-
         $breadcrumbs = [
             'Home'  => '/',
             'Video' => '#',
         ];
-        $headTitle = "Video";
-        return view('archivio-video', compact('items', 'filter', 'descrizione', 'breadcrumbs', 'categoriaSelected', 'categorie','headTitle'));
+        $headTitle = 'Video';
+        $pageLead = strip_tags($descrizione->testo_it ?? '')
+            ?: 'Scopri la Scuola Normale Superiore attraverso incontri, racconti e approfondimenti: guarda i video e trova i contenuti che ti interessano.';
+
+        return view('archivio-video', compact(
+            'items',
+            'filter',
+            'descrizione',
+            'breadcrumbs',
+            'categoriaSelected',
+            'categorie',
+            'headTitle',
+            'pageLead',
+            'featured',
+            'previews'
+        ));
     }
 
     public
@@ -416,20 +673,30 @@ class FEController extends Controller
         Evento $evento,
     ) {
 
-        $navleft     = [
-            'sezioni'          => $evento->sezioni,
-            'luogo_evento'     => $evento->luogo,
-            'data_evento'      => $evento->data,
-            'orario_evento'    => $evento->orario,
-            'data_fine_evento' => $evento->data_fine,
-            'allegati'         => $evento->attachments,
-        ];
+        $evento->load(['sezioni', 'fotos', 'attachments']);
+
         $breadcrumbs = [
             'Home'             => '/',
-            'Notizie'          => '/archivio-eventi',
+            'Eventi'           => '/archivio-eventi',
             $evento->titolo_it => '#',
         ];
-        return view('dettaglio-evento', compact('evento', 'navleft', 'breadcrumbs'));
+        $headTitle = $evento->titolo_it;
+
+        return view('dettaglio-evento', compact('evento', 'breadcrumbs', 'headTitle'));
+    }
+
+    public function newsletter(Request $request)
+    {
+        $breadcrumbs = [
+            'Home'       => '/',
+            'Newsletter' => '#',
+        ];
+        $headTitle    = 'Newsletter';
+        $pageTitle    = 'Resta aggiornato sulle nostre attività';
+        $pageLead     = 'Iscriviti alla newsletter per ricevere in anteprima informazioni su candidature, eventi e novità.';
+        $prefillEmail = trim((string) $request->get('email', ''));
+
+        return view('newsletter', compact('breadcrumbs', 'headTitle', 'pageTitle', 'pageLead', 'prefillEmail'));
     }
 
     public
@@ -443,7 +710,7 @@ class FEController extends Controller
     {
         // Don't touch this ...
         try {
-            $chatManifest     = file_get_contents(public_path('chat/manifest.json'));
+            $chatManifest     = file_get_contents(public_path('chat-app/manifest.json'));
             $chatManifestJSON = json_decode($chatManifest, true);
             $JSAssets         = $chatManifestJSON['entries']['index']['initial']['js'] ?? [];
             $CSSAssets        = $chatManifestJSON['entries']['index']['initial']['css'] ?? [];
@@ -495,51 +762,52 @@ class FEController extends Controller
         ];
         $questionsTitle = 'Prova a farmi queste domande...';
         $pageTitle              = 'Parla con noi';
-        $chatTitle = 'Chiedi al nostro chatbot!';
+        $chatTitle = 'Chiedi al nostro assistente';
+        $chatLead = 'Ti diamo una mano con informazioni su corsi, scadenze, candidature e sullo Sportello da studente a studente. Fai pure le tue domande: cercheremo di risponderti in modo veloce e chiaro.';
         $info = [
             'items' => [
                 [
                     'bsIcon' => 'info-circle',
                     'title' => 'Parla con noi',
-                    'text' => 'Se preferite interagire con un operatore o operatrice o avete esigenze specifiche, vi invitiamo a contattarci direttamente ai seguenti recapiti, durante gli orari di ufficio:',
+                    'text' => "Se preferisci interagire con un operatore o un'operatrice, o hai esigenze specifiche, contattaci direttamente ai seguenti recapiti durante gli orari di ufficio.",
                 ],
                 [
                     'bsIcon' => 'clock',
                     'title' => 'Orari ufficio',
                     'list' => [
                         [
-                            'key' => 'Lunedì - Venerdì:',
-                            'value' => '09:30 - 12:30',
+                            'key' => 'Lunedì – Giovedì',
+                            'value' => '09:30 – 12:30 · 14:30 – 16:30',
                         ],
                         [
-                            'key' => 'Lunedì, Martedì, Mercoledì, Giovedì:',
-                            'value' => '14:30 - 16:30',
+                            'key' => 'Venerdì',
+                            'value' => '09:30 – 12:30',
                         ],
                     ],
                 ],
                 [
-                    'bsIcon' => 'ear',
+                    'bsIcon' => 'telephone',
                     'title' => 'Scrivi o chiama',
                     'list' => [
                         [
-                            'key' => 'Email:',
+                            'key' => 'Email',
                             'value' => 'orientamento@sns.it',
                             'valueType' => 'email',
                         ],
                         [
-                            'key' => 'Telefono:',
+                            'key' => 'Telefono',
                             'value' => '+39 050 50 9307 / 9670 / 9057 / 9493',
                         ],
                         [
-                            'key' => 'Cellulare:',
+                            'key' => 'Cellulare',
                             'value' => '+39 331 6990724 / +39 347 1092201',
                         ],
                     ],
-                    'text' => 'Siamo a vostra disposizione per qualsiasi ulteriore informazione! Vi auguriamo una piacevole esperienza di consultazione e un buon percorso di orientamento presso la Scuola Normale Superiore.',
+                    'text' => 'Siamo a disposizione per qualsiasi informazione. Ti auguriamo un buon percorso di orientamento presso la Scuola Normale Superiore.',
                 ],
             ],
         ];
-        $firstAnswer = 'Ciao e benvenuti e benvenute nel chatbot informativo dei Corsi di Orientamento della Scuola Normale Superiore! Sono qui per darti una mano con tutte le informazioni di cui hai bisogno per orientarti nelle tue scelte di studio. Fai pure le tue domande, e cercherò di risponderti in modo veloce e chiaro.';
+        $firstAnswer = 'Ciao e benvenuto/a nel servizio informativo dei Corsi di Orientamento della Scuola Normale Superiore. Come posso aiutarti?';
 
         return view('sns.chat', [
             'assets'                 => [
@@ -553,7 +821,24 @@ class FEController extends Controller
             'questionsTitle'         => $questionsTitle,
             'info'                   => collect($info),
             'chatTitle'              => $chatTitle,
+            'chatLead'               => $chatLead,
             'headTitle'              => "Parla con noi",
         ]);
+    }
+
+    /** @return array{featured: ?\App\Models\Video, previews: \Illuminate\Support\Collection} */
+    private function getHomepageVideoShowcase(): array
+    {
+        $showcaseVideos = Video::with(['categoria', 'fotos'])
+            ->where('attivo', 1)
+            ->where('homepage', 1)
+            ->orderBy('ordine', 'ASC')
+            ->limit(self::VIDEO_SHOWCASE_LIMIT)
+            ->get();
+
+        return [
+            'featured' => $showcaseVideos->first(),
+            'previews' => $showcaseVideos->slice(1, self::VIDEO_SHOWCASE_LIMIT - 1)->values(),
+        ];
     }
 }

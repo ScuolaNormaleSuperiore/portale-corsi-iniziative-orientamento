@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\EventoTipo;
 use Gecche\Cupparis\App\Breeze\Breeze;
 use Spatie\Sluggable\HasSlug;
 use Spatie\Sluggable\SlugOptions;
@@ -28,6 +29,10 @@ class Evento extends Breeze
 
     public $appends = [
 
+    ];
+
+    protected $casts = [
+        'tipo' => EventoTipo::class,
     ];
 
 

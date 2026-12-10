@@ -365,6 +365,9 @@ export default {
 
             'gen1_titolo_studio_id',
             'gen2_titolo_studio_id',
+            'frat1_titolo_studio_id',
+            'frat2_titolo_studio_id',
+            'frat3_titolo_studio_id',
             'gen1_professione_id',
             'gen2_professione_id',
             'gen1_professione_altro',
@@ -671,6 +674,21 @@ export default {
                 //domainValuesOrder : [],
             },
             'gen2_titolo_studio_id': {
+                type: "w-select",
+                //domainValues : [],
+                //domainValuesOrder : [],
+            },
+            'frat1_titolo_studio_id': {
+                type: "w-select",
+                //domainValues : [],
+                //domainValuesOrder : [],
+            },
+            'frat2_titolo_studio_id': {
+                type: "w-select",
+                //domainValues : [],
+                //domainValuesOrder : [],
+            },
+            'frat3_titolo_studio_id': {
                 type: "w-select",
                 //domainValues : [],
                 //domainValuesOrder : [],

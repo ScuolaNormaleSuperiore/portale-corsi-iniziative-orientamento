@@ -54,6 +54,12 @@ return [
             "titolo" => [
 
             ],
+            "destinatari" => [
+
+            ],
+            "slug_it" => [
+
+            ],
             "descrizione" => [
 
             ],
@@ -111,11 +117,12 @@ return [
     ],
     'list' => [
 
-        'basic_query_fields' => ['titolo'],
+        'basic_query_fields' => ['titolo', 'descrizione'],
         'actions' => [
             'set' => [
                 'allowed_fields' => [
                     'attivo',
+                    'has_candidature',
                 ],
             ],
         ],
@@ -132,6 +139,12 @@ return [
             "anno" => [
             ],
             "titolo" => [
+
+            ],
+            "destinatari" => [
+
+            ],
+            "slug_it" => [
 
             ],
             "descrizione" => [
@@ -161,6 +174,9 @@ return [
             "attivo" => [
 
             ],
+            "has_candidature" => [
+
+            ],
             "id" => [
 
             ],
@@ -173,7 +189,12 @@ return [
                 'fields' => [
                     'id' => [],
                 ]
-            ]
+            ],
+            'categorie' => [
+                'fields' => [
+                    'nome' => [],
+                ],
+            ],
         ],
         'params' => [
 
@@ -186,6 +207,12 @@ return [
                 'default' => date('Y'),
             ],
             "titolo" => [
+
+            ],
+            "destinatari" => [
+
+            ],
+            "slug_it" => [
 
             ],
             "descrizione" => [
@@ -203,6 +230,13 @@ return [
             "attivo" => [
                 'options' => 'boolean',
                 'nulloption' => false,
+                'default' => 1,
+
+            ],
+            "has_candidature" => [
+                'options' => 'boolean',
+                'nulloption' => false,
+                'default' => 1,
 
             ],
             "posti" => [
@@ -251,6 +285,13 @@ return [
                 'beforeUpdateCallbackMethods' => ['setFieldsFromResource'],
                 'afterNewCallbackMethods' => ['filesOps'],
                 'afterUpdateCallbackMethods' => ['filesOps'],
+            ],
+            'categorie' => [
+                'as_options' => [
+//                    'field' => '',
+                    //'options' => 'method:createOptionsCorsi',
+                    'nulloption' => false,
+                ],
             ],
         ],
         'params' => [

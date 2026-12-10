@@ -4,12 +4,9 @@ namespace Tests\Unit;
 
 use App\Models\Iniziativa;
 use Tests\TestCase;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 
 class IniziativaTest extends TestCase
 {
-    use RefreshDatabase;
-
     /**
      * Test getVotiLabelsAttribute con anno diverso dall'anno corrente.
      *
@@ -39,12 +36,11 @@ class IniziativaTest extends TestCase
     {
         $iniziativa = new Iniziativa();
 
-        // Calcola l'anno corrente con la stessa logica del metodo
-        $currentYear = date('Y');
+        // Calcola l'anno scolastico corrente con la stessa logica del metodo
+        $currentYear = intval(date('Y'));
         $month = intval(date('m'));
-        $day = intval(date('d'));
-        if ($month > 9 || ($month == 9 && $day >= 15)) {
-            $currentYear = intval($currentYear) + 1;
+        if ($month < 9) {
+            $currentYear = $currentYear - 1;
         }
 
         // Imposta l'anno dell'iniziativa uguale all'anno corrente

@@ -3052,7 +3052,7 @@ a {
   margin: 0 auto;
   position: relative;
   height: 100vh;
-  background: url("../../layout/images/pages/login-bg.jpg") no-repeat;
+  background: url("../../layout/images/pages/torre.jpg") no-repeat;
   background-size: cover;
 }
 .login-body .login-panel {
@@ -4230,46 +4230,5 @@ p:last-child {
 }
 
 /* Add your customizations of layout here */
-.layout-wrapper.layout-topbar-cupparis .layout-topbar {
-  background-color: #005A74;
-}
-.layout-wrapper.layout-topbar-cupparis .layout-topbar .layout-topbar-icon {
-  color: #ffffff;
-}
-.layout-wrapper.layout-topbar-cupparis .layout-topbar .layout-topbar-icon:hover {
-  background-color: #004059;
-}
-.layout-wrapper.layout-topbar-cupparis .layout-topbar .layout-topbar-search {
-  background-color: #005A74;
-}
-.layout-wrapper.layout-topbar-cupparis .layout-topbar .layout-topbar-search input {
-  background-color: #005A74;
-  color: #ffffff;
-}
-.layout-wrapper.layout-topbar-cupparis .layout-topbar .layout-topbar-search input::-webkit-input-placeholder {
-  color: #E0FFFB;
-}
-.layout-wrapper.layout-topbar-cupparis .layout-topbar .layout-topbar-search input:-moz-placeholder {
-  color: #E0FFFB;
-}
-.layout-wrapper.layout-topbar-cupparis .layout-topbar .layout-topbar-search input::-moz-placeholder {
-  color: #E0FFFB;
-}
-.layout-wrapper.layout-topbar-cupparis .layout-topbar .layout-topbar-search input:-ms-input-placeholder {
-  color: #E0FFFB;
-}
-.layout-wrapper.layout-topbar-cupparis .layout-topbar .layout-topbar-search i {
-  color: #E0FFFB;
-}
-.layout-wrapper.layout-topbar-cupparis .layout-topbar .user-profile .layout-profile-name, .layout-wrapper.layout-topbar-cupparis .layout-topbar .user-profile .layout-profile-role, .layout-wrapper.layout-topbar-cupparis .layout-topbar .user-profile .layout-profile-icon {
-  color: #E0FFFB;
-}
-.layout-wrapper.layout-topbar-cupparis .layout-topbar .user-profile a:hover .layout-profile-name, .layout-wrapper.layout-topbar-cupparis .layout-topbar .user-profile a:hover .layout-profile-role, .layout-wrapper.layout-topbar-cupparis .layout-topbar .user-profile a:hover .layout-profile-icon {
-  color: #ffffff;
-}
-
-.layout-footer img {
-  height: 45px;
-}
 
 /*# sourceMappingURL=layout-pink.css.map */

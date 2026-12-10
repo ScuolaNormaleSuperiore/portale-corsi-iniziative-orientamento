@@ -3,6 +3,11 @@
 return [
 
     'statuses' => [
+        'evento_tipo' => [
+            'in_presenza' => 'In presenza',
+            'online' => 'Online',
+            'ibrido' => 'Ibrido',
+        ],
         'tipo_candidatura' => [
             'studente' => 'Candidatura singola',
             'scuola' => 'Candidatura da Scuola',

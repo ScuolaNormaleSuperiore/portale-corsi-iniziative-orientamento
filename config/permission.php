@@ -1,220 +1,113 @@
 <?php
 
 return [
-
+  'models' => [
+    'permission' => 'App\\Models\\Permission',
+    'role' => 'App\\Models\\Role',
+  ],
+  'table_names' => [
+    'roles' => 'roles',
+    'permissions' => 'permissions',
+    'model_has_permissions' => 'model_has_permissions',
+    'model_has_roles' => 'model_has_roles',
+    'role_has_permissions' => 'role_has_permissions',
+  ],
+  'column_names' => [
+    'model_morph_key' => 'model_id',
+  ],
+  'display_permission_in_exception' => false,
+  'enable_wildcard_permission' => false,
+  'cache' => [
+    'expiration_time' => 
+    \DateInterval::__set_state(array(
+       'from_string' => true,
+       'date_string' => '24 hours',
+    )),
+    'key' => 'spatie.permission.cache',
+    'model_key' => 'name',
+    'store' => 'default',
+  ],
+  'cupparis' => [
+    'guards' => [
+      0 => 'web',
+    ],
+    'roles' => [
+      'web' => [
+        0 => 'Superutente',
+        1 => 'Login',
+        2 => 'Admin',
+        3 => 'Operatore',
+        4 => 'Scuola',
+        5 => 'Studente',
+        6 => 'ApiUser',
+      ],
+    ],
     'models' => [
-
-        /*
-         * When using the "HasPermissions" trait from this package, we need to know which
-         * Eloquent model should be used to retrieve your permissions. Of course, it
-         * is often just the "Permission" model but you may use whatever you like.
-         *
-         * The model you want to use as a Permission model needs to implement the
-         * `Spatie\Permission\Contracts\Permission` contract.
-         */
-
-        'permission' => App\Models\Permission::class,
-
-        /*
-         * When using the "HasRoles" trait from this package, we need to know which
-         * Eloquent model should be used to retrieve your roles. Of course, it
-         * is often just the "Role" model but you may use whatever you like.
-         *
-         * The model you want to use as a Role model needs to implement the
-         * `Spatie\Permission\Contracts\Role` contract.
-         */
-
-        'role' => App\Models\Role::class,
-
+      0 => 'user',
+      1 => 'materia',
+      2 => 'settore',
+      3 => 'regione',
+      4 => 'provincia',
+      5 => 'scuola',
+      6 => 'dscuola',
+      7 => 'iniziativa',
+      8 => 'corso',
+      9 => 'filtro_selezione',
+      10 => 'titolo_studio',
+      11 => 'livello_linguistico',
+      12 => 'professione',
+      13 => 'modalita_conoscenza_sns',
+      14 => 'candidato',
+      15 => 'candidato_voti',
+      16 => 'candidato_corso',
+      17 => 'pagina',
+      18 => 'pagina_orientamento',
+      19 => 'pagina_info',
+      20 => 'news',
+      21 => 'evento',
+      22 => 'video',
+      23 => 'sezione_layout',
+      24 => 'materia_orientamento',
+      25 => 'categoria_video',
+      26 => 'studente_orientamento',
+      27 => 'avviso',
+      28 => 'copertina',
+      29 => 'comune',
+      30 => 'nazione',
+      31 => 'faq_categoria',
+      32 => 'faq',
+      33 => 'categoria_iniziativa',
+      34 => 'orario',
+      35 => 'pagina_la_normale',
+      36 => 'impostazioni',
     ],
-
-    'table_names' => [
-
-        /*
-         * When using the "HasRoles" trait from this package, we need to know which
-         * table should be used to retrieve your roles. We have chosen a basic
-         * default value but you may easily change it to any table you like.
-         */
-
-        'roles' => 'roles',
-
-        /*
-         * When using the "HasPermissions" trait from this package, we need to know which
-         * table should be used to retrieve your permissions. We have chosen a basic
-         * default value but you may easily change it to any table you like.
-         */
-
-        'permissions' => 'permissions',
-
-        /*
-         * When using the "HasPermissions" trait from this package, we need to know which
-         * table should be used to retrieve your models permissions. We have chosen a
-         * basic default value but you may easily change it to any table you like.
-         */
-
-        'model_has_permissions' => 'model_has_permissions',
-
-        /*
-         * When using the "HasRoles" trait from this package, we need to know which
-         * table should be used to retrieve your models roles. We have chosen a
-         * basic default value but you may easily change it to any table you like.
-         */
-
-        'model_has_roles' => 'model_has_roles',
-
-        /*
-         * When using the "HasRoles" trait from this package, we need to know which
-         * table should be used to retrieve your roles permissions. We have chosen a
-         * basic default value but you may easily change it to any table you like.
-         */
-
-        'role_has_permissions' => 'role_has_permissions',
+    'models_permissions_prefixes' => [
+      'web' => [
+        0 => 'edit',
+        1 => 'create',
+        2 => 'view',
+        3 => 'list',
+        4 => 'delete',
+        5 => 'menu',
+        6 => 'tab',
+        7 => 'listing',
+        8 => 'datafile',
+      ],
     ],
-
-    'column_names' => [
-
-        /*
-         * Change this if you want to name the related model primary key other than
-         * `model_id`.
-         *
-         * For example, this would be nice if your primary keys are all UUIDs. In
-         * that case, name this `model_uuid`.
-         */
-
-        'model_morph_key' => 'model_id',
+    'other_permissions' => [
+      'web' => [
+      ],
     ],
-
-    /*
-     * When set to true, the required permission/role names are added to the exception
-     * message. This could be considered an information leak in some contexts, so
-     * the default setting is false here for optimum safety.
-     */
-
-    'display_permission_in_exception' => false,
-
-    /*
-     * By default wildcard permission lookups are disabled.
-     */
-
-    'enable_wildcard_permission' => false,
-
-    'cache' => [
-
-        /*
-         * By default all permissions are cached for 24 hours to speed up performance.
-         * When permissions or roles are updated the cache is flushed automatically.
-         */
-
-        'expiration_time' => \DateInterval::createFromDateString('24 hours'),
-
-        /*
-         * The cache key used to store all permissions.
-         */
-
-        'key' => 'spatie.permission.cache',
-
-        /*
-         * When checking for a permission against a model by passing a Permission
-         * instance to the check, this key determines what attribute on the
-         * Permissions model is used to cache against.
-         *
-         * Ideally, this should match your preferred way of checking permissions, eg:
-         * `$user->can('view-posts')` would be 'name'.
-         */
-
-        'model_key' => 'name',
-
-        /*
-         * You may optionally indicate a specific cache driver to use for permission and
-         * role caching using any of the `store` drivers listed in the cache.php config
-         * file. Using 'default' here means to use the `default` set in cache.php.
-         */
-
-        'store' => 'default',
+  ],
+  'admin_roles' => [
+    0 => 'Superutente',
+    1 => 'Admin',
+    2 => 'Operatore',
+  ],
+  'policies' => [
+    'models' => [
+      '\\App\\Models\\CategoriaIniziativa' => '\\App\\Policies\\CategoriaIniziativaPolicy',
+      '\\App\\Models\\Orario' => '\\App\\Policies\\OrarioPolicy',
     ],
-
-    'cupparis' => [
-
-        'guards' => [
-           'web',
-        ],
-
-        'roles' => [
-            'web' => [
-                'Superutente',
-                'Login',
-                'Admin',
-                'Operatore',
-                'Scuola',
-                'Studente',
-                'ApiUser',
-            ]
-        ],
-
-
-        //I modelli su cui creare i permessi (potrebbero anche essere messi in breeze.php)
-        'models' => [
-            'user',
-            'materia',
-            'settore',
-            'regione',
-            'provincia',
-            'scuola',
-            'dscuola',
-            'iniziativa',
-            'corso',
-            'filtro_selezione',
-            'titolo_studio',
-            'livello_linguistico',
-            'professione',
-            'modalita_conoscenza_sns',
-            'candidato',
-            'candidato_voti',
-            'candidato_corso',
-            'pagina',
-            'pagina_orientamento',
-            'pagina_info',
-            'news',
-            'evento',
-            'video',
-            'sezione_layout',
-            'materia_orientamento',
-            'categoria_video',
-            'studente_orientamento',
-            'avviso',
-            'copertina',
-            'comune',
-            'nazione',
-            'faq_categoria',
-            'faq',
-
-        ],
-
-        'models_permissions_prefixes' => [
-            'web' => [
-                'edit',
-                'create',
-                'view',
-                'list',
-                'delete',
-                'menu',
-                'tab',
-                'listing',
-                'datafile',
-            ]
-        ],
-
-        'other_permissions' => [
-            'web' => [
-//                'permission_1',
-//                'permission_2',
-            ]
-            //Altri permessi non correlati ai singoli modelli
-        ],
-    ],
-    'admin_roles' => [
-        'Superutente',
-        'Admin',
-        'Operatore',
-    ],
+  ],
 ];

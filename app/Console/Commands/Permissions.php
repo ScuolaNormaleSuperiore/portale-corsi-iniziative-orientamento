@@ -1,8 +1,6 @@
 <?php namespace App\Console\Commands;
 
 
-use Illuminate\Support\Facades\Log;
-
 class Permissions extends \Gecche\Cupparis\App\Console\Commands\Permissions
 {
 

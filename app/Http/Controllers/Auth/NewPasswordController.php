@@ -23,9 +23,9 @@ class NewPasswordController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\View\View
      */
-    public function create(Request $request, $token)
+    public function create(Request $request)
     {
-        return view('auth.reset-password', ['request' => $request, 'token' => $token]);
+        return view('auth.reset-password', ['request' => $request]);
     }
 
     /**

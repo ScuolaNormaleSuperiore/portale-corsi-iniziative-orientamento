@@ -18,6 +18,7 @@ return [
         ]
         ],
     'list' => [
+        'basic_query_fields' => ['name'],
         'fields' => [
             'id' =>[],
             'name' => [],

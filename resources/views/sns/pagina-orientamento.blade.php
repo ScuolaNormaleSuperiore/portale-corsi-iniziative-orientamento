@@ -1,10 +1,13 @@
 @extends('layouts.app')
 @section('content-body')
 
-    <div class="container-fluid px-0 mb-5">
+    <div class="container-fluid px-0">
+        @include('sns2026.partials.page-banner', [
+            'title' => $pagina->titolo_it,
+            'breadcrumbs' => $breadcrumbs,
+        ])
 
-        @include('sections.breadcrumbs-standard')
-        <div class="container">
+        <div class="container page-content">
 
             <div class="row">
 

@@ -75,6 +75,13 @@ return [
     'list' => [
 
         'basic_query_fields' => ['nome'],
+        'actions' => [
+            'set' => [
+                'allowed_fields' => [
+                    'attivo',
+                ],
+            ],
+        ],
         'dependencies' => [
             'search' => 'search',
         ],
@@ -89,6 +96,9 @@ return [
 
             ],
             "moltiplicatore" => [
+
+            ],
+            "attivo" => [
 
             ],
             "id" => [

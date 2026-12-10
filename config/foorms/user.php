@@ -69,7 +69,7 @@ return [
     'list' => [
 
         'basic_query_fields' => [
-            'email'
+            'email', 'nome',' cognome'
         ],
         'allowed_actions' => [
 

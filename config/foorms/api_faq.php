@@ -49,6 +49,7 @@ return [
     'list' => [
 
         'model' => 'faq',
+        'basic_query_fields' => ['domanda'],
 
         'pagination' => [
             'per_page' => -1,

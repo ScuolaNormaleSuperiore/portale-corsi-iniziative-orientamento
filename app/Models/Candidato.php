@@ -64,6 +64,9 @@ class Candidato extends Breeze
 
         'titolo1' => [self::BELONGS_TO, 'related' => TitoloStudio::class, 'table' => 'titoli_studio', 'foreignKey' => 'gen1_titolo_studio_id'],
         'titolo2' => [self::BELONGS_TO, 'related' => TitoloStudio::class, 'table' => 'titoli_studio', 'foreignKey' => 'gen2_titolo_studio_id'],
+        'titoloFrat1' => [self::BELONGS_TO, 'related' => TitoloStudio::class, 'table' => 'titoli_studio', 'foreignKey' => 'frat1_titolo_studio_id'],
+        'titoloFrat2' => [self::BELONGS_TO, 'related' => TitoloStudio::class, 'table' => 'titoli_studio', 'foreignKey' => 'frat2_titolo_studio_id'],
+        'titoloFrat3' => [self::BELONGS_TO, 'related' => TitoloStudio::class, 'table' => 'titoli_studio', 'foreignKey' => 'frat3_titolo_studio_id'],
         'professione1' => [self::BELONGS_TO, 'related' => Professione::class, 'table' => 'professioni', 'foreignKey' => 'gen1_professione_id'],
         'professione2' => [self::BELONGS_TO, 'related' => Professione::class, 'table' => 'professioni', 'foreignKey' => 'gen2_professione_id'],
 
@@ -281,14 +284,6 @@ class Candidato extends Breeze
     }
 
     public function checkPosto() {
-        $maxPosti = $this->tipo == 'studente' ? $this->iniziativa->posti_onere : $this->iniziativa->posti;
-        if (is_null($maxPosti)) {
-            return true;
-        }
-        $postiOccupati = static::where('iniziativa_id',$this->iniziativa_id)
-            ->where('status',CandidatoStatuses::APPROVATA->value)
-            ->count();
-
-        return ($postiOccupati < $maxPosti);
+        return $this->iniziativa->checkPosto(collect($this));
     }
 }

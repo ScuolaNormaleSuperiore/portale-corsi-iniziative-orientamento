@@ -212,11 +212,15 @@ return array(
     'salvataggio-ok' => 'Salvataggio avvenuto con successo!',
     'vista' => 'Vista',
 
+    'search_placeholder' => 'Digita alcune lettere e premi invio per iniziare la ricerca',
+
     'seleziona' => 'Seleziona...',
+
+    'logout' => 'Logout',
 
     'import-desc' => "
         <p>L'importazione avverrà in due fasi:</p>
-        <ul>
+        <ul class='list-disc list-inside'>
             <li>la lettura del file e check degli errori</li>
             <li>salvataggio del file importato</li>
         </ul>
@@ -224,7 +228,7 @@ return array(
 
     'import-desc-scuola-pubblica' => "
         <p>L'importazione avverrà in due fasi:</p>
-        <ul>
+        <ul class='list-disc list-inside'>
             <li>la lettura del file delle scuole pubbliche e check degli errori</li>
             <li>salvataggio del file importato</li>
         </ul>
@@ -232,7 +236,7 @@ return array(
 
     'import-desc-scuola-paritaria' => "
         <p>L'importazione avverrà in due fasi:</p>
-        <ul>
+        <ul class='list-disc list-inside'>
             <li>la lettura del file delle scuole paritarie e check degli errori</li>
             <li>salvataggio del file importato</li>
         </ul>

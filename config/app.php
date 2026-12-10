@@ -180,6 +180,7 @@ return [
         App\Providers\EventServiceProvider::class,
         App\Providers\RouteServiceProvider::class,
 
+        Marley71\CupGuiVue\Providers\CupGuiVueServiceProvider::class,
     ],
 
     /*

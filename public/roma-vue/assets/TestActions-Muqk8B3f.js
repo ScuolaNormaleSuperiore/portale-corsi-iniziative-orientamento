@@ -1,0 +1,1 @@
+import{_ as s,p as e,b as t,c as n,o as c,d as a}from"./index-B0a8EfES.js";const r=e.ActionsPage,i={name:"TestActions",extends:e.CrudComponent,components:{ActionsPage:r},data(){return{}}},d={class:"grid grid-cols-1"};function p(_,m,l,f,g,u){const o=t("ActionsPage");return c(),n("div",d,[a(o)])}const x=s(i,[["render",p]]);export{x as default};

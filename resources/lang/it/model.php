@@ -1,12 +1,13 @@
 <?php
 
-return array (
+return [
   'user' => 'utente|utenti',
   'materia' => 'materia|materie',
   'settore' => 'settore|settori',
   'regione' => 'regione|regioni',
   'provincia' => 'provincia|province',
   'scuola' => 'scuola|scuole',
+  'impostazioni' => 'impostazione portale|impostazioni portale',
   'iniziativa' => 'iniziativa|iniziative',
   'corso' => 'corso|corsi',
   'filtro_selezione' => 'filtro selezione|filtri selezioni',
@@ -21,6 +22,7 @@ return array (
   'pagina_orientamento' => 'pagina (orientamento)|pagine (orientamento)',
   'pagina' => 'pagina (stanndard)|pagine (standard)',
   'pagina_info' => 'pagina (info corsi)|pagine (info corsi)',
+  'pagina_la_normale' => 'pagina La Normale|pagina La Normale',
   'sezione_contenuto' => 'sezione|sezioni',
   'fotos' => 'Foto|Foto',
   'attachments' => 'Allegati|Allegati',
@@ -41,4 +43,11 @@ return array (
   'comune' => 'comune|comuni',
   'faq_categoria' => 'categoria FAQ|categorie FAQ',
   'faq' => 'faq|faqs',
-);
+  'categoria' => 'categoria|categorie',
+  'dscuola' => 'scuola pubblica|scuole pubbliche',
+  'dscuolaparitaria' => 'scuola paritaria|scuole paritarie',
+  'categoria_iniziativa' => 'categoria iniziativa|categorie iniziative',
+  'categorie' => 'categoria|categorie',
+  'orari' => 'orario|orari',
+  'orario' => 'orario|orari',
+];

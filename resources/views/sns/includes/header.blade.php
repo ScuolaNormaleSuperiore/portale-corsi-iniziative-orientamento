@@ -3,7 +3,7 @@
 
     <!-- TOP HEADER -->
     <div class="it-header-slim-wrapper">
-        <div class="container-fluid">
+        <div class="container">
             <div class="row">
                 <div class="col-12">
                     <div class="it-header-slim-wrapper-content">
@@ -142,7 +142,7 @@
 
         <!-- HEADER CENTRALE -->
         <div class="it-header-center-wrapper theme-light">
-            <div class="container-fluid">
+            <div class="container">
                 <div class="row">
                     <div class="col-12">
                         <div class="it-header-center-content-wrapper">

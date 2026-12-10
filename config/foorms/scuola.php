@@ -199,6 +199,7 @@ return [
     ],
     'list' => [
 
+        'basic_query_fields' => ['denominazione', 'codice', 'comune', 'email_riferimento' ],
         'dependencies' => [
             'search' => 'search',
         ],

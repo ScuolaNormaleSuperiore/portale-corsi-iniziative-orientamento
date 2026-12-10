@@ -5,6 +5,7 @@ namespace App\Enums;
 use Gecche\FSM\Contracts\FSMConfigInterface;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Config;
+use Gecche\Cupparis\App\Enums\EnumHelperTrait;
 
 enum CandidatoStatuses: string implements FSMConfigInterface
 {

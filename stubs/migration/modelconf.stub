@@ -1,59 +1,66 @@
 
-export default {
-    modelName : '{{$snakeModelName}}',
-    search: {
-        type: 'v-search',
+export default () => {
+    return {
         modelName : '{{$snakeModelName}}',
-        fields: [
-{{$searchFields}}
-        ],
-        fieldsConfig: {
-{{$searchFieldsType}}
+        search: {
+            modelName : '{{$snakeModelName}}',
+            type : "v-search",
+            fields: [
+                {{$searchFields}}
+            ],
+            fieldsConfig: {
+                {{$searchFieldsType}}
+            },
+            advancedFields: [
+
+            ],
+            actionsConfig: {},
+            searchWithButton: true,
+
         },
-        // groups: {
-        //     'g0': {
-        //         fields: [
-        //
-        //         ],
-        //     },
-        //     'g1': {
-        //         fields: [
-        //
-        //         ],
-        //     }
-        // },
 
-    },
-    list: {
-        type: 'v-list',
-        modelName : '{{$snakeModelName}}',
-        actions : [
-            'action-insert',
-            'action-edit',
-            'action-delete',
-            'action-delete-selected',
-        ],
-        fields: [
-{{$listFields}}
-        ],
-        fieldsConfig: {
-{{$listFieldsType}}
+        list: {
+            modelName : '{{$snakeModelName}}',
+            type: "v-list",
+            actions : [
+                'action-insert',
+                'action-edit',
+                'action-delete',
+                'action-delete-selected',
+            ],
+            actionsConfig: {},
+            fields: [
+                'id',
+                {{$listFields}}
+            ],
+            fieldsConfig: {
+                id: {
+                    type: 'w-hidden',
+                },
+                {{$listFieldsType}}
+            },
+            orderFields : {
+                {{$listOrderFields}}
+            }
+
         },
-        orderFields : {
-{{$listOrderFields}}
-        }
 
-    },
-    edit: {
-        type: 'v-edit',
-        modelName : '{{$snakeModelName}}',
-        actions : ['action-save','action-back'],
-        fields: [
-{{$editFields}}
-        ],
-        fieldsConfig: {
-{{$editFieldsType}}
-        }
+        edit: {
+            modelName : '{{$snakeModelName}}',
+            type: "v-edit",
+            actions : ['action-save-back','action-back'],
+            actionsConfig: {},
+            fields: [
+                'id',
+                {{$editFields}}
+            ],
+            fieldsConfig: {
+                id: {
+                    type: 'w-hidden',
+                },
+                {{$editFieldsType}}
+            }
 
-    },
+        },
+    }
 }

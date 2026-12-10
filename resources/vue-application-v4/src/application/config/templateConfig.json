@@ -1,0 +1,33 @@
+{
+    "layout": "SidebarGroupedLayout2",
+    "layouts": {
+        "SidebarLayout": "Layout con menu a icone",
+        "SidebarGroupedLayout": "Layout con menu a cascata",
+        "SidebarGroupedLayout2": "Layout con menu a cascata 2",
+        "TopbarLayout": "Layout con menu top",
+        "DesktopLayout": "Layout desktop"
+    },
+    "layoutsConf": {
+        "SidebarLayout": [],
+        "SidebarGroupedLayout": {
+            "profileMenu": "sidebar"
+        },
+        "SidebarGroupedLayout2": {
+            "profileMenu": "top"
+        }
+    },
+    "theme": "Aura",
+    "themes": {
+        "Aura": "Aura",
+        "Lara": "Lara",
+        "Nora": "Nora",
+        "Material": "Material"
+    },
+    "themeColor": "blueColor",
+    "themeColors": {
+        "defaultColor": "Colori di default (indigo)",
+        "orangeColor": "Arancio",
+        "greenColor": "Verde",
+        "blueColor": "Blu"
+    }
+}

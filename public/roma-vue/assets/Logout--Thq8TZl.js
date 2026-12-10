@@ -1,0 +1,1 @@
+import{_ as e,b as n,m as r,o as t}from"./index-C6Tb7kRC.js";document.location.href="/logout";const s={};function c(a,p,_,f,i,m){const o=n("ProgressSpinner");return t(),r(o)}const l=e(s,[["render",c]]);export{l as default};

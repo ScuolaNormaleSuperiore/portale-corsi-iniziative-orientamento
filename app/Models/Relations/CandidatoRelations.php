@@ -65,6 +65,24 @@ trait CandidatoRelations
     
     }
 
+    public function titoloFrat1() {
+
+        return $this->belongsTo('App\Models\TitoloStudio', 'frat1_titolo_studio_id', null, null);
+    
+    }
+
+    public function titoloFrat2() {
+
+        return $this->belongsTo('App\Models\TitoloStudio', 'frat2_titolo_studio_id', null, null);
+    
+    }
+
+    public function titoloFrat3() {
+
+        return $this->belongsTo('App\Models\TitoloStudio', 'frat3_titolo_studio_id', null, null);
+    
+    }
+
     public function professione1() {
 
         return $this->belongsTo('App\Models\Professione', 'gen1_professione_id', null, null);

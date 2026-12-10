@@ -1,25 +1,19 @@
 @extends('layouts.app')
 @section('content-body')
 
-    <div class="container-fluid">
+    <div class="container-fluid px-0">
+        @include('sns2026.partials.page-banner', [
+            'title' => 'Registrazione studente da SPID/CIE',
+            'lead' => 'Per utilizzare le funzionalità del portale è necessario indicare un indirizzo e-mail.',
+            'breadcrumbs' => [
+                'Home' => '/',
+                'Accesso' => '/login',
+                'Registrazione studente da SPID/CIE' => '#',
+            ],
+        ])
 
-        <section class="pb-5 mb-1  px-2 ps-4" style="">
-            <nav class="breadcrumb-container" aria-label="Percorso di navigazione">
-                <ol class="breadcrumb">
-                    <li class="breadcrumb-item"><a href="#">Home</a><span class="separator">/</span></li>
-                    <li class="breadcrumb-item"><a href="/login">Accesso</a><span class="separator">/</span></li>
-                    <li class="breadcrumb-item active">Registrazione studente da SPID/CIE</li>
-                </ol>
-            </nav>
-
-            <h1 class="h2 py-2">Registrazione studente da SPID/CIE</h1>
-            <hr/>
-
-        </section>
-
-        <section class="container pt-4 pb-4">
+        <div class="container page-content">
             <h2 class="h3">Completa i tuoi dati</h2>
-            <h3 class="h6">Per utilizzare le funzionalità del portale è necessario indicare un indirizzo e-mail.</h3>
             <p>Hai già un account? <a class="text-decoration-underline" href="/login-classic">Accedi</a>.</p>
 
             <form class="needsValidation" method="post" id="registerForm"
@@ -84,8 +78,7 @@
 
                 <p>Registrandoti, accetti la nostra <a class="text-decoration-underline" href="/pagina/privacy-policy/">privacy policy</a>.</p>
             </form>
-        </section>
-
+        </div>
 
     </div>
 

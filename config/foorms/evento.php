@@ -69,6 +69,12 @@ return [
             "luogo" => [
 
             ],
+            "tipo" => [
+
+            ],
+            "link" => [
+
+            ],
             "attivo" => [
 
             ],
@@ -101,6 +107,13 @@ return [
 
             ],
             "luogo" => [
+                "operator" => "like"
+            ],
+            "tipo" => [
+                "operator" => "=",
+                "options" => 'enum:' . \App\Enums\EventoTipo::class,
+            ],
+            "link" => [
                 "operator" => "like"
             ],
             "attivo" => [
@@ -155,6 +168,12 @@ return [
 
             ],
             "luogo" => [
+
+            ],
+            "tipo" => [
+
+            ],
+            "link" => [
 
             ],
             "attivo" => [
@@ -227,6 +246,14 @@ return [
 
             ],
             "luogo" => [
+
+            ],
+            "tipo" => [
+                "options" => 'enum:' . \App\Enums\EventoTipo::class,
+                "default" => 'in_presenza',
+                'nulloption' => false,
+            ],
+            "link" => [
 
             ],
             "attivo" => [
