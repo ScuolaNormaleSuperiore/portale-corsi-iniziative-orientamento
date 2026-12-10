@@ -30,7 +30,7 @@ const FloatingMessage = ({ message }: { message: MessageType }) => {
           className={clsx('message-content flex items-center text-xs rounded-md ', {
             'px-2 py-1.5': !isWaitingFirstToken,
             'self-start px-4 py-3': isWaitingFirstToken,
-            'ms-12 bg-primary text-white': isUserMessage,
+            'ms-12 me-3 bg-primary text-white': isUserMessage,
             'ms-3 me-9 bg-white border-l-[#b8d9e2] border-l-4 border-[#d9e5e8] border-t border-r border-b':
               !isUserMessage,
           })}
@@ -43,28 +43,33 @@ const FloatingMessage = ({ message }: { message: MessageType }) => {
           {isWaitingFirstToken ? (
             <MessageLoader />
           ) : (
-          <div className="min-w-0 flex-1">
-          <Markdown
-            components={{
-              p: ({ children }) => (
-                <p
-                  className={clsx('p-2 text-[16px] leading-6', {
-                    'text-red-700': error,
-                  })}
-                >
-                  {children}
-                </p>
-              ),
-              a: ({ children, href }) => (
-                <a href={href} target="_blank" rel="noopener noreferrer" className="text-primary underline font-bold">
-                  {children}
-                </a>
-              ),
-            }}
-          >
-            {content}
-          </Markdown>
-          </div>
+            <div className="min-w-0 flex-1">
+              <Markdown
+                components={{
+                  p: ({ children }) => (
+                    <p
+                      className={clsx('p-2 text-[16px] leading-6', {
+                        'text-red-700': error,
+                      })}
+                    >
+                      {children}
+                    </p>
+                  ),
+                  a: ({ children, href }) => (
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-primary underline font-bold"
+                    >
+                      {children}
+                    </a>
+                  ),
+                }}
+              >
+                {content}
+              </Markdown>
+            </div>
           )}
         </div>
         {isFirstMessage && <BubbleQuestions />}
