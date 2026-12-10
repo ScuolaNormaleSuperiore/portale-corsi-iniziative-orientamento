@@ -5,12 +5,12 @@ import { MessageType } from '../../types/message';
 import Exclamation from '../icons/Exclamation';
 import MessageLoader from '../MessageLoader';
 import BubbleQuestions from '../BubbleQuestions';
-import { sanitizeFormattedMessage } from '@utils/sanitizer';
+import { toPlainText } from '@utils/sanitizer';
 import { useTranslation } from 'react-i18next';
 
 const FloatingMessage = ({ message }: { message: MessageType }) => {
   const { role, error, content, isLoading, isFirstMessage = false } = message;
-  const plainMessageContent = sanitizeFormattedMessage(content) || '';
+  const plainMessageContent = toPlainText(content);
   const { t } = useTranslation();
   const isUserMessage = role === 'user';
   const isAssistantLoading = role === 'assistant' && isLoading;
