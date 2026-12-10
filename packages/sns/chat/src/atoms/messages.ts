@@ -82,9 +82,26 @@ const createMessage = (
 	error,
 });
 
+// Porta il focus sul fumetto di un messaggio (section tabIndex=0 con data-message-id), che vive
+// nello stesso shadow root del campo di testo. Riprova qualche frame: il fumetto può non essere ancora nel DOM.
+const focusMessage = (anchor: HTMLElement | null, messageId: string, attempts = 10) => {
+	const root = anchor?.getRootNode() as ShadowRoot | Document | undefined;
+	const el = root?.querySelector<HTMLElement>(`[data-message-id="${messageId}"]`);
+	if (el) {
+		el.focus();
+		return;
+	}
+	if (attempts > 0) {
+		requestAnimationFrame(() => focusMessage(anchor, messageId, attempts - 1));
+	}
+};
+
+type FetchMessageArgs = string | { message: string; focusResponse?: boolean };
+
 export const fetchMessageAtom = atom(
 	null,
-	async (get, set, message: string = '') => {
+	async (get, set, args: FetchMessageArgs = '') => {
+		const { message, focusResponse = false } = typeof args === 'string' ? { message: args } : args;
 		const isPanelOpen = get(isPanelOpenAtom);
 		const inputElement = get(inputElementAtom);
 		const userMessage = message || get(currentUserMessageAtom);
@@ -99,6 +116,9 @@ export const fetchMessageAtom = atom(
 			set(currentUserMessageAtom, '');
 			set(addMessageAtom, newUserMessage);
 			set(addMessageAtom, newAssistantMessage);
+			// Domanda preimpostata: il bottone cliccato sparisce, quindi il focus va sulla domanda appena
+			// inviata invece di perdersi sul body; a risposta completa passa alla risposta (vedi finally).
+			if (focusResponse) focusMessage(inputElement, newUserMessage.id);
 
 			const response = await fetch(CHAT_API_ENDPOINT, {
 				method: 'POST',
@@ -168,7 +188,9 @@ export const fetchMessageAtom = atom(
 				isLoading: false,
 			});
 			set(isMessageLoadingAtom, false);
-			if (inputElement && !isPanelOpen) {
+			if (focusResponse) {
+				setTimeout(() => focusMessage(inputElement, newAssistantMessage.id), 100);
+			} else if (inputElement && !isPanelOpen) {
 				setTimeout(() => {
 					inputElement.focus();
 				}, 100);

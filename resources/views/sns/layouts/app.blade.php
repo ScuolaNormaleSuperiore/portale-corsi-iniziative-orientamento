@@ -7,6 +7,11 @@
             <a class="visually-hidden-focusable" href="#main-container">Vai ai contenuti</a>
             <a class="visually-hidden-focusable" href="#footer">Vai al
                 footer</a>
+            @if(!Route::is('chat'))
+                {{-- Apre il widget chat (che vive in fondo alla pagina, nello shadow DOM);
+                     senza widget pronto il link porta alla pagina /chat. --}}
+                <a class="visually-hidden-focusable" href="{{ route('chat') }}" data-open-sns-chat>Vai all'assistente virtuale</a>
+            @endif
 
         </div>
 

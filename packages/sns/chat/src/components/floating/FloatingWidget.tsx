@@ -82,11 +82,13 @@ const FloatingModal: FC<{ children: ReactNode; open: boolean; onClose: () => voi
 };
 
 const NUDGE_STORAGE_KEY = 'snsBotNudge';
+const OPEN_EVENT = 'sns-chat-open';
 
 export const FloatingWidget: FC<{ children: ReactNode }> = ({ children }) => {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const [nudgeIsOpen, setNudgeIsOpen] = useState(false);
+  const [focusInputRequest, setFocusInputRequest] = useState(0);
   const triggerRef = useRef<HTMLButtonElement>(null);
 
   const handleNudgeClose = () => {
@@ -129,6 +131,25 @@ export const FloatingWidget: FC<{ children: ReactNode }> = ({ children }) => {
     window.addEventListener('keydown', close);
     return () => window.removeEventListener('keydown', close);
   }, []);
+
+  // Apertura dall'esterno (skiplink "Vai all'assistente virtuale" nel layout): apre il pannello
+  // e porta il focus sul campo di testo, così chi naviga da tastiera o con screen reader ci arriva subito.
+  useEffect(() => {
+    const openFromOutside = () => {
+      setNudgeIsOpen(false);
+      setOpen(true);
+      setFocusInputRequest((n) => n + 1);
+    };
+    window.addEventListener(OPEN_EVENT, openFromOutside);
+    return () => window.removeEventListener(OPEN_EVENT, openFromOutside);
+  }, []);
+
+  // Dopo il render il pannello è visibile (display: flex) e il campo è focusabile.
+  useEffect(() => {
+    if (!focusInputRequest) return;
+    const root = triggerRef.current?.getRootNode() as ShadowRoot | Document | undefined;
+    root?.querySelector<HTMLTextAreaElement>('#chat-input')?.focus();
+  }, [focusInputRequest]);
 
   return (
     <>
