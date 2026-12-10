@@ -2,72 +2,35 @@
 @section('content-body')
 
     <div class="container-fluid px-0">
+        @include('sns2026.partials.page-banner', [
+            'title' => 'Tutor ' . $classe->nome_it,
+            'lead' => $pageLead,
+            'kicker' => 'Tutor per ambito',
+            'breadcrumbs' => $breadcrumbs,
+        ])
 
-        @include('sections.breadcrumbs-standard')
-        <div class="container">
+        <div class="container page-content">
+            @include('sns2026.partials.tutor-filter-form', [
+                'action' => '/sportello-studenti/' . $classe->slug_it,
+                'query' => $query,
+            ])
 
-            <h2 class="visually-hidden">Futuro universitario</h2>
+            <p role="status" class="tutor-results-count">
+                <strong>{{ $studenti->count() }}</strong> tutor
+            </p>
 
-            <section class="pt-5">
-                <div class="container">
-
-                    <div class="row pb-5">
-
-                        @foreach ($studenti as $studente)
-                            <div class="col-12 col-lg-4 pt-5">
-                                <!--start card-->
-                                <div class="card-wrapper">
-                                    <div class="card card-bg  card-img no-after">
-                                        <div class="img-responsive-wrapper">
-                                            <div class="img-responsive">
-                                                <figure class="img-wrapper">
-                                                    <img src="{{$studente->picture}}"
-                                                         title="{{$studente->picture_alt}}"
-                                                         alt="{{$studente->picture_alt}}">
-                                                </figure>
-                                            </div>
-                                        </div>
-                                        <div class="card-body">
-                                            <h3 class="card-title h3 ">{{$studente->nome}} {{$studente->cognome}}</h3>
-
-                                            <div>
-                                                <span class="badge bg-secondary">{{$studente->materia->nome_it}}</span>
-                                            </div>
-                                            <p class="card-text font-serif">
-                                                {!! $studente->descrizione_it !!}
-                                            </p>
-
-                                            @if(!empty($studente->link))
-                                                <p class="pt-5 d-flex justify-content-end">
-
-                                                <a class="read-more" target="_blank" href="{{$studente->link}}">
-                                                    <span class="text">
-                                                        <button type="button" class="btn btn-outline-primary">
-                                                        Per parlare con me
-                                                        <svg class="icon icon-primary">
-                                                            <use href="{{Theme::url('svg/sprites.svg')}}#it-arrow-right"></use>
-                                                        </svg>
-                                                        </button>
-                                                    </span>
-                                                    <span class="visually-hidden">Per parlare con me</span>
-                                                </a>
-                                                </p>
-                                            @endif
-                                        </div>
-                                    </div>
-                                </div>
-                                <!--end card-->
-                            </div>
-                        @endforeach
-
-                    </div>
-
+            @if ($studenti->count() > 0)
+                <div class="row g-4 tutor-grid">
+                    @foreach ($studenti as $studente)
+                        <div class="col-12 col-md-6">
+                            @include('sns2026.partials.tutor-card', compact('studente'))
+                        </div>
+                    @endforeach
                 </div>
-            </section>
-
-
+            @else
+                <p>Nessun tutor corrisponde ai criteri selezionati.</p>
+            @endif
         </div>
-
     </div>
-@stop
 
+@stop

@@ -1,112 +1,100 @@
 @extends('layouts.app')
 @section('content-body')
-    <div class="container-fluid">
 
+    <div class="container-fluid px-0">
+        @include('sns2026.partials.page-banner', [
+            'title' => 'Accedi e partecipa',
+            'lead' => 'Scegli la modalità di accesso adatta alla tua situazione per candidarti alle attività di orientamento.',
+            'breadcrumbs' => [
+                'Home' => '/',
+                'Accesso' => '#',
+            ],
+        ])
 
-        <section class="pb-5 mb-1  px-2 ps-4" style="">
-            <nav class="breadcrumb-container" aria-label="Percorso di navigazione">
-                <ol class="breadcrumb">
-                    <li class="breadcrumb-item"><a href="#">Home</a><span class="separator">/</span></li>
-                    <li class="breadcrumb-item active">Accesso</li>
-                </ol>
-            </nav>
-            <h1 class="h2 py-2">Accedi</h1>
-
-            {!! $descrizione->testo_it !!}
-
-            <hr/>
-        </section>
-
-        @if (isset($saml2Error) && $saml2Error)
-            <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                Si è verificato un inconveniente tecnico con il login tramite SPID. Si prega di riprovare.
-            </div>
-        @endif
-
-        <section class="container px-5 mb-4">
-
-            <div class="row mb-5 pb-5 border-bottom">
-                <div class="col-12">
-
-                    <h2 class="h2 pb-4">Candidatura spontanea</h2>
-                    @if(isset($errors) && is_object($errors) && $errors->any())
-                        @foreach ($errors->all() as $error)
-                            <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                                {{$error}}
-                            </div>
-                        @endforeach
-                    @elseif(isset($errors) && is_array($errors) && count($errors) > 0)
-                        @foreach ($errors as $error)
-                            <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                                {{$error}}
-                            </div>
-                        @endforeach
-                    @endif
+        <div class="container page-content">
+            @if (! empty($descrizione->testo_it))
+                <div class="prose col-12 col-lg-8">
+                    {!! $descrizione->testo_it !!}
                 </div>
-                <div class="col-12 col-md-6">
-                    <h3 class="h4 pb-3">Studentesse e studenti maggiorenni con SPID e CIE</h3>
-                    <div class="btn-example">
-                        <a href="/saml2/bf441d43-662c-4c96-9451-b7c8a51c21a1/login">
-                            <button type="button" class="btn btn-primary">
-                                Accedi
-                            </button>
-                        </a>
-                    </div>
-                    {{--                    <h4 class="h6 pt-3 text-danger">Attenzione! Al momento non è possibile effetutare il login tramite CIE</h4>--}}
-                </div>
-                <div class="col-12 col-md-6">
-                    <h3 class="h4 pb-3 mt-4 mt-md-0">Studentesse e studenti minorenni, stranieri o senza SPID o CIE</h3>
-                    <div class="btn-example">
-                        <a href="/login-classic">
-                            <button type="button" class="btn btn-primary">
-                                Accedi
-                            </button>
-                        </a>
-                    </div>
+            @else
+                <p>
+                    Prima di iniziare, consulta
+                    <a href="/pagina-orientamento/guida-alla-compilazione-della-candidatura-1">la guida alla candidatura</a>
+                    per conoscere dati e documenti richiesti.
+                </p>
+            @endif
 
+            @if (isset($saml2Error) && $saml2Error)
+                <div class="alert alert-danger mt-4" role="alert">
+                    Si è verificato un inconveniente tecnico con il login tramite SPID. Si prega di riprovare.
                 </div>
-            </div>
-            <div class="row  mb-5 pb-5 border-bottom">
-                <div class="col-12 col-md-6">
-                    <div class="col-12">
+            @endif
 
-                        <h2 class="h2 pb-1">Per gli istituti scolastici</h2>
-                        <p class="pb-3">Modalità di accesso per referenti scolastici</p>
+            @if (isset($errors) && is_object($errors) && $errors->any())
+                @foreach ($errors->all() as $error)
+                    <div class="alert alert-danger mt-4" role="alert">
+                        {{ $error }}
                     </div>
-                    <div class="col-12">
-                        <div class="d-flex flex-column">
-                            <div class="btn-example">
-                                <a href="/login-scuola">
-                                    <button type="button" class="btn btn-primary">
-                                        Accedi come referente
-                                    </button>
+                @endforeach
+            @elseif (isset($errors) && is_array($errors) && count($errors) > 0)
+                @foreach ($errors as $error)
+                    <div class="alert alert-danger mt-4" role="alert">
+                        {{ $error }}
+                    </div>
+                @endforeach
+            @endif
+
+            <div class="row g-4 mt-5">
+                <div class="col-12 col-md-6">
+                    <section class="it-card access-card h-100">
+                        <h2 class="it-card-title">Studentesse e studenti</h2>
+                        <div class="it-card-body">
+                            <h3>Con identità digitale</h3>
+                            <p>Accesso tramite SPID o Carta d’Identità Elettronica, secondo i requisiti del portale.</p>
+                            <p class="mb-0">
+                                <a class="btn btn-primary" href="/saml2/bf441d43-662c-4c96-9451-b7c8a51c21a1/login">
+                                    Accedi sul portale SNS
                                 </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-12 col-md-6">
-                    <div class="col-12">
-
-                        <h2 class="h2 pb-1 mt-4 mt-md-0">Per operatori e operatrici SNS</h2>
-                        <p class="pb-3">Modalità di accesso personale SNS</p>
-                    </div>
-                    <div class="col-12">
-                        <div class="d-flex flex-column">
-                            <div class="btn-example">
-                                <a href="/saml2/bf441d43-662c-4c96-9451-b7c8a51c21a1/login">
-                                    <button type="button" class="btn btn-primary">
-                                        Accedi come personale SNS
-                                    </button>
+                            </p>
+                            <hr>
+                            <h3>Senza SPID o CIE</h3>
+                            <p>È disponibile un account dedicato, anche per le persone minorenni o residenti all’estero.</p>
+                            <p class="mb-0">
+                                <a class="text-link" href="/login-classic">
+                                    Scopri l’accesso con account
+                                    <svg class="icon icon-sm" aria-hidden="true"><use href="{{ Theme::url('svg/sprites.svg') }}#it-arrow-right"></use></svg>
                                 </a>
-                            </div>
+                            </p>
                         </div>
-                    </div>
+                    </section>
                 </div>
 
+                <div class="col-12 col-md-6">
+                    <section class="it-card access-card h-100">
+                        <h2 class="it-card-title">Scuole e personale SNS</h2>
+                        <div class="it-card-body">
+                            <h3>Referenti scolastici</h3>
+                            <p>Presenta le segnalazioni della tua scuola attraverso la procedura di accreditamento dedicata.</p>
+                            <p class="mb-0">
+                                <a class="text-link" href="/login-scuola">
+                                    Accesso per le scuole
+                                    <svg class="icon icon-sm" aria-hidden="true"><use href="{{ Theme::url('svg/sprites.svg') }}#it-arrow-right"></use></svg>
+                                </a>
+                            </p>
+                            <hr>
+                            <h3>Operatori e operatrici SNS</h3>
+                            <p>Gestisci le candidature e le informazioni del portale.</p>
+                            <p class="mb-0">
+                                <a class="text-link" href="/saml2/bf441d43-662c-4c96-9451-b7c8a51c21a1/login">
+                                    Esplora l’area gestionale
+                                    <svg class="icon icon-sm" aria-hidden="true"><use href="{{ Theme::url('svg/sprites.svg') }}#it-arrow-right"></use></svg>
+                                </a>
+                            </p>
+                        </div>
+                    </section>
+                </div>
             </div>
-        </section>
-
+        </div>
     </div>
-@stop
 
+@stop

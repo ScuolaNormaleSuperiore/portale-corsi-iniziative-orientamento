@@ -1,0 +1,1 @@
+import{_ as a,q as n,b as o,o as s,c as t,d as c}from"./index-BtYkAJ8c.js";const r=n.ManagePage,_={name:"TestManage",components:{ManagePage:r},data(){return{}}},g={class:"grid grid-cols-1"};function d(p,i,m,l,f,M){const e=o("ManagePage");return s(),t("div",g,[c(e)])}const P=a(_,[["render",d]]);export{P as default};

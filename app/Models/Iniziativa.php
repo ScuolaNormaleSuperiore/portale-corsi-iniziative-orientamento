@@ -4,14 +4,18 @@ namespace App\Models;
 
 use App\Enums\CandidatoStatuses;
 use Gecche\Cupparis\App\Breeze\Breeze;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
+use Spatie\Sluggable\HasSlug;
+use Spatie\Sluggable\SlugOptions;
 
 /**
  * Breeze (Eloquent) model for iniziative table.
  */
 class Iniziativa extends Breeze
 {
+    use HasSlug;
     use Relations\IniziativaRelations;
 
 
@@ -36,8 +40,8 @@ class Iniziativa extends Breeze
             self::BELONGS_TO_MANY,
             'related' => FiltroSelezione::class,
             'table' => 'iniziative_filtri_selezioni',
-            'foreignKey' => 'iniziativa_id',
-            'otherKey' => 'filtro_id'
+            'foreignPivotKey' => 'iniziativa_id',
+            'relatedPivotKey' => 'filtro_id',
         ],
 
         'corsi' => [
@@ -54,6 +58,14 @@ class Iniziativa extends Breeze
             self::HAS_MANY,
             'related' => Candidato::class,
             'foreignKey' => 'iniziativa_id'
+        ],
+
+        'categorie' => [
+            self::BELONGS_TO_MANY,
+            'related' => CategoriaIniziativa::class,
+            'table' => 'iniziative_categorie_iniziative',
+            'foreignPivotKey' => 'iniziativa_id',
+            'relatedPivotKey' => 'categoria_id'
         ],
 
         //        'belongsto' => array(self::BELONGS_TO, Iniziativa::class, 'foreignKey' => '<FOREIGNKEYNAME>'),
@@ -95,6 +107,18 @@ class Iniziativa extends Breeze
             'scuola' => "Solo candidatura tramite scuola",
             'singola_sccuola' => "Candidatura singola e tramite scuola",
         ];
+    }
+
+    public function getSlugOptions(): SlugOptions
+    {
+        return SlugOptions::create()
+            ->generateSlugsFrom('titolo')
+            ->saveSlugsTo('slug_it');
+    }
+
+    public function getRouteKeyName(): string
+    {
+        return 'slug_it';
     }
 
     public function getCandidatureData()
@@ -242,5 +266,55 @@ class Iniziativa extends Breeze
             'voto_anno_1' => "Voto finale " . $year1 . '/' . $year,
             'voto_primo_quadrimestre' => "Voto 1° Quad. " . $year . '/' . ($year + 1),
         ];
+    }
+
+    /**
+     * @param \Illuminate\Database\Eloquent\Collection<int, \App\Models\Candidato> $candidati
+     */
+    public function checkPostiDaCandidature($candidati, $exception = false) {
+
+        $tipi = $candidati->countBy(function ($item) {
+            return $item->tipo;
+        })->all();
+
+        if (!$this->checkPostiStudente(Arr::get($tipi,'studente',0),$exception)) {
+            return false;
+        }
+
+        if (!$this->checkPostiScuola(array_sum($tipi),$exception)) {
+            return false;
+        }
+
+        return true;
+    }
+
+    public function checkPostiStudente($nCandidati, $exception = false) {
+        $maxPosti = $this->posti_onere;
+        if (is_null($maxPosti)) {
+            return true;
+        }
+        $postiOccupatiStudenti = Candidato::where('iniziativa_id',$this->getKey())
+            ->where('status',CandidatoStatuses::APPROVATA->value)
+            ->where('tipo','studente')
+            ->count();
+
+
+        $result = ($postiOccupatiStudenti + $nCandidati <= $maxPosti);
+        if (!$result && $exception) {
+            throw new \Exception("Numero di posti per studenti ( ". $maxPosti ." ) superato");
+        }
+        return $result;
+    }
+
+    public function checkPostiScuola($nCandidati, $exception = false) {
+        $maxPosti = $this->posti;
+        $postiOccupati = Candidato::where('iniziativa_id',$this->getKey())
+            ->where('status',CandidatoStatuses::APPROVATA->value)
+            ->count();
+        $result = ($postiOccupati + $nCandidati <= $maxPosti);
+        if (!$result && $exception) {
+            throw new \Exception("Numero di posti ( ". $maxPosti ." ) superato");
+        }
+        return $result;
     }
 }

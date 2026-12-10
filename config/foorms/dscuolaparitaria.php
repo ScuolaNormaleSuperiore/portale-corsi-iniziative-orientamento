@@ -51,8 +51,12 @@ return [
         'models_namespace' => "App\\DatafileModels\\",
     ],
     'list' => [
+
+        'datafile_provider' => 'dscuolaparitaria',
+
         'model' => 'scuola',
         'models_namespace' => "App\\DatafileModels\\",
+        'basic_query_fields' => ['DENOMINAZIONESCUOLA'],
 
         'pagination' => [
             'per_page' => 20,

@@ -34,47 +34,39 @@ return [
     'array_to_string' => true,
     'separator' => '<br/>',
 
-    /*
-     *
-     */
-    'foorm' => [
-        'entities' => [
-            "user",
-            "dcomune",
-            // "cup_geo_continente",
-            // "cup_geo_area_mondiale",
-            // "cup_geo_nazione",
-            // "cup_geo_area",
-            // "cup_geo_regione",
-            // "cup_geo_provincia",
-            // "cup_geo_comune",
-            // "cup_geo_nazioni_istat",
-            // "cup_geo_comuni_istat",
-            // "cup_geo_comuni_aggiuntive",
-            // "cup_anag_anagrafica",
-            // "cup_anag_natura_giuridica",
-            // "cup_anag_professione",
-            // "cup_anag_stato_civile",
-            // "cup_anag_contatto",
-            // "cup_anag_tipologia_indirizzo",
-            // "cup_anag_indirizzo",
-            // "cup_anag_tipologia_anagrafica",
-            // "cup_anag_tipologia_affiliazione",
-            // "cup_anag_sede",
-            // "cup_anag_affiliazione",
-            // "cup_anag_storico_affiliazione",
-            // "cup_cont_traits",
-            // "cup_cont_costante_fatt_el",
-            // "cup_cont_tipologia_documento",
-            // "cup_cont_iva",
-            // "cup_cont_forma_pagamento",
-            // "cup_cont_tipologia_prestazione",
-            // "cup_cont_progressivo",
-            // "cup_cont_prestazione",
-            // "cup_cont_documento",
-            // "cup_cont_registrazione",
-            // "cup_cont_documento_riga",
-            // "cup_cont_documento_riga_iva",
-        ]
-    ]
+    'cupparis_entity' => [
+
+
+        'namespace' => 'App\\Http\\Controllers',
+
+        'modelsPath' => 'app/Models/',
+        'policiesPath' => 'app/Policies/',
+
+        'models_namespace' => 'App\\Models\\',
+        'policies_namespace' => 'App\\Policies\\',
+
+        'vueApplicationPath' => 'resources/vue-application-v4/src/application/',
+        'vueApplicationModelsConfPath' => 'ModelConfs/',
+        'vueApplicationConfigPath' => 'config/',
+
+        'langs' => [
+            'model' => [
+                'lang/it/model.php',
+            ],
+            'fields' => [
+                'lang/it/fields.php',
+            ],
+        ],
+
+        'stubs' => [
+            'migration' => 'stubs/migration/migration.stub',
+            'model' => 'stubs/migration/model.stub',
+            'modelconf' => 'stubs/migration/modelconf.stub',
+            'config' => 'stubs/migration/config.stub',
+            'fieldsTypesPath' => 'stubs/migration/modelsConfsFieldsTypes/',
+            'policy' => 'stubs/migration/policy.stub',
+            'foorm' => 'stubs/migration/foorm.stub',
+        ],
+    ],
+
 ];

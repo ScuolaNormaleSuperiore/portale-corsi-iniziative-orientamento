@@ -36,7 +36,16 @@ class Translations extends \Gecche\Cupparis\App\Console\Commands\Translations
                 $foormToTranslate = $foormEntity . '.' . $formType;
                 $this->comment($foormToTranslate);
 
+                switch ($formType) {
+                    case 'datafile_list':
+                        $params = [
+                            'datafile_id' => 1,
+                        ];
+                        break;
+                    default:
                 $params = [];
+                        break;
+                }
 
                 try {
                     $foorm = Foorm::getFoorm($foormToTranslate, request(), $params);
@@ -77,6 +86,19 @@ class Translations extends \Gecche\Cupparis\App\Console\Commands\Translations
         $this->comment('Traduzioni completate');
 
 
+    }
+
+    protected function getFormTypes()
+    {
+        return [
+            'edit',
+            'insert',
+            'list',
+            'search',
+            'view',
+            'datafile_list',
+            'insert_express',
+        ];
     }
 
 }

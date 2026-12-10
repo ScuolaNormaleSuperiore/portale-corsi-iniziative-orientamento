@@ -1,23 +1,17 @@
 @extends('layouts.app')
 @section('content-body')
 
-    <div class="container-fluid">
+    <div class="container-fluid px-0">
+        @include('sns2026.partials.page-banner', [
+            'title' => 'Verifica il tuo indirizzo e-mail',
+            'breadcrumbs' => [
+                'Home' => '/',
+                'Accesso' => '/login',
+                'Verifica e-mail' => '#',
+            ],
+        ])
 
-        <section class="pb-5 mb-1  px-2 ps-4" style="">
-            <nav class="breadcrumb-container" aria-label="Percorso di navigazione">
-                <ol class="breadcrumb">
-                    <li class="breadcrumb-item"><a href="#">Home</a><span class="separator">/</span></li>
-                    <li class="breadcrumb-item"><a href="/login">Accesso</a><span class="separator">/</span></li>
-                    <li class="breadcrumb-item active">Verifica e-mail</li>
-                </ol>
-            </nav>
-
-            <h1 class="h2 py-2">Verifica il tuo indirizzo e-mail</h1>
-            <hr/>
-
-        </section>
-
-        <section class="container pt-4 pb-4">
+        <div class="container page-content">
             <p>
                 Grazie per esserti registrato!<br/>
                 Prima di poter effettuare il login ed accedere autti i servizi del portale
@@ -48,8 +42,7 @@
                     <button class="btn btn-outline-danger" type="submit">Esci</button>
                 </form>
             </div>
-        </section>
-
+        </div>
 
     </div>
 

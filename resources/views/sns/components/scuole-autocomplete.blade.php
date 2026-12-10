@@ -2,9 +2,8 @@
     <div class="col-12 col-md-6 mt-5">
         <div class="select-wrapper">
             <label for="scuolaAutocomplete">La tua scuola</label>
-            <select class="form-control" id="scuolaAutocomplete" title="Scegli una scuola">
-            </select>
-            <input type="hidden" value="" name="scuola_id" id="scuola_id"/>
+            <div id="scuolaAutocomplete-container"></div>
+            <input type="hidden" value="" name="scuola_id" id="register_scuola_id"/>
         </div>
     </div>
     <div class="col-12 col-md-6 mt-5">
@@ -56,21 +55,50 @@
 </div>
 
 <script type="text/javascript">
-    document.addEventListener('DOMContentLoaded', function () {
+    window.addEventListener('load', function () {
+        if (typeof bootstrap === 'undefined' || !bootstrap.SelectAutocomplete) {
+            return;
+        }
 
         let status;
 
         let scuole = {};
+        let scuoleByLabel = {};
+        let lastConfirmedLabel = null;
 
+        const scuolaIdInput = document.getElementById('register_scuola_id');
+        const container = document.getElementById('scuolaAutocomplete-container');
         let rimuoviScuolaButton = document.getElementById('rimuoviScuola');
+
+        if (!scuolaIdInput || !container) {
+            return;
+        }
+
+        function formatScuolaLabel(scuola) {
+            return scuola.denominazione + ' (' + scuola.provincia_sigla + ') - Cod:' + scuola.codice;
+        }
+
+        function resolveScuolaFromSelection(val) {
+            if (!val) {
+                return null;
+            }
+            var normalized = String(val).trim();
+            if (scuoleByLabel[normalized]) {
+                return scuoleByLabel[normalized];
+            }
+            if (scuoleByLabel[val]) {
+                return scuoleByLabel[val];
+            }
+            var cod = normalized.split('Cod:').pop().trim();
+            return scuole[cod] || null;
+        }
 
         let scuoleToArray = function () {
             console.debug("SCUOLE:::", scuole);
             var sa = [];
 
-            for (var i in scuole) {
-                var scuola = scuole[i];
-                sa.push(scuola.denominazione + ' (' + scuola.provincia_sigla + ') - Cod:' + scuola.codice);
+            for (var codice in scuole) {
+                sa.push(formatScuolaLabel(scuole[codice]));
             }
 
             return sa;
@@ -78,17 +106,18 @@
 
         function requestSuggestions(query, fetchArgs = {}) {
             console.debug("JSON1::: ", query);
-            document.getElementById('scuola_id').value = null;
             return axios.post('/api/scuole-suggest', {
                 value: query,
                 provincia_scuola_id : document.getElementById('provincia_scuola_id').value,
             })
                 .then(function (response) {
                     scuole = {};
-                    for (var i in response.data.result) {
-                        var scuola = response.data.result[i];
+                    scuoleByLabel = {};
+                    var result = response.data.result || [];
+                    for (var i = 0; i < result.length; i++) {
+                        var scuola = result[i];
                         scuole[scuola.codice] = scuola;
-
+                        scuoleByLabel[formatScuolaLabel(scuola)] = scuola;
                     }
 
                     console.debug("JSON::: ", response.data.result);
@@ -97,6 +126,7 @@
                 })
                 .catch(function (error) {
                     scuole = {};
+                    scuoleByLabel = {};
                     console.debug("JSONE::: ", error);
                     var data = error.response.data;
                     // console.debug(error.response.data);
@@ -138,9 +168,14 @@
             // shows when a the query gets updated after results have loaded
             populateResults([])
 
-            if (query.length >= 2) {
+            var normalizedQuery = String(query || '').trim();
+            if (lastConfirmedLabel && normalizedQuery !== String(lastConfirmedLabel).trim()) {
+                scuolaIdInput.value = '';
+                lastConfirmedLabel = null;
+            }
 
-                makeRequest(query)
+            if (normalizedQuery.length >= 2) {
+                makeRequest(normalizedQuery)
                     // Only update the results if an actual array of options get returned
                     // allowing for `makeRequest` to avoid making updates to results being
                     // already displayed by resolving to `undefined`, like when we're
@@ -153,11 +188,12 @@
         }
 
         // And finally we can set up our accessible autocomplete
-        const element = document.getElementById("scuolaAutocomplete")
-        const id = 'scuolaAutocomplete'
-        new bootstrap.SelectAutocomplete(element, {
-
-            name: 'scuolaAutocomplete',
+        if (container.dataset.scuolaAutocompleteInit) {
+            return;
+        }
+        container.dataset.scuolaAutocompleteInit = '1';
+        new bootstrap.SelectAutocomplete(container, {
+            id: 'scuolaAutocomplete',
             confirmOnBlur: false,
             minLength: 2,
             showAllValues: true,
@@ -175,20 +211,16 @@
 
                 console.debug("CONFIRM::: ", val);
 
-                var cod;
-
-                if (val) {
-                    cod = val.split("Cod:").pop();
-                } else {
+                if (!val) {
                     return;
                 }
 
-
-                var scuola = scuole[cod];
+                var scuola = resolveScuolaFromSelection(val);
                 var scuolaText = document.getElementById('scuola_text');
 
-                if (scuola) {
-                    document.getElementById('scuola_id').value = scuola.id;
+                if (scuola && scuola.id) {
+                    lastConfirmedLabel = String(val).trim();
+                    scuolaIdInput.value = scuola.id;
                     scuolaText.innerHTML = '<div>' +
                         '<span class="badge bg-primary">' +
                         scuola['tipologia_grado_istruzione'] +
@@ -205,9 +237,9 @@
                     rimuoviScuola();
                 }
 
-                document.getElementById('emailScuolaText').innerText = scuole[cod] ? scuole[cod].email_riferimento : 'E-mail non trovata';
-                document.getElementById('emailScuolaInput').value = scuole[cod] ? scuole[cod].email_riferimento : 'E-mail non trovata';
-                document.getElementById('scuola_id').value = scuole[cod] ? scuole[cod].id : null;
+                document.getElementById('emailScuolaText').innerText = scuola ? scuola.email_riferimento : 'E-mail non trovata';
+                document.getElementById('emailScuolaInput').value = scuola ? scuola.email_riferimento : '';
+                scuolaIdInput.value = scuola ? scuola.id : '';
             }
             //tNoResults: tNoResults,
         })
@@ -219,7 +251,8 @@
         function rimuoviScuola() {
             var scuolaText = document.getElementById('scuola_text');
             document.getElementById('emailScuolaInput').value = null;
-            document.getElementById('scuola_id').value = null;
+            lastConfirmedLabel = null;
+            scuolaIdInput.value = '';
             scuolaText.innerHTML = '';
             rimuoviScuolaButton.classList.add('d-none');
             document.getElementById('scuolaAutocomplete').value = null;

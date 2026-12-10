@@ -1,0 +1,8 @@
+git pull
+git checkout feature/20260922_layout
+composer update o install (vedi te)
+php artisan migrate
+php artisan db:seed --class=OrariTableSeeder.php
+php artisan db:seed --class=PaginaLaNormaleTableSeeder.php
+php artisan db:seed --class=ImpostazioniTableSeeder.php
+php artisan db:seed --class=CopertinaTableSeeder.php

@@ -2,28 +2,32 @@
 @section('content-body')
 
     <div class="container-fluid px-0">
+        @include('sns2026.partials.page-banner', [
+            'title' => 'Sportello da studente a studente',
+            'kicker' => 'Per saperne di più',
+            'breadcrumbs' => $breadcrumbs,
+        ])
 
-        @include('sections.breadcrumbs-standard')
-        <div class="container">
-
-            <h2 class="visually-hidden">Futuro universitario</h2>
-
-            <section class="pb-4">
+        <div class="container page-content">
+            <div class="prose">
                 {!! $descrizione->testo_it !!}
-            </section>
+            </div>
 
-            @if(!empty($classi))
-            <section class="pb-4">
-                <div class="card-wrapper card-teaser-wrapper card-teaser-block-3">
-                    <!--start card-->
-                    @foreach($classi as $classe)
-                        @include('components.card-orientamento',['pagina' => $classe, 'baselink' => 'sportello-studenti', 'routefield' => 'slug_it'])
+            @if (! empty($classiCards))
+                <div class="row g-4 mt-5">
+                    @foreach ($classiCards as $card)
+                        <div class="col-12 col-md-4">
+                            @include('sns2026.partials.discipline-card', [
+                                'title' => $card['title'],
+                                'text' => $card['text'],
+                                'url' => $card['url'],
+                                'tutors' => $card['tutors'],
+                            ])
+                        </div>
                     @endforeach
                 </div>
-            </section>
             @endif
         </div>
-
     </div>
-@stop
 
+@stop

@@ -1,99 +1,101 @@
 @extends('layouts.app')
 @section('content-body')
 
+    @php
+        use App\Services\FormatValues;
+
+        $kicker = $iniziativa?->categorie?->pluck('nome')->implode(' · ');
+        $picture = $corso->picture ?? '/imagecache/orig/0';
+        $pictureAlt = $corso->picture_alt ?? $corso->titolo;
+
+        $dateText = null;
+        if ($corso->data_inizio) {
+            $dateStart = \Carbon\Carbon::parse($corso->data_inizio)->locale('it_IT');
+            $dateText = 'Dal ' . $dateStart->translatedFormat('j F Y');
+            if ($corso->data_fine) {
+                $dateEnd = \Carbon\Carbon::parse($corso->data_fine)->locale('it_IT');
+                $dateText .= ' al ' . $dateEnd->translatedFormat('j F Y');
+            }
+        }
+
+        $locationParts = array_filter([
+            $corso->indirizzo,
+            $corso->luogo,
+            $corso->provincia?->sigla ? '(' . $corso->provincia->sigla . ')' : null,
+        ], fn ($part) => filled($part));
+        $locationText = $locationParts ? implode(', ', $locationParts) : null;
+
+        $hasAllegati = ($navleft['allegati'] ?? collect())->isNotEmpty();
+        $mainColClass = $hasAllegati ? 'col-12 col-lg-9' : 'col-12';
+    @endphp
+
     <div class="container-fluid px-0">
+        @include('sns2026.partials.page-banner', [
+            'title' => $corso->titolo,
+            'kicker' => $kicker ?: null,
+            'breadcrumbs' => $breadcrumbs,
+        ])
 
-        @include('sections.breadcrumbs-standard')
-        <div class="container">
+        <div class="container page-content">
+            <div class="row g-3 g-lg-4 detail-layout">
+                @include('sns2026.partials.corso-detail-toc', ['corso' => $corso, 'navleft' => $navleft])
 
+                <div class="{{ $mainColClass }} corso-detail-main">
+                    <article class="prose">
+                        <img
+                            class="detail-photo"
+                            src="{{ $picture }}"
+                            alt="{{ $pictureAlt }}"
+                            width="800"
+                            height="350"
+                        >
 
-            <section class="pb-4">
-                <div class="row">
-
-                    <div class="col-12 col-lg-4">
-
-                            @include('sections.navleft',['navTitle' => null])
-{{--                            @include('sections.navleft-pagine-info')--}}
-                        {{-- @include('sections.navleft-pagine-info-corsi-attivi',
-                            ['corsi' => $corsi]) --}}
-                    </div>
-                    <div class="col-12 col-lg-8">
-{{--                        <section class="pb-4">--}}
-{{--                            {!! $descrizione->testo_it !!}--}}
-{{--                        </section>--}}
-{{--                            <hr/>--}}
-                            <section class="pt-4">
-                                <h2 class="h2">{{$corso->titolo}}</h2>
-                                @if($corso->picture)
-                                    <div class="img-responsive-wrapper">
-                                        <div class="img-responsive img-responsive-panoramic">
-                                            <figure class="img-wrapper">
-                                                <img src="{{$corso->picture}}"
-                                                     title="{{$corso->picture_alt}}"
-                                                     alt="{{$corso->picture_alt}}">
-                                            </figure>
+                        <section id="informazioni-corso" class="corso-informazioni-generali">
+                            @if ($dateText || $locationText)
+                                <div class="corso-detail-meta">
+                                    @if ($dateText)
+                                        <div class="corso-detail-meta-item corso-detail-meta-item--date">
+                                            <svg class="icon" aria-hidden="true">
+                                                <use href="{{ Theme::url('svg/sprites.svg') }}#it-calendar"></use>
+                                            </svg>
+                                            <span>{{ $dateText }}</span>
                                         </div>
-                                    </div>
-                                @endif
-
-                                <div class="d-xl-flex gap-3 pt-4">
-
-                                    <div class="">
-
-                                        @if($corso->data_inizio)
-                                            @php
-                                                $date = \Carbon\Carbon::createFromFormat("Y-m-d",$corso->data_inizio)->locale('it_IT');
-                                            @endphp
-                                            <div class="chip chip-lg alert chip-primary">
-                                                <svg class="icon icon-xs icon-primary">
-                                                    <use href="{{Theme::url('svg/sprites.svg')}}#it-calendar"></use>
-                                                </svg>
-                                                <span class="chip-label">
-                                        Dal {{$date->day}} {{$date->monthName}} {{$date->year}}
-                                                    @if($corso->data_fine)
-                                                        @php
-                                                            $date = \Carbon\Carbon::createFromFormat("Y-m-d",$corso->data_fine)->locale('it_IT');
-                                                        @endphp
-                                                        al {{$date->day}} {{$date->monthName}} {{$date->year}}
-                                                    @endif
-                                    </span>
-                                            </div>
-                                        @endif
-                                    </div>
-                                    @if($corso->luogo || $corso->indirizzo || $corso->provincia_id)
-                                        <div class="pb-4">
-                                            <div class="chip chip-lg chip-success alert">
-                                                <svg class="icon icon-xs icon-success">
-                                                    <use href="{{Theme::url('svg/sprites.svg')}}#it-map-marker-circle"></use>
-                                                </svg>
-                                                <span class="chip-label">
-                                                    @if($corso->indirizzo)
-                                                        {{$corso->indirizzo}},
-                                                    @endif
-                                                        @if($corso->luogo)
-                                                            {{$corso->luogo}}
-                                                        @endif
-                                                        @if($corso->provincia_id)
-                                                            ({{$corso->provincia->sigla}})
-                                                        @endif
-
-                                                </span>
-                                            </div>
+                                    @endif
+                                    @if ($locationText)
+                                        <div class="corso-detail-meta-item corso-detail-meta-item--location">
+                                            <svg class="icon" aria-hidden="true">
+                                                <use href="{{ Theme::url('svg/sprites.svg') }}#it-map-marker-circle"></use>
+                                            </svg>
+                                            <span>{{ $locationText }}</span>
                                         </div>
                                     @endif
                                 </div>
+                            @endif
 
-                                    <div class="pt-4">
-                                        <p>{!! $corso->descrizione !!}</p>
-                                    </div>
-                            </section>
-                    </div>
-
+                            @if ($corso->descrizione)
+                                <div class="corso-description">
+                                    {!! FormatValues::cleanRichText($corso->descrizione) !!}
+                                </div>
+                            @endif
+                        </section>
+                    </article>
                 </div>
+            </div>
 
-            </section>
+            @if ($iniziativa)
+                <div class="fact-panel iniziativa-fact-panel corso-iniziativa-fact-panel">
+                    <div class="corso-iniziativa-context">
+                        <p class="corso-iniziativa-context-text mb-0">
+                            Questo corso fa parte dell'attività:
+                            <a href="{{ route('dettaglio-iniziativa', $iniziativa) }}">{{ $iniziativa->titolo }}</a>
+                        </p>
+                        <a class="btn btn-outline-primary btn-sm corso-iniziativa-context-btn" href="{{ route('dettaglio-iniziativa', $iniziativa) }}">
+                            Torna all'attività
+                        </a>
+                    </div>
+                    @include('sns2026.partials.iniziativa-facts-grid', ['iniziativa' => $iniziativa])
+                </div>
+            @endif
         </div>
-
     </div>
 @stop
-

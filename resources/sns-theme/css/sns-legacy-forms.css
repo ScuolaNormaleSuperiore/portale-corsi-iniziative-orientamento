@@ -1,0 +1,232 @@
+/* Legacy candidatura / orientamento form styles (pre-2026 layout). */
+.it-header-center-wrapper .it-header-center-content-wrapper .it-brand-wrapper a .icon {
+  width: 134px;
+  height: 82px;
+  margin-right: 16px;
+}
+
+.card-body.card-orientamento,
+.card.card-orientamento,
+.card-orientamento {
+  background-repeat: no-repeat;
+  background-position: right bottom;
+  height: 128px;
+}
+
+.form-group-candidature {
+  padding-bottom: 20px;
+  border-bottom: 1px solid #ccd4de;
+  margin-bottom: 30px;
+}
+
+.form-group-candidature.last {
+  padding-bottom: 0;
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+.form-group-candidature.inTable {
+  padding-bottom: 5px;
+  border-bottom: none;
+  margin-bottom: 5px;
+  margin-top: 10px;
+}
+
+.input-group-candidature {
+  margin-top: 10px;
+}
+
+.input-group-candidature .input-group-text {
+  border: 1px solid #5d7083;
+  border-radius: 4px;
+  border-right: 0;
+}
+
+.input-group-candidature input {
+  border: 1px solid #5d7083;
+  border-radius: 4px;
+  border-left: 0;
+}
+
+.form-group-candidature textarea,
+.input-group-candidature-voti input {
+  border: 1px solid #5d7083;
+  border-radius: 4px;
+}
+
+.input-group-candidature label.active {
+  padding-bottom: 5px;
+  margin-left: -35px !important;
+}
+
+.form-group-candidature select,
+.form-group-candidature-voti select {
+  border: 1px solid #5d7083;
+  border-radius: 4px;
+  color: #5d7083;
+  font-weight: normal;
+}
+
+.form-group-candidature.select-wrapper label {
+  padding-bottom: 5px;
+}
+
+.form-group-candidature select option {
+  color: #5d7083;
+}
+
+#scuolaAutocomplete {
+  border: 1px solid #5d7083;
+  border-radius: 4px;
+  color: #5d7083;
+  font-weight: normal;
+}
+
+p.riepilogo-value {
+  font-weight: 600;
+}
+
+li.ql-indent-1 {
+  margin-left: 30px;
+  list-style: circle;
+}
+
+/* Candidatura stepper: allineamento BI 2.10 quando si usa bootstrap-italia 2.18+ */
+.steppers .form-group-candidature {
+  padding-bottom: 20px;
+  border-bottom: 1px solid #ccd4de;
+  margin-bottom: 30px;
+}
+
+.steppers .form-group-candidature.last {
+  padding-bottom: 0;
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+.steppers .form-group-candidature.inTable {
+  padding-bottom: 5px;
+  border-bottom: none;
+  margin-bottom: 5px;
+  margin-top: 10px;
+}
+
+.steppers .input-group-candidature {
+  margin-top: 10px;
+}
+
+.steppers .input-group-candidature .input-group-text {
+  border: 1px solid #5d7083;
+  border-radius: 4px;
+  border-right: 0;
+}
+
+.steppers .input-group-candidature .form-control {
+  border: 1px solid #5d7083;
+  border-radius: 4px;
+  border-left: 0;
+}
+
+.steppers .input-group .input-group-text ~ label {
+  left: 2.25rem;
+}
+
+.steppers .form-group-candidature textarea,
+.steppers .input-group-candidature-voti input {
+  border: 1px solid #5d7083;
+  border-radius: 4px;
+}
+
+.steppers .input-group-candidature label.active {
+  padding-bottom: 5px;
+  margin-left: -35px !important;
+}
+
+.steppers .form-group-candidature select,
+.steppers .form-group-candidature-voti select,
+.steppers .select-wrapper.form-group-candidature select,
+.steppers #scuolaAutocomplete {
+  border: 1px solid #5d7083;
+  border-radius: 4px;
+  color: #5d7083;
+  font-weight: normal;
+}
+
+.steppers .form-group-candidature.select-wrapper label {
+  padding-bottom: 5px;
+}
+
+.steppers .form-group-candidature select option {
+  color: #5d7083;
+}
+
+.steppers .form-control {
+  min-height: 2.5rem;
+  color: #1a1a1a;
+  border: 1px solid #5d7083;
+  border-radius: 4px;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.075);
+}
+
+.steppers .form-control:focus {
+  color: #1a1a1a;
+  background-color: #fff;
+  border-color: #5d7083;
+  outline: 0;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.075), 0 0 0 0.25rem rgba(0, 90, 115, 0.25);
+}
+
+.steppers .form-check.form-check-group [type="checkbox"] + label::after,
+.steppers .form-check.form-check-group [type="checkbox"] + label::before,
+.steppers .form-check.form-check-group [type="radio"] + label::after,
+.steppers .form-check.form-check-group [type="radio"] + label::before {
+  right: 15px;
+  left: auto;
+}
+
+.steppers .form-check.form-check-group [type="checkbox"] + label::after {
+  right: 24px;
+}
+
+.steppers .form-check.form-check-group [type="checkbox"] + label::before {
+  right: 35px;
+}
+
+.steppers .form-check.form-check-group [type="checkbox"]:checked + label::before {
+  right: 26px;
+}
+
+.steppers .form-check.form-check-group [type="radio"]:checked + label::before {
+  right: 15px;
+}
+
+.steppers .form-check.form-check-group input.semi-checked:not(:checked) + label::before {
+  right: 19px;
+  left: auto;
+}
+
+.steppers .steppers-nav .btn-outline-primary {
+  box-shadow: inset 0 0 0 2px #005a73;
+}
+
+.steppers .steppers-nav .btn-outline-primary:hover,
+.steppers .steppers-nav .btn-outline-primary:focus,
+.steppers .steppers-nav .btn-outline-primary:active {
+  box-shadow: inset 0 0 0 2px #005a73;
+}
+
+.steppers .steppers-content .card-title.h3,
+.steppers .steppers-content h3.card-title {
+  color: #005a74;
+  font-weight: 600;
+  font-size: 1.25rem;
+}
+
+.steppers .upload-file-list .upload-file p .upload-file-weight {
+  font-size: 0.75em;
+  color: #5b6f82;
+}
+
+.steppers p.riepilogo-value {
+  font-weight: 600;
+}

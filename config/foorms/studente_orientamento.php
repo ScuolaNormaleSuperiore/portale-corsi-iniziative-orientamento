@@ -100,6 +100,7 @@ return [
     ],
     'list' => [
 
+        'basic_query_fields' => ['cognome', 'nome'],
         'actions' => [
             'set' => [
                 'allowed_fields' => [
@@ -138,6 +139,9 @@ return [
             "id" => [
 
             ],"picture" => [
+
+            ],
+            "email" => [
 
             ],
         ],
@@ -198,6 +202,9 @@ return [
                 "default" => 0,
             ],
             "slug_it" => [
+
+            ],
+            "email" => [
 
             ],
             "id" => [

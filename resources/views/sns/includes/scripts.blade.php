@@ -13,20 +13,18 @@
     {{--});--}}
 
     window.addEventListener('load', function () {
-        document.querySelectorAll('.newsletter-form')
-            .forEach(function (node) {
-                var button = node.querySelector('button');
-                button.addEventListener('click', function () {
-                    var input = node.querySelector('input');
-                    var valid = input.checkValidity();
-                    console.log("VALID::: ",valid);
-                    if (valid) {
-                        newsletterIn(input.value);
-                    } else {
-                        triggerNotificationMsg('Inserisci un indirizzo e-mail valido','not-newsletter-error');
-                    };
-                })
-            })
+        document.querySelectorAll('.newsletter-page-form')
+            .forEach(function (form) {
+                form.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    if (!form.checkValidity()) {
+                        form.reportValidity();
+                        return;
+                    }
+                    var input = form.querySelector('input[type=email]');
+                    newsletterIn(input.value, form);
+                });
+            });
 
         // const myToastEl = document.querySelector('#not-newsletter-error')
         // console.log("NOT:::",myToastEl);
@@ -34,6 +32,23 @@
         //     alert('herenot');
         //     // do something...
         // })
+
+        if (typeof bootstrap !== 'undefined' && !bootstrap.cookies) {
+            bootstrap.cookies = {
+                rememberChoice: function (service, remember) {
+                    var preferences = JSON.parse(localStorage.getItem('bs-ck3') || '{}');
+                    preferences[service] = remember;
+                    localStorage.setItem('bs-ck3', JSON.stringify(preferences));
+                },
+                isChoiceRemembered: function (service) {
+                    var preferences = JSON.parse(localStorage.getItem('bs-ck3') || '{}');
+                    return preferences[service] || false;
+                },
+                clearAllRememberedChoices: function () {
+                    localStorage.removeItem('bs-ck3');
+                },
+            };
+        }
 
         CookieConsent.run({
 
@@ -49,13 +64,10 @@
                         youtube: {
                             label: 'Google Youtube',
                             onAccept: () => {
-                                bootstrap.cookies.rememberChoice('youtube.com',true);
-                                // enable ga
+                                bootstrap.cookies?.rememberChoice('youtube.com', true);
                             },
                             onReject: () => {
-                                alert('here');
-                                    bootstrap.cookies.rememberChoice('youtube.com',false);
-                                // disable ga
+                                bootstrap.cookies?.rememberChoice('youtube.com', false);
                             },
                             cookies: [
                                 {
@@ -118,41 +130,52 @@
     })
 
 
-    function newsletterIn(email) {
+    function showNewsletterFeedback(variant, title, message) {
+        var result = document.getElementById('newsletter-result');
+        if (!result) {
+            return;
+        }
 
+        result.replaceChildren();
+        var alert = document.createElement('div');
+        alert.className = 'alert alert-' + variant;
+        alert.setAttribute('role', 'alert');
+
+        var heading = document.createElement('h2');
+        heading.className = 'h5';
+        heading.textContent = title;
+
+        var paragraph = document.createElement('p');
+        paragraph.className = 'mb-0';
+        paragraph.textContent = message;
+
+        alert.append(heading, paragraph);
+        result.append(alert);
+        alert.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function newsletterIn(email, form) {
         axios.post('/api/newsletter/add', {
             email: email,
         })
-            .then(function (response) {
-                // console.log("RESPONSE" ,response);
-                // var data = response.data;
-                triggerNotification('not-newsletter-success');
+            .then(function () {
+                if (form) {
+                    form.hidden = true;
+                }
+                showNewsletterFeedback(
+                    'success',
+                    'Conferma inserimento newsletter',
+                    'Hai ricevuto una email per confermare la tua iscrizione alla nostra newsletter.'
+                );
             })
             .catch(function (error) {
-                var data = error.response.data;
-                // console.log(error.response.data);
-                var msg = "Ci sono stati dei problemi con l'inserimento della tua email";
+                var data = error.response && error.response.data;
+                var msg = "Ci sono stati dei problemi con l'inserimento della tua email.";
                 if (data && data.msg) {
-                   msg = data.msg;
+                    msg = data.msg;
                 }
-                triggerNotificationMsg(msg,'not-newsletter-error');
-                // console.log(error);
+                showNewsletterFeedback('danger', 'Inserimento newsletter', msg);
             });
-
-    }
-
-
-    function triggerNotificationMsg(msg,notificationId,timeout) {
-        var notificationDOM = document.querySelector('#'+notificationId);
-        notificationDOM.querySelector('p').innerText = msg;
-        triggerNotification(notificationId,timeout);
-    }
-    function triggerNotification(notificationId,timeout) {
-        const myNotification = new bootstrap.Notification(document.getElementById(notificationId), {
-            timeout: (timeout ? timeout : 3000),
-
-        })
-        myNotification.show();
     }
 </script>
 
@@ -163,8 +186,8 @@
 --cc-font-family: "Titillium Web";
 
 /** Change button primary color to black **/
---cc-btn-primary-bg: #005a73;
---cc-btn-primary-border-color: #005a73;
+--cc-btn-primary-bg: #005a74;
+--cc-btn-primary-border-color: #005a74;
 --cc-btn-primary-hover-bg: rgba(0, 90, 115, 0.85);
 --cc-btn-primary-hover-border-color: rgba(0, 90, 115, 0.85);
 
@@ -190,5 +213,22 @@
     })();
 </script>
 <!-- End Matomo Code -->
+
+<script>
+    // Bootstrap Italia blocca lo scroll delle modali con body position:fixed e alla chiusura
+    // ripristina la posizione con window.scrollTo: con scroll-behavior smooth su <html>
+    // la pagina ripartiva dall'alto con un'animazione (effetto "rimbalzo").
+    (function () {
+        var root = document.documentElement;
+        document.addEventListener('hide.bs.modal', function () {
+            root.style.scrollBehavior = 'auto';
+        });
+        document.addEventListener('hidden.bs.modal', function () {
+            setTimeout(function () {
+                root.style.scrollBehavior = '';
+            }, 0);
+        });
+    })();
+</script>
 
 @yield('extra-scripts')

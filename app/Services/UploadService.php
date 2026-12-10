@@ -10,26 +10,22 @@ namespace App\Services;
 
 use Illuminate\Support\Str;
 
-class UploadService  extends \Gecche\Cupparis\App\Services\UploadService
+class UploadService extends \Gecche\Cupparis\App\Services\UploadService
 {
-
-    public function getTempFileArray($type,$file,$tempFileName) {
-
-        $methodName = 'getTempFileArray' . Str::studly($type);
-
-        if (method_exists($this,$methodName)) {
-            return $this->$methodName($file,$tempFileName);
-        }
-
-// TODO creare una copia per copy()
-        return [
-            'id' => $tempFileName,
-            'mimetype' => $file->getClientMimeType(),
-            'filename' => $file->getClientOriginalName(),
-
-            'url' => $this->getUrl($type,$tempFileName),
-            'dim' => FormatValues::filesize(storage_temp_path($tempFileName)),
+    protected function setUploadValidationRulesLogo($maxFileSize, $exts = null)
+    {
+        $allowedExts = $exts ?: 'png,svg';
+        $rules = [
+            'max:'.$maxFileSize,
+            'mimes:'.$allowedExts,
+        ];
+        $this->validationRules['logo'] = [
+            'file' => implode('|', $rules),
         ];
     }
 
+    public function getUrlLogo($tempFileName)
+    {
+        return '/downloadtemp/'.$tempFileName;
+    }
 }

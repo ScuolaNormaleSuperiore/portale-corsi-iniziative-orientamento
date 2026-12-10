@@ -8,6 +8,7 @@ use Gecche\Cupparis\App\Foorm\Base\FoormEdit as BaseFoormEdit;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 
 class FoormEdit extends BaseFoormEdit
 {

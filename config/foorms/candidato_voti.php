@@ -52,6 +52,7 @@ return [
     ],
     'list' => [
 
+        'basic_query_fields' => [],
         'dependencies' => [
             'search' => 'search',
         ],

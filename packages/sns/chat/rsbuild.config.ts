@@ -21,9 +21,9 @@ export default defineConfig({
 		minify: process.env.NODE_ENV === 'production',
 		target: 'web',
 		polyfill: 'entry',
-		assetPrefix: '/chat/',
+		assetPrefix: '/chat-app/',
 		distPath: {
-			root: '../../../public/chat',
+			root: '../../../public/chat-app',
 		},
 	},
 	tools: {

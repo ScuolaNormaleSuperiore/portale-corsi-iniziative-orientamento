@@ -13,20 +13,20 @@
 	}
 
 	&::-webkit-scrollbar-track {
-		background: #005a73;
+		background: transparent;
 	}
 
 	&::-webkit-scrollbar-thumb {
-		background: #005a73;
+		background: #b8d9e2;
 		border-radius: 4px;
 	}
 
 	&::-webkit-scrollbar-thumb:hover {
-		background: #002d3a;
+		background: #005a73;
 	}
 
 	scrollbar-width: thin;
-	scrollbar-color: #005a73 transparent;
+	scrollbar-color: #b8d9e2 transparent;
 }
 
 .message-content {

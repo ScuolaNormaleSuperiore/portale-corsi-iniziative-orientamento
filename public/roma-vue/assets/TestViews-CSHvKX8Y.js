@@ -1,0 +1,1 @@
+import{_ as s,p as o,b as t,c,o as n,d as a}from"./index-C5IvU7Hj.js";const r=o.ViewsPage,i={name:"TestViews",components:{ViewsPage:r},inject:["store"],data(){return{}}},_={class:"grid grid-cols-1"};function p(d,m,l,V,f,g){const e=t("ViewsPage");return n(),c("div",_,[a(e)])}const u=s(i,[["render",p]]);export{u as default};

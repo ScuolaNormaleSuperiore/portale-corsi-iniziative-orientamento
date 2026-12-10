@@ -1,31 +1,31 @@
 @php
-$field = 'voti';
-$fieldData = \Illuminate\Support\Arr::get($sectionData['fields'],$field,[]);
-$validation = \Illuminate\Support\Arr::get($fieldData,'validation',[]);
+    $field = 'voti';
+    $fieldData = \Illuminate\Support\Arr::get($sectionData['fields'],$field,[]);
+    $validation = \Illuminate\Support\Arr::get($fieldData,'validation',[]);
 
-$value = old($field) ?: \Illuminate\Support\Arr::get($fieldData,'value');
-if (!isset($options)) {
-$options = \Illuminate\Support\Arr::get($fieldData,'options',[]);
-}
-if (!isset($votiOptions)) {
-$votiOptions = \Illuminate\Support\Arr::get($fieldData,'voti_options',[]);
-}
-if (!is_array($value)) {
-$value = [];
-}
-if (count($value) == 0) {
-$value[] = [
-'id' => null,
-'materia_id' => null,
-'voto_anno_2' => null,
-'voto_anno_1' => null,
-'voto_primo_quadrimestre' => null,
-];
-}
+    $value = old($field) ?: \Illuminate\Support\Arr::get($fieldData,'value');
+    if (!isset($options)) {
+    $options = \Illuminate\Support\Arr::get($fieldData,'options',[]);
+    }
+    if (!isset($votiOptions)) {
+    $votiOptions = \Illuminate\Support\Arr::get($fieldData,'voti_options',[]);
+    }
+    if (!is_array($value)) {
+    $value = [];
+    }
+    if (count($value) == 0) {
+    $value[] = [
+    'id' => null,
+    'materia_id' => null,
+    'voto_anno_2' => null,
+    'voto_anno_1' => null,
+    'voto_primo_quadrimestre' => null,
+    ];
+    }
 
 
-// Forza il ricalcolo dell'attributo voti_labels
-$votiLabelsCalcolate = $iniziativa->getVotiLabelsAttribute();
+    // Forza il ricalcolo dell'attributo voti_labels
+    $votiLabelsCalcolate = $iniziativa->getVotiLabelsAttribute();
 @endphp
 {{--@dump($fieldData)--}}
 <p>
@@ -38,27 +38,27 @@ $votiLabelsCalcolate = $iniziativa->getVotiLabelsAttribute();
 
     <table class="table table-striped">
         <thead>
-            <tr>
-                <th scope="col">
+        <tr>
+            <th scope="col">
 
-                </th>
-                <th scope="col" style="min-width:120px;">
-                    Materia
-                </th>
-                <th scope="col">
-                    {{ \Illuminate\Support\Arr::get($votiLabelsCalcolate,'voto_anno_2',"Voto finale 23/24") }}
-                </th>
-                <th scope="col">
-                    {{ \Illuminate\Support\Arr::get($votiLabelsCalcolate,'voto_anno_1',"Voto finale 24/25") }}
-                </th>
-                <th scope="col">
-                    {{ \Illuminate\Support\Arr::get($votiLabelsCalcolate,'voto_primo_quadrimestre',"Voto 1° Quad. 25/26") }}
-                </th>
-            </tr>
+            </th>
+            <th scope="col" style="min-width:120px;">
+                Materia
+            </th>
+            <th scope="col">
+                {{ \Illuminate\Support\Arr::get($votiLabelsCalcolate,'voto_anno_2',"Voto finale 23/24") }}
+            </th>
+            <th scope="col">
+                {{ \Illuminate\Support\Arr::get($votiLabelsCalcolate,'voto_anno_1',"Voto finale 24/25") }}
+            </th>
+            <th scope="col">
+                {{ \Illuminate\Support\Arr::get($votiLabelsCalcolate,'voto_primo_quadrimestre',"Voto 1° Quad. 25/26") }}
+            </th>
+        </tr>
         </thead>
         <tbody id="voti_body">
 
-            @foreach($value as $votoKey => $voto)
+        @foreach($value as $votoKey => $voto)
             <tr @if($loop->first) id="voto-row-first" @endif>
                 <th scope="row" class="vertical-align-middle">
                     <button type="button" class="btn remove-voto btn-xs btn-outline-danger mt-2">
@@ -69,15 +69,15 @@ $votiLabelsCalcolate = $iniziativa->getVotiLabelsAttribute();
                     </button>
                 </th>
                 <td class="select-wrapper form-group-candidature-voti vertical-align-middle pt-2">
-                    <input type="hidden" name="voti-id[]" value="{{$voto['id']}}" />
+                    <input type="hidden" name="voti-id[]" value="{{$voto['id']}}"/>
                     <select name="voti-materia_id[]" class="mt-2">
                         @foreach($options as $option)
-                        <option value="{{\Illuminate\Support\Arr::get($option,'value')}}"
-                            @if(\Illuminate\Support\Arr::get($option,'value')==$voto['materia_id'])
-                            selected
-                            @endif>
-                            {{\Illuminate\Support\Arr::get($option,'label')}}
-                        </option>
+                            <option value="{{\Illuminate\Support\Arr::get($option,'value')}}"
+                                    @if(\Illuminate\Support\Arr::get($option,'value')==$voto['materia_id'])
+                                        selected
+                                    @endif>
+                                {{\Illuminate\Support\Arr::get($option,'label')}}
+                            </option>
                         @endforeach
                     </select>
                 </td>
@@ -85,12 +85,12 @@ $votiLabelsCalcolate = $iniziativa->getVotiLabelsAttribute();
                     <div class="input-group input-group-candidature-voti pt-2">
                         <select name="voti-voto_anno_2[]" class="">
                             @foreach($votiOptions as $votoOption)
-                            <option value="{{\Illuminate\Support\Arr::get($votoOption,'value')}}"
-                                @if(\Illuminate\Support\Arr::get($votoOption,'value')==$voto['voto_anno_2'])
-                                selected
-                                @endif>
-                                {{\Illuminate\Support\Arr::get($votoOption,'label')}}
-                            </option>
+                                <option value="{{\Illuminate\Support\Arr::get($votoOption,'value')}}"
+                                        @if(\Illuminate\Support\Arr::get($votoOption,'value')==$voto['voto_anno_2'])
+                                            selected
+                                        @endif>
+                                    {{\Illuminate\Support\Arr::get($votoOption,'label')}}
+                                </option>
                             @endforeach
                         </select>
                     </div>
@@ -99,12 +99,12 @@ $votiLabelsCalcolate = $iniziativa->getVotiLabelsAttribute();
                     <div class="input-group input-group-candidature-voti pt-2">
                         <select name="voti-voto_anno_1[]" class="">
                             @foreach($votiOptions as $votoOption)
-                            <option value="{{\Illuminate\Support\Arr::get($votoOption,'value')}}"
-                                @if(\Illuminate\Support\Arr::get($votoOption,'value')==$voto['voto_anno_1'])
-                                selected
-                                @endif>
-                                {{\Illuminate\Support\Arr::get($votoOption,'label')}}
-                            </option>
+                                <option value="{{\Illuminate\Support\Arr::get($votoOption,'value')}}"
+                                        @if(\Illuminate\Support\Arr::get($votoOption,'value')==$voto['voto_anno_1'])
+                                            selected
+                                        @endif>
+                                    {{\Illuminate\Support\Arr::get($votoOption,'label')}}
+                                </option>
                             @endforeach
                         </select>
                     </div>
@@ -113,90 +113,90 @@ $votiLabelsCalcolate = $iniziativa->getVotiLabelsAttribute();
                     <div class="input-group input-group-candidature-voti pt-2">
                         <select name="voti-voto_primo_quadrimestre[]" class="">
                             @foreach($votiOptions as $votoOption)
-                            <option value="{{\Illuminate\Support\Arr::get($votoOption,'value')}}"
-                                @if(\Illuminate\Support\Arr::get($votoOption,'value')==$voto['voto_primo_quadrimestre'])
-                                selected
-                                @endif>
-                                {{\Illuminate\Support\Arr::get($votoOption,'label')}}
-                            </option>
+                                <option value="{{\Illuminate\Support\Arr::get($votoOption,'value')}}"
+                                        @if(\Illuminate\Support\Arr::get($votoOption,'value')==$voto['voto_primo_quadrimestre'])
+                                            selected
+                                        @endif>
+                                    {{\Illuminate\Support\Arr::get($votoOption,'label')}}
+                                </option>
                             @endforeach
                         </select>
                     </div>
                 </td>
             </tr>
-            @endforeach
+        @endforeach
 
 
         </tbody>
         <tfoot>
-            <tr>
+        <tr>
 
-                <th scope="col" colspan="5" class="text-center">
-                    <button type="button" class="btn add-voto text-success btn-outline-success" id="add_voto">
-                        Aggiungi
-                        {{-- <svg class="icon icon-success" aria-hidden="true">--}}
-                        {{-- <use href="{{Theme::url('svg/sprites.svg')}}#it-plus-circle"></use>--}}
-                        {{-- </svg>--}}
-                    </button>
-                </th>
-            </tr>
-            <tr id="voto-row-tpl" class="d-none">
-                <th scope="row">
-                    <button type="button" class="btn remove-voto btn-xs btn-outline-danger mt-2">
-                        Rimuovi
-                        {{-- <svg class="icon icon-danger" aria-hidden="true">--}}
-                        {{-- <use href="{{Theme::url('svg/sprites.svg')}}#it-close-circle"></use>--}}
-                        {{-- </svg>--}}
-                    </button>
-                </th>
-                <td class="select-wrapper form-group-candidature-voti vertical-align-middle pt-2">
-                    <input class="voti-tpl" type="hidden" name="tpl-voti-id[]" value="" />
-                    <select name="tpl-voti-materia_id[]" class="mt-2 voti-tpl">
-                        @foreach($options as $option)
+            <th scope="col" colspan="5" class="text-center">
+                <button type="button" class="btn add-voto text-success btn-outline-success" id="add_voto">
+                    Aggiungi
+                    {{-- <svg class="icon icon-success" aria-hidden="true">--}}
+                    {{-- <use href="{{Theme::url('svg/sprites.svg')}}#it-plus-circle"></use>--}}
+                    {{-- </svg>--}}
+                </button>
+            </th>
+        </tr>
+        <tr id="voto-row-tpl" class="d-none">
+            <th scope="row">
+                <button type="button" class="btn remove-voto btn-xs btn-outline-danger mt-2">
+                    Rimuovi
+                    {{-- <svg class="icon icon-danger" aria-hidden="true">--}}
+                    {{-- <use href="{{Theme::url('svg/sprites.svg')}}#it-close-circle"></use>--}}
+                    {{-- </svg>--}}
+                </button>
+            </th>
+            <td class="select-wrapper form-group-candidature-voti vertical-align-middle pt-2">
+                <input class="voti-tpl" type="hidden" name="tpl-voti-id[]" value=""/>
+                <select name="tpl-voti-materia_id[]" class="mt-2 voti-tpl">
+                    @foreach($options as $option)
                         <option value="{{\Illuminate\Support\Arr::get($option,'value')}}"
-                            @if(\Illuminate\Support\Arr::get($option,'value')==$value)
-                            selected
-                            @endif>
+                                @if(\Illuminate\Support\Arr::get($option,'value')==$value)
+                                    selected
+                                @endif>
                             {{\Illuminate\Support\Arr::get($option,'label')}}
                         </option>
-                        @endforeach
-                    </select>
-                </td>
-                <td class="select-wrapper form-group-candidature-voti vertical-align-middle pt-2">
-                    <select name="tpl-voti-voto_anno_2[]" class="mt-2 voti-tpl">
-                        @foreach($votiOptions as $votoOption)
+                    @endforeach
+                </select>
+            </td>
+            <td class="select-wrapper form-group-candidature-voti vertical-align-middle pt-2">
+                <select name="tpl-voti-voto_anno_2[]" class="mt-2 voti-tpl">
+                    @foreach($votiOptions as $votoOption)
                         <option value="{{\Illuminate\Support\Arr::get($votoOption,'value')}}"
-                            @if(\Illuminate\Support\Arr::get($votoOption,'value') <=0)
-                            selected
-                            @endif>
+                                @if(\Illuminate\Support\Arr::get($votoOption,'value') <=0)
+                                    selected
+                                @endif>
                             {{\Illuminate\Support\Arr::get($votoOption,'label')}}
                         </option>
-                        @endforeach
-                    </select>
-                </td>
-                <td class="select-wrapper form-group-candidature-voti vertical-align-middle pt-2">
-                    <select name="tpl-voti-voto_anno_1[]" class="mt-2 voti-tpl">
-                        @foreach($votiOptions as $votoOption)
+                    @endforeach
+                </select>
+            </td>
+            <td class="select-wrapper form-group-candidature-voti vertical-align-middle pt-2">
+                <select name="tpl-voti-voto_anno_1[]" class="mt-2 voti-tpl">
+                    @foreach($votiOptions as $votoOption)
                         <option value="{{\Illuminate\Support\Arr::get($votoOption,'value')}}"
-                            @if(\Illuminate\Support\Arr::get($votoOption,'value') <=0)
-                            selected
-                            @endif>
+                                @if(\Illuminate\Support\Arr::get($votoOption,'value') <=0)
+                                    selected
+                                @endif>
                             {{\Illuminate\Support\Arr::get($votoOption,'label')}}
                         </option>
-                        @endforeach
-                    </select>
+                    @endforeach
+                </select>
 
-                </td>
-                <td class="select-wrapper form-group-candidature-voti vertical-align-middle pt-2">
-                    <select name="tpl-voti-voto_primo_quadrimestre[]" class="mt-2 voti-tpl">
-                        @foreach($votiOptions as $votoOption)
+            </td>
+            <td class="select-wrapper form-group-candidature-voti vertical-align-middle pt-2">
+                <select name="tpl-voti-voto_primo_quadrimestre[]" class="mt-2 voti-tpl">
+                    @foreach($votiOptions as $votoOption)
                         <option value="{{\Illuminate\Support\Arr::get($votoOption,'value')}}"
-                            @if(\Illuminate\Support\Arr::get($votoOption,'value') <=0)
-                            selected
-                            @endif>
+                                @if(\Illuminate\Support\Arr::get($votoOption,'value') <=0)
+                                    selected
+                                @endif>
                             {{\Illuminate\Support\Arr::get($votoOption,'label')}}
                         </option>
-                        @endforeach
+                    @endforeach
                     </select>
                 </td>
             </tr>

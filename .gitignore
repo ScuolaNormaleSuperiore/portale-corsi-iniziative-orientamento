@@ -3,6 +3,7 @@
 /public/storage
 /public/vueapp
 /public/chat/*
+/public/chat-app/*
 
 /storage/*.key
 /vendor
@@ -26,6 +27,11 @@ Modules
 /resources/cupparis
 /resources/bootstrap-italia
 /resources/bootstrap-italia/*
+/resources/bootstrap-italia-2.10
+/resources/bootstrap-italia-2.10/*
+
+/resources/documenti/layout_2026
+/resources/documenti/layout_2026_10_07
 
 
 
@@ -41,3 +47,7 @@ token.json
 .ddev
 
 prod_logs
+
+public/sns/cssOk
+
+.envROME

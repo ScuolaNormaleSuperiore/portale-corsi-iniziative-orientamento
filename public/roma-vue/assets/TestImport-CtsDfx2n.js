@@ -1,0 +1,1 @@
+import{_ as e,q as t,b as s,o as r,c as a,d as c}from"./index-Cc3y44J2.js";const n=t.ImportPage,p={name:"TestImport",components:{ImportPage:n},data(){return{}}},m={class:"grid grid-cols-1"};function _(d,i,l,f,g,I){const o=s("ImportPage");return r(),a("div",m,[c(o)])}const P=e(p,[["render",_]]);export{P as default};

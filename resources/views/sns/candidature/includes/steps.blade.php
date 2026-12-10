@@ -9,9 +9,10 @@
                 $hasStepDone = \Illuminate\Support\Arr::get($stepsDone,$nStep,false)
                     || count($stepsDone) >= (count($steps)-1);
                 $href = $hasStepDone ? '/candidatura/edit/'.$candidatura->getKey().'/'.$nStep : null;
+                $stepClasses = trim(($nStep == $step ? 'active' : '') . ($href ? ' confirmed' : ''));
             @endphp
             @if ($href)
-                <li class="confirmed">
+                <li class="{{ $stepClasses }}">
                     <a href="{{$href}}">
                         0{{$nStep}}. {{$contenutoStep['title']}}
                     </a>
@@ -21,7 +22,7 @@
                     <span class="visually-hidden">Confermato</span>
                 </li>
             @else
-                <li class="">
+                <li class="{{ $stepClasses }}">
                     0{{$nStep}}. {{$contenutoStep['title']}}
                 </li>
             @endif

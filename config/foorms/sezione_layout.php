@@ -86,6 +86,7 @@ return [
     ],
     'list' => [
 
+        'basic_query_fields' => ['nome'],
         'dependencies' => [
             'search' => 'search',
         ],

@@ -51,10 +51,19 @@ return [
             "titolo_it" => [
 
             ],
+            "occhiello_it" => [
+
+            ],
             "sottotitolo_it" => [
 
             ],
             "link" => [
+
+            ],
+            "call_to_action_2" => [
+
+            ],
+            "link_2" => [
 
             ],
             "homepage" => [
@@ -100,6 +109,7 @@ return [
     ],
     'list' => [
 
+        'basic_query_fields' => ['titolo_it'],
         'dependencies' => [
             'search' => 'search',
         ],
@@ -121,6 +131,12 @@ return [
             ],
 
             "link" => [
+
+            ],
+            "call_to_action_2" => [
+
+            ],
+            "link_2" => [
 
             ],
             "homepage" => [
@@ -162,6 +178,9 @@ return [
             "titolo_it" => [
 
             ],
+            "occhiello_it" => [
+
+            ],
 //            "sottotitolo_it" => [
 //
 //            ],
@@ -170,6 +189,12 @@ return [
             ],
 
             "link" => [
+
+            ],
+            "call_to_action_2" => [
+
+            ],
+            "link_2" => [
 
             ],
 //            "homepage" => [

@@ -1,0 +1,1 @@
+import{_ as s,p as e,b as t,c as a,o as n,d as c}from"./index-C5IvU7Hj.js";const r=e.DialogsPage,i={name:"TestDialogs",extends:e.CrudComponent,components:{DialogsPage:r},inject:["store"],data(){return{}}},d={class:"grid grid-cols-1"};function l(p,_,g,m,f,u){const o=t("DialogsPage");return n(),a("div",d,[c(o)])}const x=s(i,[["render",l]]);export{x as default};

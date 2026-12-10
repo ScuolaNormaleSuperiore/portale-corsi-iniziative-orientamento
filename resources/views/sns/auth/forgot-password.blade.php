@@ -1,24 +1,18 @@
 @extends('layouts.app')
 @section('content-body')
 
-    <div class="container-fluid">
+    <div class="container-fluid px-0">
+        @include('sns2026.partials.page-banner', [
+            'title' => 'Recupera la password',
+            'lead' => 'Inserisci l’indirizzo email associato al tuo account.',
+            'breadcrumbs' => [
+                'Home' => '/',
+                'Accesso' => '/login',
+                'Password dimenticata' => '#',
+            ],
+        ])
 
-        <nav class="breadcrumb-container" aria-label="Percorso di navigazione">
-            <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="#">Home</a><span class="separator">/</span></li>
-                <li class="breadcrumb-item"><a href="/login">Accesso</a><span class="separator">/</span></li>
-                <li class="breadcrumb-item active">Password dimenticata</li>
-            </ol>
-        </nav>
-
-        <section>
-            <h1 class="h2 pb-5">Password dimenticata</h1>
-            <hr/>
-
-        </section>
-
-        <section class="container pt-4 pb-4">
-            <h2 class="h3 mb-4">RE-imposta la Password</h2>
+        <div class="container page-content">
 
             @if ($errors->any())
                 <div class="row mb-4">
@@ -65,8 +59,7 @@
                 </div>
 
             </form>
-        </section>
-
+        </div>
 
     </div>
 

@@ -1,0 +1,68 @@
+// Colour-only SNS overrides on top of compiled Bootstrap Italia components.
+.btn-primary {
+  --bs-btn-bg: #005a73;
+  --bs-btn-border-color: #005a73;
+  --bs-btn-color: #fff;
+  --bs-btn-hover-bg: #004b61;
+  --bs-btn-hover-border-color: #004b61;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-active-bg: #004b61;
+  --bs-btn-active-border-color: #004b61;
+  --bs-btn-active-color: #fff;
+}
+
+.btn-outline-primary {
+  --bs-btn-color: #005a73;
+  --bs-btn-border-color: #005a73;
+  --bs-btn-hover-bg: #005a73;
+  --bs-btn-hover-border-color: #005a73;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-active-bg: #004b61;
+  --bs-btn-active-border-color: #004b61;
+  --bs-btn-active-color: #fff;
+}
+
+.btn-light {
+  --bs-btn-bg: #fff;
+  --bs-btn-border-color: #fff;
+  --bs-btn-color: #005a73;
+  --bs-btn-hover-bg: #fff;
+  --bs-btn-hover-border-color: #fff;
+  --bs-btn-hover-color: #004b61;
+  --bs-btn-active-bg: #fff;
+  --bs-btn-active-color: #004b61;
+}
+
+.btn-outline-light {
+  --bs-btn-color: #fff;
+  --bs-btn-border-color: #fff;
+  --bs-btn-hover-color: #005a73;
+  --bs-btn-hover-bg: #fff;
+  --bs-btn-hover-border-color: #fff;
+}
+
+.it-card .chip.chip-simple {
+  background-color: #5c6f82;
+  border-color: #5c6f82;
+}
+
+.it-card .chip.chip-simple .chip-label {
+  color: #fff;
+}
+
+.it-card-title a:visited {
+  color: #005a73;
+}
+
+.table thead th {
+  background-color: #f4fafb;
+  color: #2f475e;
+}
+
+.breadcrumb a {
+  color: #17324d;
+}
+
+.icon {
+  fill: currentColor;
+}

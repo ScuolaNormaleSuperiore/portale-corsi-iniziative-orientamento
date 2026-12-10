@@ -11,10 +11,11 @@ use Spatie\Sluggable\SlugOptions;
  */
 class Video extends Breeze
 {
-	use Relations\VideoRelations;
+    use Relations\VideoRelations;
 
 
     use HasSlug;
+
 //    use ModelWithUploadsTrait;
 
     protected $table = 'video';
@@ -33,7 +34,8 @@ class Video extends Breeze
 
     public static $relationsData = [
 
-			'categoria' => [self::BELONGS_TO, 'related' => 'App\Models\MateriaOrientamento', 'table' => 'materie_orientamento', 'foreignKey' => 'materia_id'],
+        'categoria' => [self::BELONGS_TO, 'related' => 'App\Models\MateriaOrientamento', 'table' => 'materie_orientamento', 'foreignKey' => 'materia_id'],
+        'fotos' => [self::MORPH_MANY, 'related' => Foto::class, 'name' => 'mediable'],
 
 
 //        'belongsto' => array(self::BELONGS_TO, Video::class, 'foreignKey' => '<FOREIGNKEYNAME>'),
@@ -46,20 +48,20 @@ class Video extends Breeze
     ];
 
     public $columnsForSelectList = ['titolo_it'];
-     //['id','descrizione'];
+    //['id','descrizione'];
 
-    public $defaultOrderColumns = ['ordine' => 'ASC', ];
-     //['cognome' => 'ASC','nome' => 'ASC'];
+    public $defaultOrderColumns = ['ordine' => 'ASC',];
+    //['cognome' => 'ASC','nome' => 'ASC'];
 
     public $columnsSearchAutoComplete = ['titolo_it'];
-     //['cognome','denominazione','codicefiscale','partitaiva'];
+    //['cognome','denominazione','codicefiscale','partitaiva'];
 
     public $nItemsAutoComplete = 20;
     public $nItemsForSelectList = 100;
     public $itemNoneForSelectList = false;
     public $fieldsSeparator = ' - ';
 
-    public function getSlugOptions() : SlugOptions
+    public function getSlugOptions(): SlugOptions
     {
         return SlugOptions::create()
             ->generateSlugsFrom('titolo_it')

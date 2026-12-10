@@ -319,7 +319,7 @@ body {
 
 a {
   text-decoration: none;
-  color: #0f97c7;
+  color: #21c70f;
 }
 
 .layout-wrapper.layout-topbar-light .layout-topbar {
@@ -1329,7 +1329,7 @@ a {
 }
 .layout-rtl.layout-wrapper .layout-menu-container .layout-menu > li.active-menuitem {
   border-left-color: transparent;
-  border-right-color: #0f97c7;
+  border-right-color: #21c70f;
 }
 .layout-rtl.layout-wrapper .layout-menu-container .layout-menu li a .layout-menuitem-icon, .layout-rtl.layout-wrapper .layout-menu-container .layout-menu li button .layout-menuitem-icon {
   margin-right: 0;
@@ -1661,7 +1661,7 @@ a {
   border-right: 4px solid transparent;
 }
 .layout-wrapper .layout-menu-container .layout-menu > li.active-menuitem {
-  border-left-color: #0f97c7;
+  border-left-color: #21c70f;
 }
 .layout-wrapper .layout-menu-container .layout-menu > li a.rotated-icon .layout-menuitem-icon {
   transform: rotate(90deg);
@@ -1786,30 +1786,30 @@ a {
   color: #252529;
 }
 .layout-wrapper.layout-menu-light .layout-menu-container .layout-menu li a.router-link-active, .layout-wrapper.layout-menu-light .layout-menu-container .layout-menu li a.router-link-exact-active, .layout-wrapper.layout-menu-light .layout-menu-container .layout-menu li button.router-link-active, .layout-wrapper.layout-menu-light .layout-menu-container .layout-menu li button.router-link-exact-active {
-  color: #0f97c7;
+  color: #21c70f;
 }
 .layout-wrapper.layout-menu-light .layout-menu-container .layout-menu li a.router-link-active .layout-menuitem-icon,
 .layout-wrapper.layout-menu-light .layout-menu-container .layout-menu li a.router-link-active .layout-submenu-toggler, .layout-wrapper.layout-menu-light .layout-menu-container .layout-menu li a.router-link-exact-active .layout-menuitem-icon,
 .layout-wrapper.layout-menu-light .layout-menu-container .layout-menu li a.router-link-exact-active .layout-submenu-toggler, .layout-wrapper.layout-menu-light .layout-menu-container .layout-menu li button.router-link-active .layout-menuitem-icon,
 .layout-wrapper.layout-menu-light .layout-menu-container .layout-menu li button.router-link-active .layout-submenu-toggler, .layout-wrapper.layout-menu-light .layout-menu-container .layout-menu li button.router-link-exact-active .layout-menuitem-icon,
 .layout-wrapper.layout-menu-light .layout-menu-container .layout-menu li button.router-link-exact-active .layout-submenu-toggler {
-  color: #0f97c7;
+  color: #21c70f;
 }
 .layout-wrapper.layout-menu-light .layout-menu-container .layout-menu li.active-menuitem > a .layout-menuitem-text, .layout-wrapper.layout-menu-light .layout-menu-container .layout-menu li.active-menuitem > button .layout-menuitem-text {
-  color: #0f97c7;
+  color: #21c70f;
 }
 .layout-wrapper.layout-menu-light .layout-menu-container .layout-menu li.active-menuitem > a .layout-menuitem-icon, .layout-wrapper.layout-menu-light .layout-menu-container .layout-menu li.active-menuitem > a .layout-submenu-toggler, .layout-wrapper.layout-menu-light .layout-menu-container .layout-menu li.active-menuitem > button .layout-menuitem-icon, .layout-wrapper.layout-menu-light .layout-menu-container .layout-menu li.active-menuitem > button .layout-submenu-toggler {
-  color: #0f97c7;
+  color: #21c70f;
 }
 .layout-wrapper.layout-menu-light .layout-menu-container .layout-menu li > a.router-link-active .layout-menuitem-text, .layout-wrapper.layout-menu-light .layout-menu-container .layout-menu li > a.router-link-exact-active .layout-menuitem-text, .layout-wrapper.layout-menu-light .layout-menu-container .layout-menu li > button.router-link-active .layout-menuitem-text, .layout-wrapper.layout-menu-light .layout-menu-container .layout-menu li > button.router-link-exact-active .layout-menuitem-text {
-  color: #0f97c7;
+  color: #21c70f;
 }
 .layout-wrapper.layout-menu-light .layout-menu-container .layout-menu li > a.router-link-active .layout-menuitem-icon,
 .layout-wrapper.layout-menu-light .layout-menu-container .layout-menu li > a.router-link-active .layout-submenu-toggler, .layout-wrapper.layout-menu-light .layout-menu-container .layout-menu li > a.router-link-exact-active .layout-menuitem-icon,
 .layout-wrapper.layout-menu-light .layout-menu-container .layout-menu li > a.router-link-exact-active .layout-submenu-toggler, .layout-wrapper.layout-menu-light .layout-menu-container .layout-menu li > button.router-link-active .layout-menuitem-icon,
 .layout-wrapper.layout-menu-light .layout-menu-container .layout-menu li > button.router-link-active .layout-submenu-toggler, .layout-wrapper.layout-menu-light .layout-menu-container .layout-menu li > button.router-link-exact-active .layout-menuitem-icon,
 .layout-wrapper.layout-menu-light .layout-menu-container .layout-menu li > button.router-link-exact-active .layout-submenu-toggler {
-  color: #0f97c7;
+  color: #21c70f;
 }
 .layout-wrapper.layout-menu-light .layout-menu-container .layout-menu .layout-root-menuitem > .layout-menuitem-root-text {
   color: #666666;
@@ -1876,33 +1876,33 @@ a {
   color: #ebebef;
 }
 .layout-wrapper.layout-menu-dark .layout-menu-container .layout-menu li a.active-route .layout-menuitem-text, .layout-wrapper.layout-menu-dark .layout-menu-container .layout-menu li a.active-route .layout-menuitem-icon, .layout-wrapper.layout-menu-dark .layout-menu-container .layout-menu li button.active-route .layout-menuitem-text, .layout-wrapper.layout-menu-dark .layout-menu-container .layout-menu li button.active-route .layout-menuitem-icon {
-  color: #0f97c7;
+  color: #21c70f;
 }
 .layout-wrapper.layout-menu-dark .layout-menu-container .layout-menu li a.router-link-active, .layout-wrapper.layout-menu-dark .layout-menu-container .layout-menu li a.router-link-exact-active, .layout-wrapper.layout-menu-dark .layout-menu-container .layout-menu li button.router-link-active, .layout-wrapper.layout-menu-dark .layout-menu-container .layout-menu li button.router-link-exact-active {
-  color: #0f97c7;
+  color: #21c70f;
 }
 .layout-wrapper.layout-menu-dark .layout-menu-container .layout-menu li a.router-link-active .layout-menuitem-icon,
 .layout-wrapper.layout-menu-dark .layout-menu-container .layout-menu li a.router-link-active .layout-submenu-toggler, .layout-wrapper.layout-menu-dark .layout-menu-container .layout-menu li a.router-link-exact-active .layout-menuitem-icon,
 .layout-wrapper.layout-menu-dark .layout-menu-container .layout-menu li a.router-link-exact-active .layout-submenu-toggler, .layout-wrapper.layout-menu-dark .layout-menu-container .layout-menu li button.router-link-active .layout-menuitem-icon,
 .layout-wrapper.layout-menu-dark .layout-menu-container .layout-menu li button.router-link-active .layout-submenu-toggler, .layout-wrapper.layout-menu-dark .layout-menu-container .layout-menu li button.router-link-exact-active .layout-menuitem-icon,
 .layout-wrapper.layout-menu-dark .layout-menu-container .layout-menu li button.router-link-exact-active .layout-submenu-toggler {
-  color: #0f97c7;
+  color: #21c70f;
 }
 .layout-wrapper.layout-menu-dark .layout-menu-container .layout-menu li.active-menuitem > a .layout-menuitem-text, .layout-wrapper.layout-menu-dark .layout-menu-container .layout-menu li.active-menuitem > button .layout-menuitem-text {
-  color: #0f97c7;
+  color: #21c70f;
 }
 .layout-wrapper.layout-menu-dark .layout-menu-container .layout-menu li.active-menuitem > a .layout-menuitem-icon, .layout-wrapper.layout-menu-dark .layout-menu-container .layout-menu li.active-menuitem > a .layout-submenu-toggler, .layout-wrapper.layout-menu-dark .layout-menu-container .layout-menu li.active-menuitem > button .layout-menuitem-icon, .layout-wrapper.layout-menu-dark .layout-menu-container .layout-menu li.active-menuitem > button .layout-submenu-toggler {
-  color: #0f97c7;
+  color: #21c70f;
 }
 .layout-wrapper.layout-menu-dark .layout-menu-container .layout-menu li > a.router-link-active .layout-menuitem-text, .layout-wrapper.layout-menu-dark .layout-menu-container .layout-menu li > a.router-link-exact-active .layout-menuitem-text, .layout-wrapper.layout-menu-dark .layout-menu-container .layout-menu li > button.router-link-active .layout-menuitem-text, .layout-wrapper.layout-menu-dark .layout-menu-container .layout-menu li > button.router-link-exact-active .layout-menuitem-text {
-  color: #0f97c7;
+  color: #21c70f;
 }
 .layout-wrapper.layout-menu-dark .layout-menu-container .layout-menu li > a.router-link-active .layout-menuitem-icon,
 .layout-wrapper.layout-menu-dark .layout-menu-container .layout-menu li > a.router-link-active .layout-submenu-toggler, .layout-wrapper.layout-menu-dark .layout-menu-container .layout-menu li > a.router-link-exact-active .layout-menuitem-icon,
 .layout-wrapper.layout-menu-dark .layout-menu-container .layout-menu li > a.router-link-exact-active .layout-submenu-toggler, .layout-wrapper.layout-menu-dark .layout-menu-container .layout-menu li > button.router-link-active .layout-menuitem-icon,
 .layout-wrapper.layout-menu-dark .layout-menu-container .layout-menu li > button.router-link-active .layout-submenu-toggler, .layout-wrapper.layout-menu-dark .layout-menu-container .layout-menu li > button.router-link-exact-active .layout-menuitem-icon,
 .layout-wrapper.layout-menu-dark .layout-menu-container .layout-menu li > button.router-link-exact-active .layout-submenu-toggler {
-  color: #0f97c7;
+  color: #21c70f;
 }
 .layout-wrapper.layout-menu-dark .layout-menu-container .layout-menu .layout-root-menuitem > .layout-menuitem-root-text {
   color: #8b8b90;
@@ -2195,7 +2195,7 @@ a {
     transition: none;
   }
   .layout-wrapper.layout-horizontal .layout-menu-container .layout-menu > li.active-menuitem > ul {
-    border-top: 4px solid #0f97c7;
+    border-top: 4px solid #21c70f;
     max-height: 450px;
   }
   .layout-wrapper.layout-horizontal .layout-menu-container .layout-menu .layout-root-menuitem > a {
@@ -2759,7 +2759,7 @@ a {
   width: 52px;
   height: 52px;
   line-height: 52px;
-  background-color: #0f97c7;
+  background-color: #21c70f;
   text-align: center;
   color: #ffffff;
   top: 230px;
@@ -2779,7 +2779,7 @@ a {
 .layout-config .layout-config-header {
   padding: 18px 12px;
   margin-bottom: 12px;
-  background-image: linear-gradient(90deg, #0f97c7 10%, rgb(17.8598130841, 179.7887850467, 236.9401869159) 100%);
+  background-image: linear-gradient(90deg, #21c70f 10%, rgb(39.291588785, 236.9401869159, 17.8598130841) 100%);
 }
 .layout-config .layout-config-header > h3 {
   font-size: 16px;
@@ -3052,7 +3052,7 @@ a {
   margin: 0 auto;
   position: relative;
   height: 100vh;
-  background: url("../../layout/images/pages/login-bg.jpg") no-repeat;
+  background: url("../../layout/images/pages/torre.jpg") no-repeat;
   background-size: cover;
 }
 .login-body .login-panel {
@@ -4230,46 +4230,5 @@ p:last-child {
 }
 
 /* Add your customizations of layout here */
-.layout-wrapper.layout-topbar-cupparis .layout-topbar {
-  background-color: #005A74;
-}
-.layout-wrapper.layout-topbar-cupparis .layout-topbar .layout-topbar-icon {
-  color: #ffffff;
-}
-.layout-wrapper.layout-topbar-cupparis .layout-topbar .layout-topbar-icon:hover {
-  background-color: #004059;
-}
-.layout-wrapper.layout-topbar-cupparis .layout-topbar .layout-topbar-search {
-  background-color: #005A74;
-}
-.layout-wrapper.layout-topbar-cupparis .layout-topbar .layout-topbar-search input {
-  background-color: #005A74;
-  color: #ffffff;
-}
-.layout-wrapper.layout-topbar-cupparis .layout-topbar .layout-topbar-search input::-webkit-input-placeholder {
-  color: #E0FFFB;
-}
-.layout-wrapper.layout-topbar-cupparis .layout-topbar .layout-topbar-search input:-moz-placeholder {
-  color: #E0FFFB;
-}
-.layout-wrapper.layout-topbar-cupparis .layout-topbar .layout-topbar-search input::-moz-placeholder {
-  color: #E0FFFB;
-}
-.layout-wrapper.layout-topbar-cupparis .layout-topbar .layout-topbar-search input:-ms-input-placeholder {
-  color: #E0FFFB;
-}
-.layout-wrapper.layout-topbar-cupparis .layout-topbar .layout-topbar-search i {
-  color: #E0FFFB;
-}
-.layout-wrapper.layout-topbar-cupparis .layout-topbar .user-profile .layout-profile-name, .layout-wrapper.layout-topbar-cupparis .layout-topbar .user-profile .layout-profile-role, .layout-wrapper.layout-topbar-cupparis .layout-topbar .user-profile .layout-profile-icon {
-  color: #E0FFFB;
-}
-.layout-wrapper.layout-topbar-cupparis .layout-topbar .user-profile a:hover .layout-profile-name, .layout-wrapper.layout-topbar-cupparis .layout-topbar .user-profile a:hover .layout-profile-role, .layout-wrapper.layout-topbar-cupparis .layout-topbar .user-profile a:hover .layout-profile-icon {
-  color: #ffffff;
-}
-
-.layout-footer img {
-  height: 45px;
-}
 
 /*# sourceMappingURL=layout-cupparis.css.map */

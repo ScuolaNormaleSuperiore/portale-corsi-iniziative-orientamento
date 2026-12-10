@@ -1,23 +1,18 @@
 @extends('layouts.app')
 @section('content-body')
 
-    <div class="container-fluid">
+    <div class="container-fluid px-0">
+        @include('sns2026.partials.page-banner', [
+            'title' => 'Reset password',
+            'lead' => 'Inserisci la nuova password per il tuo account.',
+            'breadcrumbs' => [
+                'Home' => '/',
+                'Accesso' => '/login',
+                'Reset password' => '#',
+            ],
+        ])
 
-        <nav class="breadcrumb-container" aria-label="Percorso di navigazione">
-            <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="#">Home</a><span class="separator">/</span></li>
-                <li class="breadcrumb-item"><a href="/login">Accesso</a><span class="separator">/</span></li>
-                <li class="breadcrumb-item active">Reset password</li>
-            </ol>
-        </nav>
-
-        <section>
-            <h1 class="h2 pb-5">Reset password</h1>
-            <hr/>
-
-        </section>
-
-        <section class="container pt-4 pb-4">
+        <div class="container page-content">
             <h2 class="h3 mb-4">Re-imposta la tua Password</h2>
 
             @if ($errors->any())
@@ -102,8 +97,7 @@
                 </div>
 
             </form>
-        </section>
-
+        </div>
 
     </div>
 
