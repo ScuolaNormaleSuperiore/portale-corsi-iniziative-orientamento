@@ -20,6 +20,7 @@ const FloatingMessage = ({ message }: { message: MessageType }) => {
     <section
       className="mb-2 flex gap-3 md:gap-4 items-center w-full"
       tabIndex={0}
+      data-message-id={message.id}
       aria-labelledby={`message-${role}-${message.id}`}
     >
       <span id={`message-${role}-${message.id}`} className="sr-only">

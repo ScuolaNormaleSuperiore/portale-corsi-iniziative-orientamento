@@ -23,6 +23,7 @@ const Message = ({ message }: { message: MessageType }) => {
         'mb-[16px] md:mb-[24px] flex flex-col w-full',
       )}
       tabIndex={0}
+      data-message-id={message.id}
       aria-labelledby={`message-${role}-${message.id}`}
     >
       <span id={`message-${role}-${message.id}`} className="sr-only">
