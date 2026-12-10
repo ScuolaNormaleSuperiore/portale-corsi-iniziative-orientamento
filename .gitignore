@@ -49,3 +49,5 @@ token.json
 prod_logs
 
 public/sns/cssOk
+
+.envROME
