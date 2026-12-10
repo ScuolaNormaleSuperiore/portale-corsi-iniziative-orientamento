@@ -86,7 +86,7 @@ const BubbleQuestions: React.FC = () => {
                     },
                   )}
                   onClick={() => {
-                    setFetchMessage(question.text);
+                    setFetchMessage({ message: question.text, focusResponse: true });
                     setIsHidden(true);
                   }}
                   disabled={isMessageLoading}

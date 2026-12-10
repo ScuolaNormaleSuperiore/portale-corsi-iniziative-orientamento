@@ -51,12 +51,22 @@
             chat.style.border = 'none'; // Ensure no border is applied
         });
 
+        // Skiplink "Vai all'assistente virtuale": se il widget è pronto lo apre, altrimenti lascia andare il link a /chat
+        document.addEventListener('click', (e) => {
+            const link = e.target.closest && e.target.closest('[data-open-sns-chat]');
+            if (!link || document.documentElement.dataset.snsChatReady !== 'true') return;
+            e.preventDefault();
+            window.dispatchEvent(new Event('sns-chat-open'));
+        });
+
         window.addEventListener('sns-chat-is-loaded', () => {
             const chat = document.getElementById('chat');
             const loader = document.getElementById('chat-loader');
 
             chat.classList.remove('d-none');
             chat.offsetHeight; // Force reflow
+            // Da qui il widget è visibile e focusabile: lo skiplink può aprirlo invece di andare a /chat
+            document.documentElement.dataset.snsChatReady = 'true';
             chat.style.transition = 'opacity 0.3s ease';
             chat.style.opacity = '1';
 
